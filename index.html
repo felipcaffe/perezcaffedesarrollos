@@ -1970,6 +1970,216 @@
       background-color: var(--gold);
     }
 
+    /* ================= HISTORIAL DE ETAPAS ENTREGADAS ================= */
+    .history-list {
+      display: grid;
+      gap: 22px;
+    }
+
+    .history-card {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding: 26px 22px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+    }
+
+    @media (min-width: 860px) {
+      .history-card {
+        grid-template-columns: 270px 1fr;
+        gap: 36px;
+        padding: 32px 34px;
+      }
+    }
+
+    .history-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pill-delivered {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--graphite);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .history-stage-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.2vw, 40px);
+      font-weight: 600;
+      line-height: 1.02;
+      color: var(--graphite);
+      font-variant-numeric: lining-nums;
+    }
+
+    .history-count {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold-text);
+      font-variant-numeric: lining-nums;
+    }
+
+    .history-content {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .history-content h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 29px);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--graphite);
+      font-variant-numeric: lining-nums;
+    }
+
+    .history-content p {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink-2);
+      line-height: 1.58;
+      max-width: 60ch;
+    }
+
+    .history-photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .history-photos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .history-photo-btn {
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-warm);
+    }
+
+    .history-photo-btn .media-frame {
+      aspect-ratio: 16 / 10;
+    }
+
+    .history-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 320ms var(--ease);
+    }
+
+    .history-photo-btn:hover img {
+      transform: scale(1.03);
+    }
+
+    .history-visit-bar {
+      margin-top: 4px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .history-visit-link {
+      font-weight: 600;
+      color: var(--gold-text);
+      white-space: nowrap;
+    }
+
+    .history-visit-link:hover {
+      color: var(--graphite);
+      text-decoration: underline;
+    }
+
+    .timeline-strip {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 780px) {
+      .timeline-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .timeline-step {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .timeline-step.is-done {
+      background: var(--surface);
+    }
+
+    .timeline-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-text);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .timeline-step strong {
+      font-size: 15.5px;
+      color: var(--graphite);
+    }
+
+    .timeline-step span {
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .heritage-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold-text);
+    }
+
+    .heritage-link:hover {
+      color: var(--graphite);
+      text-decoration: underline;
+    }
+
     /* ================= SECTION 6: VISITA EN OBRA ================= */
     .visit-band {
       padding-block: var(--section-y);
@@ -2373,6 +2583,7 @@
       <nav class="site-nav" aria-label="Secciones principales">
         <a href="#proyectos">Proyectos</a>
         <a href="#unidades" data-require-project="cervantes">Unidades</a>
+        <a href="#historial" data-require-project="cervantes">Historial</a>
         <a href="#galeria" data-require-project="cervantes">Galería</a>
         <a href="#ubicacion" data-require-project="cervantes">Ubicación</a>
       </nav>
@@ -2480,6 +2691,7 @@
               <p class="heritage-text">
                 Construyendo y entregando en este mismo lote de Godoy Cruz. Las etapas anteriores ya están habitadas y muestran la misma calidad constructiva que entregamos hoy.
               </p>
+              <a class="heritage-link" href="#historial">Ver historial de etapas entregadas &rarr;</a>
             </div>
 
             <div class="media-frame why-photo">
@@ -3067,6 +3279,50 @@
       </div>
     </section>
 
+    <!-- ================= 5 BIS. HISTORIAL DE ETAPAS ENTREGADAS ================= -->
+    <section id="historial" class="band" aria-labelledby="history-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="history-title">Historial de etapas entregadas</h2>
+          <p>
+            El respaldo del complejo está construido en este mismo terreno: etapas ya terminadas y habitadas que muestran cómo trabajamos y cómo entregamos.
+          </p>
+        </div>
+
+        <!-- Renderizado dinámicamente desde COMPLETED_STAGES para sumar nuevas etapas y fotos fácilmente -->
+        <div class="history-list" id="completedStagesList"></div>
+
+        <div class="timeline-strip reveal" aria-label="Evolución de etapas del Complejo Cervantes">
+          <div class="timeline-step is-done">
+            <div class="timeline-step-top">
+              <span>Etapa 2</span>
+              <span>Completada</span>
+            </div>
+            <strong>Complejo de 5 dúplex</strong>
+            <span>Construida, entregada y actualmente habitada.</span>
+          </div>
+
+          <a class="timeline-step" href="#unidades">
+            <div class="timeline-step-top">
+              <span>Etapa 3</span>
+              <span>Finalizando obra</span>
+            </div>
+            <strong>Departamentos con cochera</strong>
+            <span>Entrega en 6 meses · Última unidad disponible.</span>
+          </a>
+
+          <a class="timeline-step" href="#unidades">
+            <div class="timeline-step-top">
+              <span>Etapa 4</span>
+              <span>Ya en comienzo</span>
+            </div>
+            <strong>Departamentos y dúplex</strong>
+            <span>Entrega en 12 meses · 3 unidades disponibles.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= 6. NO TE PEDIMOS QUE CONFÍES, TE PEDIMOS QUE LO VEAS ================= -->
     <section class="visit-band" aria-labelledby="visit-title">
       <div class="container">
@@ -3389,12 +3645,14 @@
       var lbImg = document.getElementById("lightboxImg");
       var lbTitle = document.getElementById("lightboxTitle");
       var lbClose = document.getElementById("lightboxClose");
+      var lbTag = dialog ? dialog.querySelector(".illust-tag") : null;
 
-      function openLightbox(src, title, alt) {
+      function openLightbox(src, title, alt, tagLabel) {
         if (!dialog || typeof dialog.showModal !== "function") return;
         lbImg.src = src;
         lbImg.alt = alt || title;
         lbTitle.textContent = title;
+        if (lbTag) lbTag.textContent = tagLabel || "Imagen ilustrativa";
         dialog.showModal();
       }
 
@@ -3519,6 +3777,90 @@
       };
 
       var CERV_BASE = PROJECTS.cervantes.assetsBase;
+
+      /**
+       * Historial de etapas completadas (escalable).
+       * Para subir fotos de una etapa entregada:
+       * 1) Copiá las fotos en: assets/historial/cervantes/<id>/
+       * 2) Ejecutá: node scripts/procesar-fotos-historial.js cervantes <id>
+       * 3) Pegá los objetos resultantes dentro de `photos: [...]`
+       */
+      var COMPLETED_STAGES = [
+        {
+          id: "etapa-2",
+          project: "cervantes",
+          stage: "Etapa 2",
+          badge: "Etapa completada y entregada",
+          unitsLabel: "5 dúplex entregados",
+          title: "Complejo de 5 dúplex",
+          description: "Etapa compuesta por cinco unidades tipo dúplex totalmente construidas, entregadas y hoy habitadas dentro del mismo complejo con acceso por calle Cervantes. Son la muestra real de terminaciones y calidad constructiva que podés ver al recorrer el lugar.",
+          highlights: [
+            "5 unidades tipo dúplex",
+            "Totalmente vendida y entregada",
+            "Familias viviendo actualmente",
+            "Visible al visitar el complejo"
+          ],
+          photos: [],
+          visitWa: "https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20para%20conocer%20los%20d%C3%BAplex%20ya%20entregados%20de%20la%20Etapa%202."
+        }
+      ];
+
+      var completedListEl = document.getElementById("completedStagesList");
+      if (completedListEl) {
+        completedListEl.innerHTML = COMPLETED_STAGES.map(function (st) {
+          var chips = st.highlights.map(function (h) {
+            return "<li>" + h + "</li>";
+          }).join("");
+
+          var mediaHtml = "";
+          if (st.photos && st.photos.length > 0) {
+            mediaHtml = '<div class="history-photos">' + st.photos.map(function (p, idx) {
+              var tag = p.realPhoto ? "Obra entregada · Foto real" : "Imagen ilustrativa";
+              return (
+                '<button class="history-photo-btn" type="button" data-hist-stage="' + st.id + '" data-hist-idx="' + idx + '">' +
+                  '<div class="media-frame">' +
+                    '<img src="' + p.src + '" alt="' + p.alt + '" loading="lazy" />' +
+                    '<span class="illust-tag">' + tag + '</span>' +
+                  '</div>' +
+                '</button>'
+              );
+            }).join("") + '</div>';
+          }
+
+          return (
+            '<article class="history-card" data-stage-id="' + st.id + '">' +
+              '<div class="history-meta">' +
+                '<span class="pill-delivered">' + st.badge + '</span>' +
+                '<h3 class="history-stage-name">' + st.stage + '</h3>' +
+                '<span class="history-count">' + st.unitsLabel + '</span>' +
+              '</div>' +
+              '<div class="history-content">' +
+                '<h3>' + st.title + '</h3>' +
+                '<p>' + st.description + '</p>' +
+                '<ul class="unit-features" style="margin-top:2px;">' + chips + '</ul>' +
+                mediaHtml +
+                '<div class="history-visit-bar">' +
+                  '<span>Podés ver esta etapa terminada al recorrer el complejo.</span>' +
+                  '<a class="history-visit-link" href="' + st.visitWa + '" target="_blank" rel="noopener noreferrer">Coordinar visita por WhatsApp &rarr;</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        completedListEl.querySelectorAll(".history-photo-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var stId = btn.getAttribute("data-hist-stage");
+            var idx = parseInt(btn.getAttribute("data-hist-idx"), 10);
+            var st = COMPLETED_STAGES.find(function (s) { return s.id === stId; });
+            if (!st || !st.photos[idx]) return;
+            var p = st.photos[idx];
+            var tag = p.realPhoto ? "Obra entregada · Foto real" : "Imagen ilustrativa";
+            openLightbox(p.src, st.stage + " · " + st.title, p.alt, tag);
+          });
+        });
+      }
+
       var UNITS = {
         "etapa-3-pa": {
           project: "cervantes",
