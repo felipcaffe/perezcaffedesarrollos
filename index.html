@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Perez Caffe Desarrollos · Proyectos Cervantes y Carrodilla</title>
-  <meta name="description" content="Desarrollos inmobiliarios en Mendoza. Complejo Cervantes en Godoy Cruz (2 dormitorios con cochera desde USD 70.000) y próximo proyecto Carrodilla." />
+  <meta name="description" content="Desarrollos inmobiliarios en Godoy Cruz, Mendoza. Complejo Cervantes (departamentos y dúplex desde USD 70.000) y Proyecto Carrodilla (locales comerciales y lotes en venta)." />
   <link rel="canonical" href="https://perezcaffedesarrollos.com/" />
   <meta property="og:title" content="Perez Caffe Desarrollos · Proyectos Cervantes y Carrodilla" />
-  <meta property="og:description" content="Complejo Cervantes en venta en Godoy Cruz desde USD 70.000 y próximo lanzamiento en calle La Carrodilla." />
+  <meta property="og:description" content="Complejo Cervantes (departamentos desde USD 70.000) y Proyecto Carrodilla (locales comerciales y lotes en venta en Godoy Cruz)." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://perezcaffedesarrollos.com/" />
   <meta property="og:image" content="https://perezcaffedesarrollos.com/assets/proyectos/cervantes/og-portada.jpg" />
@@ -623,107 +623,375 @@
       display: none;
     }
 
-    /* ================= VISTA PROYECTO CARRODILLA (PRÓXIMAMENTE) ================= */
-    .upcoming-shell {
-      display: grid;
-      grid-template-columns: 1fr;
+    /* ================= PROYECTO CARRODILLA (2 SECTORES + PLANO DE LOTES) ================= */
+    .btn-wa-consult {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 540px) {
+      .btn-wa-consult,
+      #proyecto-carrodilla .btn {
+        width: 100%;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.25;
+        padding: 12px 16px;
+      }
+    }
+
+    .carr-sector-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--graphite);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .carr-commercial-card {
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1px solid var(--border-strong);
       background: var(--surface);
-    }
-
-    @media (min-width: 900px) {
-      .upcoming-shell {
-        grid-template-columns: 1.15fr 0.85fr;
-      }
-    }
-
-    .upcoming-main {
-      padding: 32px 24px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
     }
 
-    @media (min-width: 768px) {
-      .upcoming-main {
-        padding: 46px 44px;
+    .carr-commercial-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--surface-warm);
+      text-align: left;
+    }
+
+    .carr-commercial-media {
+      aspect-ratio: 16 / 8;
+      max-height: 490px;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .carr-commercial-media {
+        aspect-ratio: 16 / 9;
       }
     }
 
-    .upcoming-main h2 {
+    .carr-commercial-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms var(--ease);
+    }
+
+    .carr-commercial-trigger:hover img {
+      transform: scale(1.02);
+    }
+
+    .carr-commercial-body {
+      padding: 26px 22px 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: end;
+    }
+
+    @media (min-width: 880px) {
+      .carr-commercial-body {
+        padding: 34px 38px 36px;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 36px;
+      }
+    }
+
+    .carr-commercial-copy h3 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(34px, 5vw, 50px);
+      font-size: clamp(28px, 3.8vw, 38px);
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.1;
       color: var(--graphite);
+      font-variant-numeric: lining-nums;
     }
 
-    .upcoming-main p {
-      margin: 0;
-      font-size: 16px;
-      line-height: 1.62;
+    .carr-commercial-copy p {
+      margin: 12px 0 0;
+      font-size: 15.5px;
       color: var(--ink-2);
-      max-width: 52ch;
+      line-height: 1.6;
+      max-width: 60ch;
     }
 
-    .upcoming-actions {
-      margin-top: 6px;
+    .carr-consult-box {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 12px;
     }
 
-    .upcoming-aside {
-      padding: 30px 24px;
-      background: var(--graphite);
-      color: #FAF7F2;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 20px;
+    .carr-consult-legend {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-2);
+      line-height: 1.45;
     }
 
-    @media (min-width: 768px) {
-      .upcoming-aside {
-        padding: 44px 40px;
+    .carr-renders-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    @media (min-width: 780px) {
+      .carr-renders-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
       }
     }
 
-    .upcoming-points {
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    .carr-lots-layout {
       display: grid;
-      gap: 18px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
     }
 
-    .upcoming-points li {
-      padding-top: 16px;
-      border-top: 1px solid rgba(250, 247, 242, 0.16);
+    @media (min-width: 960px) {
+      .carr-lots-layout {
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: 32px;
+      }
     }
 
-    .upcoming-points li:first-child {
-      padding-top: 0;
-      border-top: 0;
+    .carr-plan-card {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      overflow: hidden;
     }
 
-    .upcoming-points strong {
+    .carr-plan-stage {
+      position: relative;
+      width: 100%;
+      background: #FFFFFF;
+    }
+
+    .carr-plan-stage img {
+      width: 100%;
+      height: auto;
       display: block;
+    }
+
+    .carr-plan-stage .illust-tag {
+      top: 12px;
+      bottom: auto;
+      right: 12px;
+    }
+
+    .carr-plan-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .lot-poly-avail {
+      fill: rgba(30, 126, 69, 0.14);
+      stroke: #1E7E45;
+      stroke-width: 3;
+      cursor: pointer;
+      transition: fill 180ms var(--ease), stroke-width 180ms var(--ease);
+    }
+
+    .lot-poly-avail:hover,
+    .lot-poly-avail.is-selected {
+      fill: rgba(30, 126, 69, 0.34);
+      stroke: #12522C;
+      stroke-width: 5;
+    }
+
+    .lot-poly-comm {
+      fill: rgba(184, 136, 72, 0.22);
+      stroke: #9C6F34;
+      stroke-width: 3;
+      cursor: pointer;
+      transition: fill 180ms var(--ease);
+    }
+
+    .lot-poly-comm:hover {
+      fill: rgba(184, 136, 72, 0.38);
+    }
+
+    .lot-poly-closed {
+      fill: rgba(90, 90, 102, 0.16);
+      stroke: rgba(90, 90, 102, 0.48);
+      stroke-width: 2;
+      stroke-dasharray: 7 5;
+    }
+
+    .carr-plan-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .carr-legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-swatch.is-avail {
+      background: rgba(30, 126, 69, 0.28);
+      border: 1.5px solid #1E7E45;
+    }
+
+    .legend-swatch.is-comm {
+      background: rgba(184, 136, 72, 0.32);
+      border: 1.5px solid #9C6F34;
+    }
+
+    .legend-swatch.is-closed {
+      background: rgba(90, 90, 102, 0.22);
+      border: 1.5px dashed #6A6873;
+    }
+
+    .carr-plan-zoom-btn {
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
       font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 5px;
+      font-weight: 600;
+      color: var(--gold-text);
     }
 
-    .upcoming-points span {
-      display: block;
-      font-size: 15px;
-      color: rgba(250, 247, 242, 0.88);
-      line-height: 1.5;
+    .carr-plan-zoom-btn:hover {
+      border-color: var(--graphite);
+      color: var(--graphite);
+    }
+
+    .carr-lots-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .carr-lots-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .carr-lots-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .carr-lot-card {
+      padding: 15px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .carr-lot-card:hover {
+      border-color: var(--graphite);
+      transform: translateY(-1px);
+    }
+
+    .carr-lot-card.is-selected {
+      border-color: var(--wa);
+      box-shadow: 0 8px 22px rgba(30, 126, 69, 0.12);
+      background: #FFFFFF;
+    }
+
+    .carr-lot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .carr-lot-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--graphite);
+      font-variant-numeric: lining-nums;
+    }
+
+    .carr-lot-pos {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.35;
+    }
+
+    .carr-lot-wa {
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--wa);
+    }
+
+    .carr-lot-wa:hover {
+      color: var(--wa-hover);
+      text-decoration: underline;
+    }
+
+    .carr-notice-note {
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-variant-numeric: lining-nums;
     }
 
     /* ================= SHARED SECTION HEADERS ================= */
@@ -753,6 +1021,7 @@
       font-size: clamp(32px, 5vw, 48px);
       line-height: 1.1;
       letter-spacing: -0.015em;
+      font-variant-numeric: lining-nums;
       color: var(--graphite);
     }
 
@@ -2892,10 +3161,10 @@
           <button class="project-card-btn" type="button" role="tab" id="tab-carrodilla" aria-selected="false" aria-controls="proyecto-carrodilla" data-select-project="carrodilla">
             <div class="project-card-top">
               <span class="project-card-title">Carrodilla</span>
-              <span class="pill-soon">Próximamente</span>
+              <span class="status-pill">En venta</span>
             </div>
-            <span class="project-card-loc">Calle La Carrodilla · Mendoza</span>
-            <span class="project-card-meta">Nuevo complejo en preparación · Sumate para enterarte primero</span>
+            <span class="project-card-loc">Las Tortugas, Godoy Cruz · Calle Carrodilla</span>
+            <span class="project-card-meta">Locales comerciales al frente + 7 lotes internos a la venta</span>
           </button>
         </div>
       </div>
@@ -3635,54 +3904,267 @@
 
     </div><!-- /proyecto-cervantes -->
 
-    <!-- ================= PROYECTO 2: CARRODILLA (PRÓXIMAMENTE) ================= -->
+    <!-- ================= PROYECTO 2: CARRODILLA ================= -->
     <div id="proyecto-carrodilla" class="project-panel" role="tabpanel" aria-labelledby="tab-carrodilla" hidden>
-      <section class="band" aria-labelledby="carrodilla-title">
+
+      <!-- PARTE 1: FRENTE COMERCIAL A LA CALLE (LOTES 1 Y 11) -->
+      <section class="band" id="carrodilla-comercial" aria-labelledby="carrodilla-title">
         <div class="container">
-          <div class="upcoming-shell">
-            <div class="upcoming-main">
-              <div>
-                <span class="pill-soon">Próximamente</span>
+          <div class="section-head">
+            <p class="eyebrow">Las Tortugas, Godoy Cruz · Calle Carrodilla</p>
+            <h2 id="carrodilla-title">Proyecto Carrodilla</h2>
+            <p>
+              Un desarrollo organizado en dos sectores complementarios sobre calle Carrodilla (entre Javier Morales y Julio A. Roca): locales comerciales sobre todo el frente hacia la calle y un conjunto habitacional interno con acceso privado.
+            </p>
+          </div>
+
+          <article class="carr-commercial-card">
+            <button
+              class="carr-commercial-trigger gallery-trigger"
+              type="button"
+              data-lightbox-src="./assets/proyectos/carrodilla/frente-locales-comerciales.webp"
+              data-lightbox-title="Frente de locales comerciales hacia calle Carrodilla (Lotes 1 y 11)"
+            >
+              <div class="media-frame carr-commercial-media">
+                <img
+                  src="./assets/proyectos/carrodilla/frente-locales-comerciales.webp"
+                  alt="Render del frente de locales comerciales sobre calle Carrodilla ocupando los lotes 1 y 11 con estacionamiento frontal y portón central de acceso"
+                  width="1536"
+                  height="726"
+                  loading="lazy"
+                />
+                <span class="illust-tag">Imagen ilustrativa</span>
               </div>
-              <h2 id="carrodilla-title">Carrodilla</h2>
-              <p>
-                Nuestro próximo desarrollo en calle La Carrodilla, actualmente en etapa de preparación. Mantenemos el mismo criterio constructivo, terminaciones y seriedad que nos respaldan desde hace más de 20 años.
-              </p>
-              <p>
-                Todavía no abrimos la comercialización de unidades. Si querés recibir planos, tipologías y valores apenas lancemos el proyecto, escribinos por WhatsApp y te avisamos primero.
-              </p>
-              <div class="upcoming-actions">
+            </button>
+
+            <div class="carr-commercial-body">
+              <div class="carr-commercial-copy">
+                <span class="carr-sector-tag">Parte 01 · Frente hacia calle Carrodilla</span>
+                <h3>Locales comerciales al frente (Lotes 1 y 11)</h3>
+                <p>
+                  Sobre el frente hacia la calle de todo el desarrollo se ubican los locales comerciales, ocupando los lotes 1 y 11 del plano a ambos lados del ingreso vehicular y peatonal al complejo. Cuentan con vidrieras en doble altura, excelente visibilidad sobre calle Carrodilla y dársenas de estacionamiento frontal.
+                </p>
+                <ul class="unit-features" style="margin-top:16px;">
+                  <li class="feature-highlight">Ocupan Lotes 1 y 11</li>
+                  <li>Frente directo a calle Carrodilla</li>
+                  <li>Doble altura vidriada</li>
+                  <li>Estacionamiento frontal</li>
+                </ul>
+              </div>
+
+              <div class="carr-consult-box">
+                <p class="carr-consult-legend">
+                  <strong>Sector comercial frontal.</strong> Para confirmar medidas y valores, consultanos.
+                </p>
                 <a
-                  class="btn btn-wa"
-                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20recibir%20novedades%20del%20pr%C3%B3ximo%20proyecto%20en%20Carrodilla."
+                  class="btn btn-wa btn-wa-consult"
+                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%20y%20valores%20del%20sector%20de%20locales%20comerciales%20(Lotes%201%20y%2011)%20en%20Carrodilla."
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-                  Avisame cuando salga Carrodilla
+                  Para confirmar medidas y valores, consultanos
                 </a>
-                <button class="btn btn-outline-dark" type="button" id="backToCervantesBtn">
-                  Ver unidades en venta en Cervantes
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PARTE 2: LOTES HABITACIONALES A LA VENTA (LOTES 3 AL 9) + RENDERS + PLANO -->
+      <section class="band band-warm" id="carrodilla-lotes" aria-labelledby="carr-lots-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="carr-sector-tag">Parte 02 · Interior del conjunto habitacional</span>
+            <h2 id="carr-lots-title">Lotes a la venta (Lotes 3 al 9)</h2>
+            <p>
+              Hacia el interior del complejo, con acceso privado por portón central y circulación por callejón comunero arbolado de 8 metros, se encuentran a la venta los lotes 3, 4, 5, 6, 7, 8 y 9.
+            </p>
+          </div>
+
+          <!-- Renders del conjunto interior -->
+          <div class="carr-renders-grid">
+            <figure class="gallery-item">
+              <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-01.webp" data-lightbox-title="Callejón interno arbolado e ingreso · Proyecto Carrodilla">
+                <div class="media-frame">
+                  <img src="./assets/proyectos/carrodilla/conjunto-render-01.webp" alt="Render del callejón comunero arbolado y portón de acceso interno del proyecto Carrodilla" width="1536" height="892" loading="lazy" />
+                  <span class="illust-tag">Imagen ilustrativa</span>
+                </div>
+                <figcaption class="gallery-caption">
+                  <strong>Callejón interno e ingreso</strong>
+                  <span class="gallery-stage">Carrodilla · Conjunto</span>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="gallery-item">
+              <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-02.webp" data-lightbox-title="Perspectiva de veredas y arquitectura proyectada · Carrodilla">
+                <div class="media-frame">
+                  <img src="./assets/proyectos/carrodilla/conjunto-render-02.webp" alt="Render de la circulación interna, veredas y fachadas en piedra del conjunto habitacional Carrodilla" width="1536" height="892" loading="lazy" />
+                  <span class="illust-tag">Imagen ilustrativa</span>
+                </div>
+                <figcaption class="gallery-caption">
+                  <strong>Perspectiva del conjunto</strong>
+                  <span class="gallery-stage">Carrodilla · Conjunto</span>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="gallery-item">
+              <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-03.webp" data-lightbox-title="Entorno residencial interno · Proyecto Carrodilla">
+                <div class="media-frame">
+                  <img src="./assets/proyectos/carrodilla/conjunto-render-03.webp" alt="Render del entorno tranquilo y arbolado en el interior del complejo Carrodilla" width="1536" height="890" loading="lazy" />
+                  <span class="illust-tag">Imagen ilustrativa</span>
+                </div>
+                <figcaption class="gallery-caption">
+                  <strong>Entorno tranquilo y arbolado</strong>
+                  <span class="gallery-stage">Carrodilla · Conjunto</span>
+                </figcaption>
+              </button>
+            </figure>
+          </div>
+
+          <!-- Plano interactivo + 7 lotes a la venta -->
+          <div class="carr-lots-layout">
+
+            <!-- Plano de lotes -->
+            <div class="carr-plan-card">
+              <div class="carr-plan-stage">
+                <img
+                  src="./assets/proyectos/carrodilla/plano-lotes.webp"
+                  alt="Plano general de subdivisión de lotes del Conjunto Habitacional Carrodilla en Las Tortugas, Godoy Cruz"
+                  width="1400"
+                  height="1691"
+                  loading="lazy"
+                />
+                <span class="illust-tag">Imagen ilustrativa</span>
+
+                <svg class="carr-plan-svg" viewBox="0 0 1400 1691" aria-label="Mapa interactivo de lotes en Carrodilla">
+                  <!-- Frente comercial: Lotes 1 y 11 -->
+                  <polygon class="lot-poly-comm" points="437,1257 628,1274 613,1436 422,1428" data-scroll-comm="1" role="button" tabindex="0" aria-label="Lote 1: sector de locales comerciales al frente" />
+                  <polygon class="lot-poly-comm" points="715,1282 816,1291 802,1445 701,1440" data-scroll-comm="11" role="button" tabindex="0" aria-label="Lote 11: sector de locales comerciales al frente" />
+
+                  <!-- Fuera de venta: Lotes 2 y 10 -->
+                  <polygon class="lot-poly-closed" points="456,1055 647,1072 628,1274 437,1257" aria-label="Lote 2: no disponible para la venta" />
+                  <polygon class="lot-poly-closed" points="832,511 888,518 816,1291 715,1282 781,583 824,548" aria-label="Lote 10: no disponible para la venta" />
+
+                  <!-- Lotes a la venta: Lotes 3 al 9 -->
+                  <polygon class="lot-poly-avail" points="469,911 660,928 647,1072 456,1055" data-carr-lot="3" role="button" tabindex="0" aria-label="Seleccionar Lote 3 disponible" />
+                  <polygon class="lot-poly-avail" points="482,768 673,785 660,928 469,911" data-carr-lot="4" role="button" tabindex="0" aria-label="Seleccionar Lote 4 disponible" />
+                  <polygon class="lot-poly-avail" points="496,625 686,642 673,785 482,768" data-carr-lot="5" role="button" tabindex="0" aria-label="Seleccionar Lote 5 disponible" />
+                  <polygon class="lot-poly-avail" points="512,477 657,493 662,520 692,568 686,642 496,625" data-carr-lot="6" role="button" tabindex="0" aria-label="Seleccionar Lote 6 disponible" />
+                  <polygon class="lot-poly-avail" points="542,167 673,183 652,403 520,388" data-carr-lot="7" role="button" tabindex="0" aria-label="Seleccionar Lote 7 disponible" />
+                  <polygon class="lot-poly-avail" points="673,183 796,198 775,418 652,403" data-carr-lot="8" role="button" tabindex="0" aria-label="Seleccionar Lote 8 disponible" />
+                  <polygon class="lot-poly-avail" points="796,198 918,213 897,433 775,418" data-carr-lot="9" role="button" tabindex="0" aria-label="Seleccionar Lote 9 disponible" />
+                </svg>
+              </div>
+
+              <div class="carr-plan-footer">
+                <div class="carr-legend-row">
+                  <span class="legend-item"><span class="legend-swatch is-avail"></span>A la venta (Lotes 3 al 9)</span>
+                  <span class="legend-item"><span class="legend-swatch is-comm"></span>Locales comerciales (Lotes 1 y 11)</span>
+                  <span class="legend-item"><span class="legend-swatch is-closed"></span>No están a la venta (Lotes 2 y 10)</span>
+                </div>
+                <button class="carr-plan-zoom-btn" type="button" id="carrPlanZoomBtn">
+                  Ampliar plano completo
                 </button>
               </div>
             </div>
 
-            <div class="upcoming-aside">
-              <ul class="upcoming-points">
-                <li>
-                  <strong>Ubicación del desarrollo</strong>
-                  <span>Sobre calle La Carrodilla, Mendoza.</span>
-                </li>
-                <li>
-                  <strong>Estado actual</strong>
-                  <span>En preparación. Próximamente publicaremos planos, renders y unidades disponibles en esta misma sección.</span>
-                </li>
-                <li>
-                  <strong>Trayectoria comprobable</strong>
-                  <span>Mientras tanto, podés recorrer nuestras obras terminadas y en ejecución en el Complejo Cervantes, Godoy Cruz.</span>
-                </li>
-              </ul>
+            <!-- Listado de los 7 lotes a la venta + CTA pedido -->
+            <div class="carr-lots-panel">
+              <div class="carr-consult-box" style="background: var(--surface);">
+                <p class="carr-consult-legend" id="carrSelectedLegend">
+                  <strong>Lotes 3, 4, 5, 6, 7, 8 y 9 disponibles.</strong> Tocá un lote en el plano o en la lista para seleccionarlo. Para confirmar medidas y valores, consultanos.
+                </p>
+                <a
+                  class="btn btn-wa btn-wa-consult"
+                  id="carrMainWaBtn"
+                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%20y%20valores%20de%20los%20lotes%20a%20la%20venta%20en%20Carrodilla."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                  <span id="carrMainWaLabel">Para confirmar medidas y valores, consultanos</span>
+                </a>
+              </div>
+
+              <div class="carr-lots-grid" id="carrLotsGrid">
+                <article class="carr-lot-card" data-carr-card="3">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Lote 3</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="carr-lot-pos">Frente al callejón comunero central · Para confirmar medidas y valores, consultanos.</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%20y%20valores%20del%20Lote%203%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 3 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-carr-card="4">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Lote 4</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="carr-lot-pos">Frente al callejón comunero central · Para confirmar medidas y valores, consultanos.</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%20y%20valores%20del%20Lote%204%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 4 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-carr-card="5">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Lote 5</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="carr-lot-pos">Frente al callejón comunero central · Para confirmar medidas y valores, consultanos.</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%20y%20valores%20del%20Lote%205%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 5 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-carr-card="6">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Lote 6</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="carr-lot-pos">Sector rotonda interna del complejo · Para confirmar medidas y valores, consultanos.</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%20y%20valores%20del%20Lote%206%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 6 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-carr-card="7">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Lote 7</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Para confirmar medidas y valores, consultanos.</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%20y%20valores%20del%20Lote%207%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 7 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-carr-card="8">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Lote 8</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Para confirmar medidas y valores, consultanos.</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%20y%20valores%20del%20Lote%208%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 8 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-carr-card="9">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Lote 9</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Para confirmar medidas y valores, consultanos.</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%20y%20valores%20del%20Lote%209%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 9 &rarr;</a>
+                </article>
+              </div>
+
+              <div class="carr-notice-note">
+                Nota sobre el plano: los lotes 1 y 11 corresponden al sector de locales comerciales al frente; los lotes 2 y 10 no se encuentran a la venta. Superficies del plano sujetas a confirmación definitiva.
+              </div>
+
+              <div>
+                <button class="btn btn-outline-dark" type="button" id="backToCervantesBtn">
+                  Ver departamentos y dúplex en Complejo Cervantes
+                </button>
+              </div>
             </div>
+
           </div>
         </div>
       </section>
@@ -3697,7 +4179,7 @@
         <div class="footer-brand">
           <img class="footer-logo" src="./assets/marca/logo-perez-caffe.png" alt="Logo Perez Caffe Desarrollos" width="210" height="150" loading="lazy" />
           <p>
-            Proyectos Cervantes (Godoy Cruz, en venta) y Carrodilla (próximamente). Más de 20 años construyendo y entregando en Mendoza.
+            Proyectos Cervantes y Carrodilla en Godoy Cruz, Mendoza. Más de 20 años construyendo y entregando obras propias.
           </p>
         </div>
 
@@ -3992,6 +4474,72 @@
         });
       }
 
+      // 5b. Interactividad del plano de lotes de Carrodilla (Lotes 3 al 9 + Locales 1 y 11)
+      var carrPolys = document.querySelectorAll("[data-carr-lot]");
+      var carrCards = document.querySelectorAll("[data-carr-card]");
+      var carrSelectedLegend = document.getElementById("carrSelectedLegend");
+      var carrMainWaBtn = document.getElementById("carrMainWaBtn");
+      var carrPlanZoomBtn = document.getElementById("carrPlanZoomBtn");
+
+      function selectCarrodillaLot(lotNum) {
+        carrPolys.forEach(function (poly) {
+          poly.classList.toggle("is-selected", poly.getAttribute("data-carr-lot") === String(lotNum));
+        });
+        carrCards.forEach(function (card) {
+          card.classList.toggle("is-selected", card.getAttribute("data-carr-card") === String(lotNum));
+        });
+        if (carrSelectedLegend) {
+          carrSelectedLegend.innerHTML = "<strong>Lote " + lotNum + " seleccionado (Disponible).</strong> Para confirmar medidas y valores, consultanos.";
+        }
+        if (carrMainWaBtn) {
+          carrMainWaBtn.href = "https://wa.me/5492617735418?text=" + encodeURIComponent(
+            "Hola, vi la web de Perez Caffe Desarrollos y quiero confirmar medidas y valores del Lote " + lotNum + " en el proyecto Carrodilla."
+          );
+        }
+      }
+
+      carrPolys.forEach(function (poly) {
+        poly.addEventListener("click", function () {
+          var lot = poly.getAttribute("data-carr-lot");
+          selectCarrodillaLot(lot);
+          var card = document.querySelector('[data-carr-card="' + lot + '"]');
+          if (card && window.innerWidth < 960) {
+            card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+        poly.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectCarrodillaLot(poly.getAttribute("data-carr-lot"));
+          }
+        });
+      });
+
+      carrCards.forEach(function (card) {
+        card.addEventListener("click", function (e) {
+          if (e.target.closest("a")) return;
+          selectCarrodillaLot(card.getAttribute("data-carr-card"));
+        });
+      });
+
+      document.querySelectorAll("[data-scroll-comm]").forEach(function (poly) {
+        poly.addEventListener("click", function () {
+          var commSec = document.getElementById("carrodilla-comercial");
+          if (commSec) commSec.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      if (carrPlanZoomBtn) {
+        carrPlanZoomBtn.addEventListener("click", function () {
+          openLightbox(
+            "./assets/proyectos/carrodilla/plano-lotes.webp",
+            "Proyecto Carrodilla · Plano general de lotes (Las Tortugas, Godoy Cruz)",
+            "Plano general de subdivisión de lotes del Conjunto Habitacional Carrodilla",
+            "Imagen ilustrativa"
+          );
+        });
+      }
+
       // 6. Catálogo estructurado por proyecto + Drawer lateral de ficha + deep-linking (?unidad=...)
       var PROJECTS = {
         cervantes: {
@@ -4001,7 +4549,7 @@
         },
         carrodilla: {
           name: "Carrodilla",
-          status: "proximamente",
+          status: "en-venta",
           assetsBase: "./assets/proyectos/carrodilla/"
         }
       };
