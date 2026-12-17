@@ -1,0 +1,3815 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perez Caffe Desarrollos · Proyectos Cervantes y Carrodilla</title>
+  <meta name="description" content="Desarrollos inmobiliarios en Mendoza. Complejo Cervantes en Godoy Cruz (2 dormitorios con cochera desde USD 70.000) y próximo proyecto Carrodilla." />
+  <meta property="og:title" content="Perez Caffe Desarrollos · Proyectos Cervantes y Carrodilla" />
+  <meta property="og:description" content="Complejo Cervantes en venta en Godoy Cruz desde USD 70.000 y próximo lanzamiento en calle La Carrodilla." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://felipcaffe.github.io/perezcaffedesarrollos/" />
+  <meta property="og:image" content="https://felipcaffe.github.io/perezcaffedesarrollos/assets/proyectos/cervantes/og-portada.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="./assets/marca/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Marca Perez Caffe Desarrollos (del logo) + ritmo Warm Editorial */
+      --bg: #FAF7F2;
+      --surface: #FFFDF9;
+      --surface-warm: #F2ECE2;
+      --graphite: #303038;
+      --graphite-deep: #23232A;
+      --ink-2: #504F59;
+      --muted: #6A6873;
+      --gold: #B88848;
+      --gold-text: #8A622D;
+      --gold-light: #DFBA84;
+      --gold-tint: rgba(184, 136, 72, 0.14);
+      --border: #E4DCD1;
+      --border-strong: #D3C8B9;
+      --wa: #1E7E45;
+      --wa-hover: #176637;
+      --wa-active: #12522C;
+
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --radius-sm: 10px;
+      --radius-btn: 12px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --elev-hover: 0 14px 36px rgba(48, 48, 56, 0.08);
+      --elev-float: 0 10px 28px rgba(35, 35, 42, 0.24);
+      --focus-ring: 0 0 0 3px rgba(184, 136, 72, 0.42);
+
+      --container-max: 1180px;
+      --gutter: 16px;
+      --section-y: 56px;
+      --header-h: 62px;
+
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --gutter: 28px;
+        --section-y: 80px;
+        --header-h: 70px;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      :root {
+        --gutter: 36px;
+        --section-y: 96px;
+        --header-h: 72px;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--graphite);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ================= HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      border-radius: 6px;
+    }
+
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    @media (min-width: 768px) {
+      .brand-logo {
+        height: 48px;
+      }
+    }
+
+    .site-nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .site-nav a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-2);
+      white-space: nowrap;
+      padding-block: 6px;
+      position: relative;
+      transition: color 180ms var(--ease);
+    }
+
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 200ms var(--ease);
+    }
+
+    .site-nav a:hover {
+      color: var(--graphite);
+    }
+
+    .site-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    @media (min-width: 900px) {
+      .site-nav {
+        display: flex;
+      }
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 20px;
+      border-radius: var(--radius-btn);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.1;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 140ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-wa {
+      background-color: var(--wa);
+      color: #FFFFFF;
+      border-color: var(--wa);
+    }
+
+    .btn-wa:hover {
+      background-color: var(--wa-hover);
+      border-color: var(--wa-hover);
+    }
+
+    .btn-wa:active {
+      background-color: var(--wa-active);
+    }
+
+    .btn-dark {
+      background-color: var(--graphite);
+      color: #FAF7F2;
+      border-color: var(--graphite);
+    }
+
+    .btn-dark:hover {
+      background-color: var(--graphite-deep);
+      border-color: var(--graphite-deep);
+    }
+
+    .btn-wa-sm {
+      min-height: 38px;
+      padding: 8px 14px;
+      font-size: 14px;
+    }
+
+    .btn-outline-light {
+      background: rgba(250, 247, 242, 0.12);
+      color: #FAF7F2;
+      border-color: rgba(250, 247, 242, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(250, 247, 242, 0.22);
+      border-color: #FAF7F2;
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--graphite);
+      border-color: var(--graphite);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--graphite);
+      color: #FAF7F2;
+    }
+
+    .btn-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ================= IMAGE CAPTION BADGE ================= */
+    .media-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--surface-warm);
+    }
+
+    .illust-tag {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 3;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(35, 35, 42, 0.74);
+      color: #FAF7F2;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    /* ================= SECTION 1: HERO ================= */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: calc(100dvh - var(--header-h));
+      max-height: 760px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background-color: var(--graphite-deep);
+    }
+
+    @media (max-width: 767px) {
+      .hero {
+        min-height: 530px;
+        max-height: 660px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        min-height: min(82dvh, 720px);
+        align-items: center;
+      }
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(28, 28, 35, 0.18) 0%,
+        rgba(28, 28, 35, 0.36) 38%,
+        rgba(24, 24, 30, 0.88) 78%,
+        rgba(24, 24, 30, 0.95) 100%
+      );
+    }
+
+    @media (min-width: 1024px) {
+      .hero-scrim {
+        background: linear-gradient(
+          98deg,
+          rgba(24, 24, 30, 0.92) 0%,
+          rgba(24, 24, 30, 0.78) 44%,
+          rgba(24, 24, 30, 0.28) 76%,
+          rgba(24, 24, 30, 0.14) 100%
+        );
+      }
+    }
+
+    .hero .illust-tag {
+      top: 14px;
+      bottom: auto;
+      right: 14px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero .illust-tag {
+        top: auto;
+        bottom: 18px;
+        right: 24px;
+      }
+    }
+
+    .hero-content {
+      width: 100%;
+      padding-top: 96px;
+      padding-bottom: 26px;
+      color: #FAF7F2;
+    }
+
+    @media (min-width: 768px) {
+      .hero-content {
+        padding-top: 64px;
+        padding-bottom: 52px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-content {
+        padding-top: 48px;
+        padding-bottom: 48px;
+      }
+    }
+
+    .hero-stack {
+      max-width: 590px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+      margin: 0 0 12px;
+    }
+
+    .hero .eyebrow {
+      color: var(--gold-light);
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(31px, 7.6vw, 56px);
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+      font-variant-numeric: lining-nums;
+      color: #FAF7F2;
+    }
+
+    .hero-price-accent {
+      color: var(--gold-light);
+      white-space: nowrap;
+    }
+
+    .hero-lead {
+      margin: 12px 0 0;
+      font-size: clamp(15px, 2.2vw, 18px);
+      line-height: 1.5;
+      color: rgba(250, 247, 242, 0.88);
+      max-width: 48ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions .btn-wa {
+        width: 100%;
+      }
+      .hero-actions .btn-outline-light {
+        display: none;
+      }
+    }
+
+    /* ================= SELECTOR DE PROYECTOS (CERVANTES / CARRODILLA) ================= */
+    .projects-band {
+      padding-top: 40px;
+      padding-bottom: 40px;
+      background-color: var(--surface-warm);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .projects-band {
+        padding-top: 52px;
+        padding-bottom: 52px;
+      }
+    }
+
+    .projects-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 24px;
+      margin-bottom: 22px;
+    }
+
+    .projects-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.1;
+      color: var(--graphite);
+    }
+
+    .projects-head p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-2);
+    }
+
+    .projects-switcher {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .projects-switcher {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .project-card-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      text-align: left;
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease), transform 140ms var(--ease), background-color 180ms var(--ease);
+    }
+
+    .project-card-btn:hover {
+      border-color: var(--graphite);
+      transform: translateY(-1px);
+    }
+
+    .project-card-btn[aria-selected="true"] {
+      border-color: var(--graphite);
+      box-shadow: 0 10px 26px rgba(48, 48, 56, 0.1);
+      background: #FFFFFF;
+    }
+
+    .project-card-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--gold);
+    }
+
+    .project-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 32px);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--graphite);
+    }
+
+    .project-card-loc {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .project-card-meta {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: lining-nums;
+    }
+
+    .pill-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-tint);
+      color: var(--gold-text);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill-soon::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .project-panel[hidden] {
+      display: none;
+    }
+
+    /* ================= VISTA PROYECTO CARRODILLA (PRÓXIMAMENTE) ================= */
+    .upcoming-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    @media (min-width: 900px) {
+      .upcoming-shell {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .upcoming-main {
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .upcoming-main {
+        padding: 46px 44px;
+      }
+    }
+
+    .upcoming-main h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 50px);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--graphite);
+    }
+
+    .upcoming-main p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--ink-2);
+      max-width: 52ch;
+    }
+
+    .upcoming-actions {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .upcoming-aside {
+      padding: 30px 24px;
+      background: var(--graphite);
+      color: #FAF7F2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .upcoming-aside {
+        padding: 44px 40px;
+      }
+    }
+
+    .upcoming-points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 18px;
+    }
+
+    .upcoming-points li {
+      padding-top: 16px;
+      border-top: 1px solid rgba(250, 247, 242, 0.16);
+    }
+
+    .upcoming-points li:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .upcoming-points strong {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 5px;
+    }
+
+    .upcoming-points span {
+      display: block;
+      font-size: 15px;
+      color: rgba(250, 247, 242, 0.88);
+      line-height: 1.5;
+    }
+
+    /* ================= SHARED SECTION HEADERS ================= */
+    section.band {
+      padding-block: var(--section-y);
+    }
+
+    section.band-warm {
+      background-color: var(--surface-warm);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 1024px) {
+      .section-head {
+        margin-bottom: 48px;
+      }
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--graphite);
+    }
+
+    .section-head p {
+      margin: 14px 0 0;
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 58ch;
+    }
+
+    /* ================= SECTION 2: POR QUÉ ESTE COMPLEJO ================= */
+    .why-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .why-layout {
+        grid-template-columns: 5fr 7fr;
+        gap: 56px;
+      }
+    }
+
+    .why-aside {
+      display: grid;
+      gap: 24px;
+    }
+
+    .heritage-box {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+    }
+
+    .heritage-num {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 6vw, 58px);
+      font-weight: 600;
+      line-height: 0.95;
+      color: var(--graphite);
+      letter-spacing: -0.02em;
+      font-variant-numeric: lining-nums;
+    }
+
+    .heritage-num span {
+      color: var(--gold);
+    }
+
+    .heritage-text {
+      margin: 10px 0 0;
+      font-size: 15px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .why-photo {
+      border-radius: var(--radius-md);
+      aspect-ratio: 16 / 10;
+      border: 1px solid var(--border);
+    }
+
+    .why-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pillars-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .pillar-item {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 16px;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .pillar-index {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--gold-text);
+      line-height: 1;
+    }
+
+    .pillar-body h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--graphite);
+      line-height: 1.35;
+    }
+
+    .pillar-body p {
+      margin: 6px 0 0;
+      font-size: 15px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    /* ================= EXPLORADOR INTERACTIVO (ESTILO ORBITA) ================= */
+    .explorer-shell {
+      margin-bottom: 36px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--graphite-deep);
+      box-shadow: 0 18px 46px rgba(35, 35, 42, 0.12);
+    }
+
+    .explorer-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--graphite-deep);
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .explorer-stage {
+        aspect-ratio: 16 / 9;
+        max-height: 580px;
+      }
+    }
+
+    .explorer-scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 380ms var(--ease);
+    }
+
+    .explorer-scene.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .explorer-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .explorer-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(22, 22, 28, 0.42) 0%,
+        rgba(22, 22, 28, 0.04) 28%,
+        rgba(22, 22, 28, 0.08) 72%,
+        rgba(22, 22, 28, 0.52) 100%
+      );
+      pointer-events: none;
+    }
+
+    .explorer-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .hotspot-zone {
+      fill: rgba(184, 136, 72, 0.14);
+      stroke: rgba(250, 247, 242, 0.72);
+      stroke-width: 3;
+      cursor: pointer;
+      transition: fill 200ms var(--ease), stroke 200ms var(--ease);
+    }
+
+    .hotspot-zone:hover,
+    .hotspot-zone:focus-visible {
+      fill: rgba(184, 136, 72, 0.34);
+      stroke: #FAF7F2;
+      outline: none;
+    }
+
+    .explorer-topbar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .explorer-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(250, 247, 242, 0.92);
+      color: var(--graphite);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(20, 20, 26, 0.18);
+    }
+
+    .explorer-pill .crumb-sep {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .explorer-pill .crumb-cur {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-warm);
+      color: var(--graphite);
+    }
+
+    .explorer-fs-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: var(--radius-pill);
+      background: rgba(250, 247, 242, 0.92);
+      color: var(--graphite);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(20, 20, 26, 0.18);
+      transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+    }
+
+    .explorer-fs-btn:hover {
+      background: #FFFFFF;
+      transform: scale(1.04);
+    }
+
+    /* Pins flotantes sobre la fachada */
+    .unit-pin {
+      position: absolute;
+      z-index: 5;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(28, 28, 35, 0.86);
+      color: #FAF7F2;
+      border: 1px solid rgba(250, 247, 242, 0.35);
+      backdrop-filter: blur(8px);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(15, 15, 20, 0.36);
+      transition: transform 180ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .unit-pin:hover,
+    .unit-pin:focus-visible {
+      transform: translate(-50%, -54%) scale(1.03);
+      background: var(--graphite);
+      border-color: var(--gold-light);
+    }
+
+    .pin-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38C172;
+      box-shadow: 0 0 0 3px rgba(56, 193, 114, 0.28);
+      flex-shrink: 0;
+    }
+
+    .pin-price {
+      color: var(--gold-light);
+      font-variant-numeric: lining-nums;
+      margin-left: 2px;
+    }
+
+    @media (max-width: 520px) {
+      .unit-pin {
+        padding: 5px 9px;
+        font-size: 11.5px;
+      }
+      .explorer-pill .crumb-root {
+        display: none;
+      }
+      .explorer-pill .crumb-sep {
+        display: none;
+      }
+    }
+
+    /* Tooltip guiado inicial (estilo Orbita) */
+    .explorer-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(24, 24, 30, 0.88);
+      color: #FAF7F2;
+      border: 1px solid rgba(223, 186, 132, 0.35);
+      font-size: 12.5px;
+      line-height: 1.3;
+      max-width: calc(100% - 140px);
+      backdrop-filter: blur(8px);
+      transition: opacity 280ms var(--ease), transform 280ms var(--ease);
+    }
+
+    .explorer-hint.is-hidden {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+
+    .explorer-hint strong {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* Selector de escenas: barra limpia abajo en móvil, píldora flotante derecha en desktop */
+    .explorer-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .scene-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 44px;
+      padding: 8px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.2;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .scene-tab small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .scene-tab:hover {
+      border-color: var(--graphite);
+      color: var(--graphite);
+    }
+
+    .scene-tab[aria-selected="true"] {
+      background: var(--graphite);
+      border-color: var(--graphite);
+      color: #FAF7F2;
+    }
+
+    .scene-tab[aria-selected="true"] small {
+      color: var(--gold-light);
+    }
+
+    @media (min-width: 960px) {
+      .explorer-selector {
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
+        z-index: 7;
+        display: flex;
+        flex-direction: column;
+        width: 152px;
+        padding: 8px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        background: rgba(250, 247, 242, 0.92);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 14px 32px rgba(20, 20, 26, 0.24);
+      }
+      .explorer-shell {
+        position: relative;
+      }
+      .scene-tab {
+        width: 100%;
+        border-color: transparent;
+        background: transparent;
+        padding: 9px 10px;
+      }
+      .scene-tab:not([aria-selected="true"]):hover {
+        background: rgba(48, 48, 56, 0.08);
+        border-color: transparent;
+      }
+      .scene-tab[aria-selected="true"] {
+        background: var(--graphite);
+        border-color: var(--graphite);
+        color: #FAF7F2;
+      }
+    }
+
+    .explorer-stage:fullscreen {
+      max-height: none;
+      aspect-ratio: auto;
+      height: 100vh;
+    }
+
+    /* ================= DRAWER LATERAL FICHA DE UNIDAD (ESTILO ORBITA) ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(24, 24, 30, 0.56);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms var(--ease);
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .unit-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 90;
+      width: min(490px, 100vw);
+      background: var(--surface);
+      color: var(--graphite);
+      box-shadow: -16px 0 48px rgba(20, 20, 26, 0.24);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 300ms var(--ease);
+    }
+
+    @media (min-width: 640px) {
+      .unit-drawer {
+        top: 14px;
+        right: 14px;
+        bottom: 14px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        width: min(470px, calc(100vw - 28px));
+      }
+    }
+
+    .unit-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(30, 126, 69, 0.12);
+      color: #166335;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #1E7E45;
+    }
+
+    .stage-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-warm);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--graphite);
+    }
+
+    .drawer-price-line {
+      margin-top: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .drawer-price {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--graphite);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .drawer-close {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--graphite);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-close:hover {
+      background: var(--graphite);
+      color: #FAF7F2;
+      border-color: var(--graphite);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px 24px;
+      display: grid;
+      gap: 20px;
+      align-content: start;
+    }
+
+    .drawer-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-warm);
+    }
+
+    .drawer-tab {
+      min-height: 38px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .drawer-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--graphite);
+      box-shadow: 0 2px 8px rgba(48, 48, 56, 0.08);
+    }
+
+    .drawer-plan-box {
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .drawer-plan-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #FFFFFF;
+      text-align: left;
+    }
+
+    .drawer-plan-box .illust-tag {
+      top: 8px;
+      bottom: auto;
+      right: 8px;
+    }
+
+    .drawer-plan-box img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      background: #FFFFFF;
+      padding: 8px;
+    }
+
+    .drawer-plan-bar {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .drawer-plan-bar strong {
+      color: var(--gold-text);
+    }
+
+    .drawer-photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .drawer-photo-btn {
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-warm);
+    }
+
+    .drawer-photo-btn:first-child {
+      grid-column: span 2;
+    }
+
+    .drawer-photo-btn .media-frame {
+      aspect-ratio: 16 / 10;
+    }
+
+    .drawer-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .drawer-section-label {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .drawer-note {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--gold-tint);
+      color: var(--graphite);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .drawer-foot {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      display: grid;
+      gap: 8px;
+    }
+
+    .drawer-foot-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+    }
+
+    .drawer-foot-row .btn {
+      padding-inline: 14px;
+      font-size: 14px;
+    }
+
+    .btn-share {
+      min-height: 46px;
+      padding: 0 13px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--graphite);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 400px) {
+      .drawer-foot-row .btn {
+        font-size: 13.5px;
+        padding-inline: 11px;
+        gap: 6px;
+      }
+      .btn-share {
+        padding: 0 10px;
+        font-size: 13px;
+      }
+    }
+
+    .btn-share:hover {
+      border-color: var(--graphite);
+    }
+
+    .unit-footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 480px) {
+      .unit-footer-grid {
+        grid-template-columns: auto 1fr;
+      }
+    }
+
+    .btn-plan-open {
+      background: var(--bg);
+      color: var(--graphite);
+      border-color: var(--border-strong);
+      padding-inline: 15px;
+    }
+
+    .btn-plan-open:hover {
+      background: var(--surface-warm);
+      border-color: var(--graphite);
+    }
+
+    /* ================= SECTION 3: UNIDADES DISPONIBLES ================= */
+    .units-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 820px) {
+      .units-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+    }
+
+    .unit-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
+    }
+
+    .unit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--elev-hover);
+      border-color: var(--border-strong);
+    }
+
+    .unit-media {
+      aspect-ratio: 16 / 10;
+    }
+
+    .unit-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .unit-stage-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(250, 247, 242, 0.94);
+      color: var(--graphite);
+      border: 1px solid rgba(48, 48, 56, 0.14);
+    }
+
+    .unit-stage-badge.is-urgent {
+      background: var(--graphite);
+      color: var(--gold-light);
+      border-color: var(--graphite);
+    }
+
+    .unit-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 22px 20px 24px;
+    }
+
+    @media (min-width: 768px) {
+      .unit-body {
+        padding: 26px 28px 28px;
+      }
+    }
+
+    .unit-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .unit-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 31px);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--graphite);
+    }
+
+    .unit-price-block {
+      margin-top: 14px;
+      padding-block: 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .unit-price {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.4vw, 42px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--graphite);
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: -0.015em;
+    }
+
+    .unit-price-note {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .unit-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .spec-cell {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .spec-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+
+    .spec-value {
+      display: block;
+      margin-top: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .unit-features {
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unit-features li {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--surface-warm);
+      line-height: 1.3;
+    }
+
+    .unit-features li.feature-highlight {
+      background: var(--gold-tint);
+      color: var(--graphite);
+      font-weight: 600;
+    }
+
+    .unit-callout {
+      margin: 14px 0 0;
+      font-size: 14px;
+      color: var(--gold-text);
+      font-weight: 500;
+    }
+
+    .unit-footer {
+      margin-top: auto;
+      padding-top: 22px;
+    }
+
+    .unit-footer .btn {
+      width: 100%;
+    }
+
+    .units-footnote {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 24px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+
+    .units-footnote strong {
+      color: var(--graphite);
+      font-weight: 600;
+    }
+
+    /* ================= SECTION 4: GALERÍA ================= */
+    .gallery-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      min-height: 38px;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--graphite);
+      color: var(--graphite);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--graphite);
+      border-color: var(--graphite);
+      color: #FAF7F2;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 18px;
+      }
+      /* Bento asimétrico sin celdas vacías (9 ítems: 4+2, 2+2+2, 3+3, 3+3) */
+      .gallery-grid.is-all .gallery-item:nth-child(1) { grid-column: span 4; }
+      .gallery-grid.is-all .gallery-item:nth-child(2) { grid-column: span 2; }
+      .gallery-grid.is-all .gallery-item:nth-child(3),
+      .gallery-grid.is-all .gallery-item:nth-child(4),
+      .gallery-grid.is-all .gallery-item:nth-child(5) { grid-column: span 2; }
+      .gallery-grid.is-all .gallery-item:nth-child(6),
+      .gallery-grid.is-all .gallery-item:nth-child(7),
+      .gallery-grid.is-all .gallery-item:nth-child(8),
+      .gallery-grid.is-all .gallery-item:nth-child(9) { grid-column: span 3; }
+
+      .gallery-grid:not(.is-all) .gallery-item { grid-column: span 3; }
+    }
+
+    .gallery-item {
+      margin: 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item[hidden] {
+      display: none;
+    }
+
+    .gallery-trigger {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+    }
+
+    .gallery-item .media-frame {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-grid.is-all .gallery-item:nth-child(1) .media-frame,
+      .gallery-grid.is-all .gallery-item:nth-child(2) .media-frame {
+        aspect-ratio: auto;
+        flex: 1;
+        min-height: 360px;
+      }
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms var(--ease);
+    }
+
+    .gallery-trigger:hover img {
+      transform: scale(1.03);
+    }
+
+    .gallery-caption {
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .gallery-caption strong {
+      color: var(--graphite);
+      font-weight: 600;
+    }
+
+    .gallery-stage {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ================= SECTION 5: VIVIR O INVERTIR ================= */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .audience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+    }
+
+    .audience-card {
+      padding: 28px 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .audience-card {
+        padding: 36px 34px;
+      }
+    }
+
+    .audience-card.is-living {
+      background: var(--surface);
+      border-top: 3px solid var(--graphite);
+    }
+
+    .audience-card.is-invest {
+      background: var(--surface-warm);
+      border-top: 3px solid var(--gold);
+    }
+
+    .audience-tag {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-text);
+    }
+
+    .audience-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 34px);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--graphite);
+    }
+
+    .audience-card p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 15.5px;
+    }
+
+    .audience-list {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .audience-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 15px;
+      color: var(--graphite);
+      line-height: 1.48;
+    }
+
+    .audience-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold);
+    }
+
+    /* ================= SECTION 6: VISITA EN OBRA ================= */
+    .visit-band {
+      padding-block: var(--section-y);
+    }
+
+    .visit-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--graphite);
+      color: #FAF7F2;
+    }
+
+    @media (min-width: 920px) {
+      .visit-shell {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .visit-copy {
+      padding: 34px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .visit-copy {
+        padding: 48px 46px;
+      }
+    }
+
+    .visit-copy h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(32px, 4.6vw, 46px);
+      line-height: 1.08;
+      color: #FAF7F2;
+    }
+
+    .visit-copy p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.62;
+      color: rgba(250, 247, 242, 0.86);
+      max-width: 48ch;
+    }
+
+    .visit-actions {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .visit-media {
+      min-height: 260px;
+      aspect-ratio: 16 / 10;
+    }
+
+    @media (min-width: 920px) {
+      .visit-media {
+        aspect-ratio: auto;
+        min-height: 380px;
+      }
+    }
+
+    .visit-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ================= SECTION 7: UBICACIÓN ================= */
+    .location-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 920px) {
+      .location-layout {
+        grid-template-columns: 5fr 7fr;
+        gap: 44px;
+      }
+    }
+
+    .location-details {
+      display: grid;
+      gap: 16px;
+    }
+
+    .location-details h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(32px, 4.6vw, 44px);
+      line-height: 1.1;
+      color: var(--graphite);
+    }
+
+    .location-details p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 16px;
+      max-width: 44ch;
+    }
+
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .map-wrap {
+      width: 100%;
+      max-width: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-warm);
+    }
+
+    .map-wrap iframe {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: 320px;
+      border: 0;
+    }
+
+    @media (min-width: 768px) {
+      .map-wrap iframe {
+        height: 400px;
+      }
+    }
+
+    /* ================= SECTION 8: CONTACTO Y PIE ================= */
+    .site-footer {
+      background-color: var(--surface-warm);
+      border-top: 1px solid var(--border-strong);
+      padding-top: 52px;
+      padding-bottom: 92px;
+    }
+
+    @media (min-width: 768px) {
+      .site-footer {
+        padding-top: 64px;
+        padding-bottom: 56px;
+      }
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-strong);
+      align-items: start;
+    }
+
+    @media (min-width: 768px) {
+      .footer-top {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .footer-brand {
+      display: grid;
+      gap: 14px;
+      justify-items: start;
+    }
+
+    .footer-logo {
+      height: 62px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-brand p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      max-width: 42ch;
+    }
+
+    .footer-contacts {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-btn);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--graphite);
+      transition: border-color 180ms var(--ease), transform 140ms var(--ease);
+    }
+
+    .contact-row:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .contact-row span.contact-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      display: block;
+    }
+
+    .footer-legal {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-legal p {
+      margin: 0;
+    }
+
+    /* ================= FLOATING WHATSAPP ================= */
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border-radius: var(--radius-pill);
+      background-color: var(--wa);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      box-shadow: var(--elev-float);
+      transition: background-color 180ms var(--ease), transform 160ms var(--ease);
+    }
+
+    .wa-float span {
+      display: none;
+    }
+
+    .wa-float .btn-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .wa-float:hover {
+      background-color: var(--wa-hover);
+      transform: translateY(-2px);
+    }
+
+    .wa-float:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    @media (min-width: 768px) {
+      .wa-float {
+        right: 24px;
+        bottom: 24px;
+        width: auto;
+        height: auto;
+        min-height: 48px;
+        padding: 11px 18px;
+      }
+      .wa-float span {
+        display: inline;
+      }
+      .wa-float .btn-icon {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    /* ================= LIGHTBOX DIALOG ================= */
+    dialog.lightbox {
+      width: min(960px, calc(100vw - 24px));
+      max-height: calc(100dvh - 32px);
+      padding: 0;
+      border: 1px solid rgba(250, 247, 242, 0.16);
+      border-radius: var(--radius-md);
+      background: var(--graphite-deep);
+      color: #FAF7F2;
+      overflow: hidden;
+    }
+
+    dialog.lightbox::backdrop {
+      background: rgba(20, 20, 26, 0.82);
+      backdrop-filter: blur(4px);
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(250, 247, 242, 0.12);
+    }
+
+    .lightbox-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FAF7F2;
+    }
+
+    .lightbox-close {
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(250, 247, 242, 0.25);
+      background: transparent;
+      color: #FAF7F2;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(250, 247, 242, 0.12);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #17171C;
+    }
+
+    .lightbox-stage img {
+      max-height: 74dvh;
+      width: 100%;
+      object-fit: contain;
+    }
+
+    /* ================= MOTION (SUBTLE & RESPECTFUL) ================= */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+    }
+
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .js-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .js-ready .reveal,
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .gallery-item img,
+      .unit-card,
+      .btn {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ENCABEZADO ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#inicio" aria-label="Perez Caffe Desarrollos, volver al inicio">
+        <img class="brand-logo" src="./assets/marca/logo-perez-caffe.png" alt="Logo Perez Caffe Desarrollos" width="160" height="114" />
+      </a>
+
+      <nav class="site-nav" aria-label="Secciones principales">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#unidades" data-require-project="cervantes">Unidades</a>
+        <a href="#galeria" data-require-project="cervantes">Galería</a>
+        <a href="#ubicacion" data-require-project="cervantes">Ubicación</a>
+      </nav>
+
+      <a
+        class="btn btn-dark btn-wa-sm"
+        href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20recibir%20informaci%C3%B3n%20sobre%20Complejo%20Cervantes."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+        Escribinos
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ================= 1. PORTADA ================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img
+        class="hero-bg"
+        src="./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp"
+        alt="Fachada iluminada al atardecer de los departamentos de la Etapa 4 del Complejo Cervantes en Godoy Cruz"
+        width="1536"
+        height="1024"
+        fetchpriority="high"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <span class="illust-tag">Imagen ilustrativa</span>
+
+      <div class="container hero-content">
+        <div class="hero-stack">
+          <p class="eyebrow">Proyecto en venta · Complejo Cervantes, Godoy Cruz</p>
+          <h1 id="hero-title">
+            Departamentos de 2 dormitorios con cochera en Godoy Cruz,
+            <span class="hero-price-accent">desde USD 70.000</span>
+          </h1>
+          <p class="hero-lead">
+            Corazón de manzana con acceso privado por calle Cervantes. Tranquilidad, seguridad y más de 20 años entregando en el mismo lote.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-wa"
+              href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20los%20departamentos%20del%20Complejo%20Cervantes."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+              Consultá por WhatsApp
+            </a>
+            <a class="btn btn-outline-light" href="#proyectos">Ver nuestros proyectos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SELECTOR DE PROYECTOS ================= -->
+    <section id="proyectos" class="projects-band" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="projects-head">
+          <h2 id="projects-title">Nuestros proyectos</h2>
+          <p>Elegí un complejo para ver su disponibilidad y detalles.</p>
+        </div>
+
+        <div class="projects-switcher" role="tablist" aria-label="Seleccionar proyecto de Perez Caffe Desarrollos">
+          <button class="project-card-btn" type="button" role="tab" id="tab-cervantes" aria-selected="true" aria-controls="proyecto-cervantes" data-select-project="cervantes">
+            <div class="project-card-top">
+              <span class="project-card-title">Cervantes</span>
+              <span class="status-pill">En venta</span>
+            </div>
+            <span class="project-card-loc">Godoy Cruz · Acceso por calle Cervantes</span>
+            <span class="project-card-meta">Etapa 3 y Etapa 4 · 4 unidades disponibles · desde USD 70.000</span>
+          </button>
+
+          <button class="project-card-btn" type="button" role="tab" id="tab-carrodilla" aria-selected="false" aria-controls="proyecto-carrodilla" data-select-project="carrodilla">
+            <div class="project-card-top">
+              <span class="project-card-title">Carrodilla</span>
+              <span class="pill-soon">Próximamente</span>
+            </div>
+            <span class="project-card-loc">Calle La Carrodilla · Mendoza</span>
+            <span class="project-card-meta">Nuevo complejo en preparación · Sumate para enterarte primero</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROYECTO 1: COMPLEJO CERVANTES ================= -->
+    <div id="proyecto-cervantes" class="project-panel" role="tabpanel" aria-labelledby="tab-cervantes">
+
+    <!-- ================= 2. POR QUÉ ESTE COMPLEJO ================= -->
+    <section id="complejo" class="band" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="why-title">Por qué este complejo</h2>
+          <p>
+            Un desarrollo en corazón de manzana pensado para vivir con tranquilidad, respaldado por etapas ya entregadas y habitadas en el mismo terreno.
+          </p>
+        </div>
+
+        <div class="why-layout">
+          <div class="why-aside reveal">
+            <div class="heritage-box">
+              <div class="heritage-num"><span>+</span>20 años</div>
+              <p class="heritage-text">
+                Construyendo y entregando en este mismo lote de Godoy Cruz. Las etapas anteriores ya están habitadas y muestran la misma calidad constructiva que entregamos hoy.
+              </p>
+            </div>
+
+            <div class="media-frame why-photo">
+              <img
+                src="./assets/proyectos/cervantes/etapa-3-fachada-frente.webp"
+                alt="Frente de la Etapa 3 del Complejo Cervantes en obra actual con cocheras cubiertas"
+                width="1536"
+                height="768"
+                loading="lazy"
+              />
+              <span class="illust-tag">Imagen ilustrativa</span>
+            </div>
+          </div>
+
+          <ol class="pillars-list reveal">
+            <li class="pillar-item">
+              <span class="pillar-index">01</span>
+              <div class="pillar-body">
+                <h3>Corazón de manzana con acceso privado</h3>
+                <p>Ingreso exclusivo por calle Cervantes hacia el interior de la manzana, alejado del tránsito diario.</p>
+              </div>
+            </li>
+            <li class="pillar-item">
+              <span class="pillar-index">02</span>
+              <div class="pillar-body">
+                <h3>Portón eléctrico y callejón comunero iluminado</h3>
+                <p>Acceso vehicular automatizado y circulación interna cuidada e iluminada durante toda la noche.</p>
+              </div>
+            </li>
+            <li class="pillar-item">
+              <span class="pillar-index">03</span>
+              <div class="pillar-body">
+                <h3>Alarma perimetral y cámaras de seguridad</h3>
+                <p>Sistema de seguridad en el perímetro y puntos comunes para que te muevas tranquilo todos los días.</p>
+              </div>
+            </li>
+            <li class="pillar-item">
+              <span class="pillar-index">04</span>
+              <div class="pillar-body">
+                <h3>Sin ruido directo de calle</h3>
+                <p>La ubicación interna reduce el ruido urbano y te da un entorno sereno para descansar o trabajar desde casa.</p>
+              </div>
+            </li>
+            <li class="pillar-item">
+              <span class="pillar-index">05</span>
+              <div class="pillar-body">
+                <h3>Zona céntrica de Godoy Cruz</h3>
+                <p>A minutos de todo lo que necesitás en el día a día, con accesos rápidos hacia el resto del Gran Mendoza.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. UNIDADES DISPONIBLES ================= -->
+    <section id="unidades" class="band band-warm" aria-labelledby="units-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Disponibilidad actual</p>
+          <h2 id="units-title">Unidades disponibles</h2>
+          <p>
+            Explorá las fachadas de forma interactiva o compará las cuatro unidades disponibles. Plazos de entrega contados desde la firma del boleto. Todas incluyen preinstalación de aire acondicionado y carpintería de aluminio.
+          </p>
+        </div>
+
+        <!-- EXPLORADOR INTERACTIVO DE FACHADAS Y PLANOS -->
+        <div class="explorer-shell reveal" id="explorerShell">
+          <div class="explorer-stage" id="explorerStage">
+            <div class="explorer-topbar">
+              <div class="explorer-pill" aria-live="polite">
+                <span class="crumb-root">Complejo Cervantes</span>
+                <span class="crumb-sep" aria-hidden="true">›</span>
+                <span class="crumb-cur" id="explorerCrumb">Etapa 3 · Obra actual</span>
+              </div>
+              <button class="explorer-fs-btn" type="button" id="explorerFsBtn" aria-label="Ver explorador en pantalla completa" title="Pantalla completa">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+              </button>
+            </div>
+
+            <!-- Escena 1: Etapa 3 Obra actual -->
+            <div class="explorer-scene is-active" data-scene="etapa-3">
+              <img class="explorer-img" src="./assets/proyectos/cervantes/etapa-3-fachada-frente.webp" alt="Vista interactiva de fachada Etapa 3 obra actual" width="1536" height="768" loading="lazy" />
+              <div class="explorer-scrim" aria-hidden="true"></div>
+              <svg class="explorer-svg" viewBox="0 0 1536 768" preserveAspectRatio="xMidYMid slice" aria-label="Zona interactiva Etapa 3 Planta Alta">
+                <polygon class="hotspot-zone" points="335,175 1280,175 1280,385 335,385" data-open-unit="etapa-3-pa" role="button" tabindex="0" aria-label="Abrir ficha Depto planta alta Etapa 3" />
+              </svg>
+              <button class="unit-pin" type="button" style="left: 48%; top: 38%;" data-open-unit="etapa-3-pa">
+                <span class="pin-dot" aria-hidden="true"></span>
+                <span>Planta Alta · Última</span>
+                <span class="pin-price">USD 70.000</span>
+              </button>
+              <span class="illust-tag">Imagen ilustrativa</span>
+            </div>
+
+            <!-- Escena 2: Etapa 4 Deptos (izquierda = Sur, derecha = Norte) -->
+            <div class="explorer-scene" data-scene="etapa-4-deptos">
+              <img class="explorer-img" src="./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp" alt="Vista interactiva de fachada de departamentos Etapa 4 al atardecer" width="1536" height="1024" loading="lazy" />
+              <div class="explorer-scrim" aria-hidden="true"></div>
+              <svg class="explorer-svg" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-label="Zonas interactivas Etapa 4 Departamentos">
+                <polygon class="hotspot-zone" points="180,468 715,468 715,728 180,762" data-open-unit="etapa-4-pb-sur" role="button" tabindex="0" aria-label="Abrir ficha Depto planta baja, lado sur" />
+                <polygon class="hotspot-zone" points="895,162 1225,222 1225,445 895,455" data-open-unit="etapa-4-pa-norte" role="button" tabindex="0" aria-label="Abrir ficha Depto planta alta, lado norte" />
+              </svg>
+              <button class="unit-pin" type="button" style="left: 30%; top: 61%;" data-open-unit="etapa-4-pb-sur">
+                <span class="pin-dot" aria-hidden="true"></span>
+                <span>PB Sur</span>
+                <span class="pin-price">USD 89.000</span>
+              </button>
+              <button class="unit-pin" type="button" style="left: 68%; top: 33%;" data-open-unit="etapa-4-pa-norte">
+                <span class="pin-dot" aria-hidden="true"></span>
+                <span>PA Norte</span>
+                <span class="pin-price">USD 83.000</span>
+              </button>
+              <span class="illust-tag">Imagen ilustrativa</span>
+            </div>
+
+            <!-- Escena 3: Etapa 4 Dúplex -->
+            <div class="explorer-scene" data-scene="etapa-4-duplex">
+              <img class="explorer-img" src="./assets/proyectos/cervantes/etapa-4-duplex-fachada.webp" alt="Vista interactiva de fachada de Dúplex individual Etapa 4" width="1536" height="1024" loading="lazy" />
+              <div class="explorer-scrim" aria-hidden="true"></div>
+              <svg class="explorer-svg" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-label="Zona interactiva Dúplex individual Etapa 4">
+                <polygon class="hotspot-zone" points="405,215 845,25 1210,165 1210,790 870,840 435,800" data-open-unit="etapa-4-duplex" role="button" tabindex="0" aria-label="Abrir ficha Dúplex individual Etapa 4" />
+              </svg>
+              <button class="unit-pin" type="button" style="left: 52%; top: 44%;" data-open-unit="etapa-4-duplex">
+                <span class="pin-dot" aria-hidden="true"></span>
+                <span>Dúplex individual</span>
+                <span class="pin-price">USD 98.000</span>
+              </button>
+              <span class="illust-tag">Imagen ilustrativa</span>
+            </div>
+
+            <div class="explorer-hint" id="explorerHint">
+              <span><strong>Tocá una unidad</strong> para abrir su plano 2D y ficha completa</span>
+            </div>
+          </div>
+
+          <div class="explorer-selector" role="tablist" aria-label="Elegir sector del complejo">
+            <button class="scene-tab" type="button" role="tab" aria-selected="true" data-scene-btn="etapa-3" data-crumb="Etapa 3 · Obra actual">
+              <span>Etapa 3</span>
+              <small>1 disponible</small>
+            </button>
+            <button class="scene-tab" type="button" role="tab" aria-selected="false" data-scene-btn="etapa-4-deptos" data-crumb="Etapa 4 · Deptos">
+              <span>Etapa 4 Deptos</span>
+              <small>2 disponibles</small>
+            </button>
+            <button class="scene-tab" type="button" role="tab" aria-selected="false" data-scene-btn="etapa-4-duplex" data-crumb="Etapa 4 · Dúplex">
+              <span>Etapa 4 Dúplex</span>
+              <small>1 disponible</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="units-grid">
+
+          <!-- Unidad 1: Etapa 3 · Depto planta alta -->
+          <article class="unit-card reveal">
+            <div class="media-frame unit-media">
+              <span class="unit-stage-badge is-urgent">Etapa 3 · Obra actual, ya levantada</span>
+              <img
+                src="./assets/proyectos/cervantes/etapa-3-fachada-frente.webp"
+                alt="Fachada de la Etapa 3 del Complejo Cervantes, departamento en planta alta con cochera"
+                width="1536"
+                height="768"
+                loading="lazy"
+              />
+              <span class="illust-tag">Imagen ilustrativa</span>
+            </div>
+            <div class="unit-body">
+              <div class="unit-meta-top">
+                <h3 class="unit-title">Depto planta alta</h3>
+              </div>
+
+              <div class="unit-price-block">
+                <span class="unit-price">USD 70.000</span>
+                <span class="unit-price-note">Valor al contado</span>
+              </div>
+
+              <div class="unit-specs">
+                <div class="spec-cell">
+                  <span class="spec-label">Superficie</span>
+                  <span class="spec-value">48,40 m² propios</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-label">Entrega desde boleto</span>
+                  <span class="spec-value">6 meses</span>
+                </div>
+              </div>
+
+              <ul class="unit-features">
+                <li class="feature-highlight">Última unidad de la etapa</li>
+                <li class="feature-highlight">Calefacción central con losa radiante</li>
+                <li>2 dormitorios</li>
+                <li>Cochera</li>
+                <li>Carpintería de aluminio</li>
+                <li>Preinstalación de AA</li>
+              </ul>
+
+              <div class="unit-footer">
+                <div class="unit-footer-grid">
+                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-3-pa">Plano y ficha</button>
+                  <a
+                    class="btn btn-wa"
+                    href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20Depto%20planta%20alta%20de%20Etapa%203%20(48%2C40%20m2%2C%20USD%2070.000)."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                    Consultar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Unidad 2: Etapa 4 · Depto planta baja, lado sur -->
+          <article class="unit-card reveal">
+            <div class="media-frame unit-media">
+              <span class="unit-stage-badge">Etapa 4 · Próxima etapa</span>
+              <img
+                src="./assets/proyectos/cervantes/etapa-4-deptos-living.webp"
+                alt="Living comedor del departamento planta baja lado sur de la Etapa 4"
+                width="1536"
+                height="1024"
+                loading="lazy"
+              />
+              <span class="illust-tag">Imagen ilustrativa</span>
+            </div>
+            <div class="unit-body">
+              <div class="unit-meta-top">
+                <h3 class="unit-title">Depto planta baja, lado sur</h3>
+              </div>
+
+              <div class="unit-price-block">
+                <span class="unit-price">USD 89.000</span>
+                <span class="unit-price-note">Valor al contado</span>
+              </div>
+
+              <div class="unit-specs">
+                <div class="spec-cell">
+                  <span class="spec-label">Superficie</span>
+                  <span class="spec-value">64,87 m² propios</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-label">Entrega desde boleto</span>
+                  <span class="spec-value">12 meses</span>
+                </div>
+              </div>
+
+              <ul class="unit-features">
+                <li class="feature-highlight">Patio interno</li>
+                <li>2 dormitorios con placares</li>
+                <li>Cochera</li>
+                <li>Caldera dúo</li>
+                <li>Porcelanato</li>
+                <li>Cocina equipada</li>
+              </ul>
+
+              <div class="unit-footer">
+                <div class="unit-footer-grid">
+                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-4-pb-sur">Plano y ficha</button>
+                  <a
+                    class="btn btn-wa"
+                    href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20Depto%20planta%20baja%2C%20lado%20sur%20de%20Etapa%204%20(64%2C87%20m2%2C%20USD%2089.000)."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                    Consultar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Unidad 3: Etapa 4 · Depto planta alta, lado norte -->
+          <article class="unit-card reveal">
+            <div class="media-frame unit-media">
+              <span class="unit-stage-badge">Etapa 4 · Próxima etapa</span>
+              <img
+                src="./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp"
+                alt="Fachada de los departamentos de la Etapa 4 con balcón en planta alta"
+                width="1536"
+                height="1024"
+                loading="lazy"
+              />
+              <span class="illust-tag">Imagen ilustrativa</span>
+            </div>
+            <div class="unit-body">
+              <div class="unit-meta-top">
+                <h3 class="unit-title">Depto planta alta, lado norte</h3>
+              </div>
+
+              <div class="unit-price-block">
+                <span class="unit-price">USD 83.000</span>
+                <span class="unit-price-note">Valor al contado</span>
+              </div>
+
+              <div class="unit-specs">
+                <div class="spec-cell">
+                  <span class="spec-label">Superficie</span>
+                  <span class="spec-value">64,87 m² propios</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-label">Entrega desde boleto</span>
+                  <span class="spec-value">12 meses</span>
+                </div>
+              </div>
+
+              <ul class="unit-features">
+                <li class="feature-highlight">Balcón</li>
+                <li>2 dormitorios con placares</li>
+                <li>Cochera</li>
+                <li>Caldera dúo</li>
+                <li>Porcelanato</li>
+                <li>Cocina equipada</li>
+              </ul>
+
+              <div class="unit-footer">
+                <div class="unit-footer-grid">
+                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-4-pa-norte">Plano y ficha</button>
+                  <a
+                    class="btn btn-wa"
+                    href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20Depto%20planta%20alta%2C%20lado%20norte%20de%20Etapa%204%20(64%2C87%20m2%2C%20USD%2083.000)."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                    Consultar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Unidad 4: Etapa 4 · Dúplex individual -->
+          <article class="unit-card reveal">
+            <div class="media-frame unit-media">
+              <span class="unit-stage-badge">Etapa 4 · Próxima etapa</span>
+              <img
+                src="./assets/proyectos/cervantes/etapa-4-duplex-fachada.webp"
+                alt="Fachada del dúplex individual de la Etapa 4 con detalles en piedra y pérgola"
+                width="1536"
+                height="1024"
+                loading="lazy"
+              />
+              <span class="illust-tag">Imagen ilustrativa</span>
+            </div>
+            <div class="unit-body">
+              <div class="unit-meta-top">
+                <h3 class="unit-title">Dúplex individual</h3>
+              </div>
+
+              <div class="unit-price-block">
+                <span class="unit-price">USD 98.000</span>
+                <span class="unit-price-note">Valor al contado</span>
+              </div>
+
+              <div class="unit-specs">
+                <div class="spec-cell">
+                  <span class="spec-label">Superficie</span>
+                  <span class="spec-value">65,92 m² cubiertos</span>
+                </div>
+                <div class="spec-cell">
+                  <span class="spec-label">Entrega desde boleto</span>
+                  <span class="spec-value">12 meses</span>
+                </div>
+              </div>
+
+              <ul class="unit-features">
+                <li class="feature-highlight">1 baño completo y 1 toilette</li>
+                <li>2 dormitorios con placares</li>
+                <li>Cocina equipada</li>
+                <li>Caldera dúo</li>
+                <li>Carpintería de aluminio</li>
+                <li>Preinstalación de AA</li>
+              </ul>
+
+              <p class="unit-callout">Hay dúplex ya construidos en el complejo que podés recorrer.</p>
+
+              <div class="unit-footer">
+                <div class="unit-footer-grid">
+                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-4-duplex">Plano y ficha</button>
+                  <a
+                    class="btn btn-wa"
+                    href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20D%C3%BAplex%20individual%20de%20Etapa%204%20(65%2C92%20m2%20cubiertos%2C%20USD%2098.000)."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                    Consultar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="units-footnote reveal">
+          <span><strong>Valores al contado en dólares.</strong> Consultá por formas de pago.</span>
+          <span>Preinstalación de aire acondicionado y carpintería de aluminio en todas las unidades.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. GALERÍA ================= -->
+    <section id="galeria" class="band" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="gallery-title">Galería de fachadas e interiores</h2>
+          <p>
+            Recorré los renders de los departamentos y dúplex de la Etapa 4 y las vistas exteriores de la Etapa 3. Tocá cualquier imagen para ampliarla.
+          </p>
+        </div>
+
+        <div class="gallery-controls reveal" role="group" aria-label="Filtrar galería por etapa">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Todas (9)</button>
+          <button class="filter-btn" type="button" data-filter="etapa-4-deptos" aria-pressed="false">Etapa 4 · Deptos</button>
+          <button class="filter-btn" type="button" data-filter="etapa-4-duplex" aria-pressed="false">Etapa 4 · Dúplex</button>
+          <button class="filter-btn" type="button" data-filter="etapa-3" aria-pressed="false">Etapa 3 · Obra actual</button>
+        </div>
+
+        <div class="gallery-grid is-all" id="galleryGrid">
+
+          <figure class="gallery-item reveal" data-group="etapa-4-deptos">
+            <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp" data-lightbox-title="Fachada departamentos al atardecer · Etapa 4">
+              <div class="media-frame">
+                <img src="./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp" alt="Render de fachada al atardecer de los departamentos de la Etapa 4 con revestimiento en piedra e iluminación cálida" width="1536" height="1024" loading="lazy" />
+                <span class="illust-tag">Imagen ilustrativa</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <strong>Fachada al atardecer</strong>
+                <span class="gallery-stage">Etapa 4 · Deptos</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal" data-group="etapa-4-deptos">
+            <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/cervantes/etapa-4-deptos-cocina.webp" data-lightbox-title="Cocina equipada · Etapa 4">
+              <div class="media-frame">
+                <img src="./assets/proyectos/cervantes/etapa-4-deptos-cocina.webp" alt="Render de cocina equipada en madera cálida, mesada clara y ventana amplia de la Etapa 4" width="1536" height="1024" loading="lazy" />
+                <span class="illust-tag">Imagen ilustrativa</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <strong>Cocina equipada</strong>
+                <span class="gallery-stage">Etapa 4 · Deptos</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal" data-group="etapa-4-deptos">
+            <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/cervantes/etapa-4-deptos-living.webp" data-lightbox-title="Living comedor · Etapa 4">
+              <div class="media-frame">
+                <img src="./assets/proyectos/cervantes/etapa-4-deptos-living.webp" alt="Render de living comedor luminoso con pisos de porcelanato claro en departamento de Etapa 4" width="1536" height="1024" loading="lazy" />
+                <span class="illust-tag">Imagen ilustrativa</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <strong>Living comedor</strong>
+                <span class="gallery-stage">Etapa 4 · Deptos</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal" data-group="etapa-4-deptos">
+            <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/cervantes/etapa-4-deptos-dormitorio.webp" data-lightbox-title="Dormitorio con placard · Etapa 4">
+              <div class="media-frame">
+                <img src="./assets/proyectos/cervantes/etapa-4-deptos-dormitorio.webp" alt="Render de dormitorio principal con placard en madera y ventanal de carpintería de aluminio en Etapa 4" width="1536" height="1024" loading="lazy" />
+                <span class="illust-tag">Imagen ilustrativa</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <strong>Dormitorio con placard</strong>
+                <span class="gallery-stage">Etapa 4 · Deptos</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal" data-group="etapa-4-duplex">
+            <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/cervantes/etapa-4-duplex-living.webp" data-lightbox-title="Interior de dúplex individual · Etapa 4">
+              <div class="media-frame">
+                <img src="./assets/proyectos/cervantes/etapa-4-duplex-living.webp" alt="Render de living comedor integrado con cocina en dúplex individual de la Etapa 4" width="1536" height="1024" loading="lazy" />
+                <span class="illust-tag">Imagen ilustrativa</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <strong>Living y cocina integrados</strong>
+                <span class="gallery-stage">Etapa 4 · Dúplex</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal" data-group="etapa-4-duplex">
+            <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/cervantes/etapa-4-duplex-fachada.webp" data-lightbox-title="Fachada dúplex individual · Etapa 4">
+              <div class="media-frame">
+                <img src="./assets/proyectos/cervantes/etapa-4-duplex-fachada.webp" alt="Render exterior de dúplex individual con revestimiento en piedra, madera y cochera con pérgola" width="1536" height="1024" loading="lazy" />
+                <span class="illust-tag">Imagen ilustrativa</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <strong>Fachada dúplex individual</strong>
+                <span class="gallery-stage">Etapa 4 · Dúplex</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal" data-group="etapa-3">
+            <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/cervantes/etapa-3-fachada-frente.webp" data-lightbox-title="Fachada frente · Etapa 3">
+              <div class="media-frame">
+                <img src="./assets/proyectos/cervantes/etapa-3-fachada-frente.webp" alt="Render frontal de los departamentos de la Etapa 3 con acceso central y cocheras" width="1536" height="768" loading="lazy" />
+                <span class="illust-tag">Imagen ilustrativa</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <strong>Fachada frente</strong>
+                <span class="gallery-stage">Etapa 3 · Obra actual</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal" data-group="etapa-3">
+            <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/cervantes/etapa-3-fachada-lateral-der.webp" data-lightbox-title="Vista lateral derecha · Etapa 3">
+              <div class="media-frame">
+                <img src="./assets/proyectos/cervantes/etapa-3-fachada-lateral-der.webp" alt="Render vista lateral derecha de la Etapa 3 con pérgola de cochera y escalera central" width="1536" height="768" loading="lazy" />
+                <span class="illust-tag">Imagen ilustrativa</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <strong>Vista lateral derecha</strong>
+                <span class="gallery-stage">Etapa 3 · Obra actual</span>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure class="gallery-item reveal" data-group="etapa-3">
+            <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/cervantes/etapa-3-fachada-lateral-izq.webp" data-lightbox-title="Vista lateral izquierda · Etapa 3">
+              <div class="media-frame">
+                <img src="./assets/proyectos/cervantes/etapa-3-fachada-lateral-izq.webp" alt="Render vista lateral izquierda de la Etapa 3 con piedra natural en planta baja y balcones" width="1536" height="768" loading="lazy" />
+                <span class="illust-tag">Imagen ilustrativa</span>
+              </div>
+              <figcaption class="gallery-caption">
+                <strong>Vista lateral izquierda</strong>
+                <span class="gallery-stage">Etapa 3 · Obra actual</span>
+              </figcaption>
+            </button>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. ¿PARA VIVIR O PARA INVERTIR? ================= -->
+    <section class="band band-warm" aria-labelledby="audience-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 id="audience-title">¿Para vivir o para invertir?</h2>
+          <p>
+            El complejo responde a los dos objetivos con unidades de 2 dormitorios con cochera en una ubicación consolidada de Godoy Cruz.
+          </p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card is-living reveal">
+            <span class="audience-tag">Vivienda propia</span>
+            <h3>Tranquilidad en el centro de Godoy Cruz</h3>
+            <p>
+              Si buscás tu casa o departamento para mudarte, tenés el silencio del corazón de manzana sin alejarte de la ciudad.
+            </p>
+            <ul class="audience-list">
+              <li>Corazón de manzana sin ruido directo de calle y con acceso privado por Cervantes.</li>
+              <li>Portón eléctrico, callejón comunero iluminado, alarma perimetral y cámaras.</li>
+              <li>Etapas anteriores ya entregadas y con familias viviendo en el complejo.</li>
+              <li>Misma calidad constructiva y terminaciones en cada nueva unidad.</li>
+            </ul>
+          </article>
+
+          <article class="audience-card is-invest reveal">
+            <span class="audience-tag">Inversión en pozo</span>
+            <h3>Entrás a valor de pozo con plazos cortos</h3>
+            <p>
+              Si buscás resguardar capital en ladrillos, comprar en pozo cuesta menos y el valor aumenta a medida que avanza la obra.
+            </p>
+            <ul class="audience-list">
+              <li>Plazos de entrega cortos: 6 meses en Etapa 3 (ya levantada) y 12 meses en Etapa 4.</li>
+              <li>Unidades de 2 dormitorios con cochera en zona céntrica de Godoy Cruz.</li>
+              <li>Más de 20 años construyendo y entregando en este mismo lote.</li>
+              <li>Podés recorrer obras ya terminadas en el lugar antes de invertir.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. NO TE PEDIMOS QUE CONFÍES, TE PEDIMOS QUE LO VEAS ================= -->
+    <section class="visit-band" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="visit-shell reveal">
+          <div class="visit-copy">
+            <h2 id="visit-title">No te pedimos que confíes, te pedimos que lo veas</h2>
+            <p>
+              En el complejo hay departamentos terminados y dúplex ya construidos que podés recorrer personalmente. Vení a conocer las terminaciones, el acceso por Cervantes y la tranquilidad del lugar antes de decidir.
+            </p>
+            <div class="visit-actions">
+              <a
+                class="btn btn-wa"
+                href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20al%20Complejo%20Cervantes."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                Coordiná una visita
+              </a>
+            </div>
+          </div>
+
+          <div class="media-frame visit-media">
+            <img
+              src="./assets/proyectos/cervantes/etapa-4-duplex-living.webp"
+              alt="Interior luminoso de dúplex con cocina integrada y comedor en Complejo Cervantes"
+              width="1536"
+              height="1024"
+              loading="lazy"
+            />
+            <span class="illust-tag">Imagen ilustrativa</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. UBICACIÓN EXACTA ================= -->
+    <section id="ubicacion" class="band" aria-labelledby="location-title">
+      <div class="container">
+        <div class="location-layout">
+          <div class="location-details reveal">
+            <p class="eyebrow">Ubicación exacta</p>
+            <h2 id="location-title">Godoy Cruz, Mendoza · acceso por calle Cervantes</h2>
+            <p>
+              Zona céntrica de Godoy Cruz con ingreso privado al corazón de manzana por calle Cervantes. Abrí el punto exacto en Google Maps o escribinos para coordinar tu visita.
+            </p>
+            <div class="location-actions">
+              <a
+                class="btn btn-outline-dark"
+                href="https://maps.app.goo.gl/MpUc9HkVgKsYbjQs7"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Cómo llegar
+              </a>
+              <a
+                class="btn btn-wa"
+                href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20por%20calle%20Cervantes."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Escribinos por WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="map-wrap reveal">
+            <iframe
+              title="Mapa de ubicación del Complejo Cervantes en Godoy Cruz, Mendoza"
+              src="https://www.google.com/maps?q=-32.950706,-68.845234&z=17&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </div><!-- /proyecto-cervantes -->
+
+    <!-- ================= PROYECTO 2: CARRODILLA (PRÓXIMAMENTE) ================= -->
+    <div id="proyecto-carrodilla" class="project-panel" role="tabpanel" aria-labelledby="tab-carrodilla" hidden>
+      <section class="band" aria-labelledby="carrodilla-title">
+        <div class="container">
+          <div class="upcoming-shell">
+            <div class="upcoming-main">
+              <div>
+                <span class="pill-soon">Próximamente</span>
+              </div>
+              <h2 id="carrodilla-title">Carrodilla</h2>
+              <p>
+                Nuestro próximo desarrollo en calle La Carrodilla, actualmente en etapa de preparación. Mantenemos el mismo criterio constructivo, terminaciones y seriedad que nos respaldan desde hace más de 20 años.
+              </p>
+              <p>
+                Todavía no abrimos la comercialización de unidades. Si querés recibir planos, tipologías y valores apenas lancemos el proyecto, escribinos por WhatsApp y te avisamos primero.
+              </p>
+              <div class="upcoming-actions">
+                <a
+                  class="btn btn-wa"
+                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20recibir%20novedades%20del%20pr%C3%B3ximo%20proyecto%20en%20Carrodilla."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                  Avisame cuando salga Carrodilla
+                </a>
+                <button class="btn btn-outline-dark" type="button" id="backToCervantesBtn">
+                  Ver unidades en venta en Cervantes
+                </button>
+              </div>
+            </div>
+
+            <div class="upcoming-aside">
+              <ul class="upcoming-points">
+                <li>
+                  <strong>Ubicación del desarrollo</strong>
+                  <span>Sobre calle La Carrodilla, Mendoza.</span>
+                </li>
+                <li>
+                  <strong>Estado actual</strong>
+                  <span>En preparación. Próximamente publicaremos planos, renders y unidades disponibles en esta misma sección.</span>
+                </li>
+                <li>
+                  <strong>Trayectoria comprobable</strong>
+                  <span>Mientras tanto, podés recorrer nuestras obras terminadas y en ejecución en el Complejo Cervantes, Godoy Cruz.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div><!-- /proyecto-carrodilla -->
+
+  </main>
+
+  <!-- ================= 8. CONTACTO Y PIE ================= -->
+  <footer class="site-footer" aria-label="Contacto e información legal">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img class="footer-logo" src="./assets/marca/logo-perez-caffe.png" alt="Logo Perez Caffe Desarrollos" width="210" height="150" loading="lazy" />
+          <p>
+            Proyectos Cervantes (Godoy Cruz, en venta) y Carrodilla (próximamente). Más de 20 años construyendo y entregando en Mendoza.
+          </p>
+        </div>
+
+        <div class="footer-contacts">
+          <a
+            class="contact-row"
+            href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20hacer%20una%20consulta."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="btn-icon" style="color: var(--wa);" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+            <div>
+              <span class="contact-label">WhatsApp</span>
+              261 773 5418
+            </div>
+          </a>
+
+          <a
+            class="contact-row"
+            href="https://www.instagram.com/perezcaffedesarrollos/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="btn-icon" style="color: var(--gold-text);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <div>
+              <span class="contact-label">Instagram</span>
+              @perezcaffedesarrollos
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p>Valores al contado en dólares. Consultá por formas de pago.</p>
+        <p>Imágenes ilustrativas, no contractuales.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= BOTÓN FLOTANTE DE WHATSAPP ================= -->
+  <a
+    class="wa-float"
+    href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20hacer%20una%20consulta%20sobre%20Complejo%20Cervantes."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Consultar por WhatsApp al 261 773 5418"
+  >
+    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- ================= DRAWER LATERAL FICHA DE UNIDAD ================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="unit-drawer" id="unitDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-badges">
+          <span class="status-pill">Disponible</span>
+          <span class="stage-pill" id="drawerStage">Etapa 4</span>
+        </div>
+        <h3 class="drawer-title" id="drawerTitle">Unidad</h3>
+        <div class="drawer-price-line">
+          <span class="drawer-price" id="drawerPrice">USD 70.000</span>
+          <span class="unit-price-note">Valor al contado</span>
+        </div>
+      </div>
+      <button class="drawer-close" type="button" id="drawerClose" aria-label="Cerrar ficha de unidad">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-kpis" id="drawerKpis"></div>
+
+      <div>
+        <div class="drawer-tabs" role="tablist" aria-label="Ver plano o fotos de la unidad">
+          <button class="drawer-tab" type="button" role="tab" aria-selected="true" data-drawer-tab="plan">Plano 2D</button>
+          <button class="drawer-tab" type="button" role="tab" aria-selected="false" data-drawer-tab="photos">Fotos</button>
+        </div>
+      </div>
+
+      <div id="drawerPlanPanel">
+        <div class="drawer-plan-box">
+          <button class="drawer-plan-trigger" type="button" id="drawerPlanZoom">
+            <div class="media-frame" style="background:#FFFFFF;">
+              <img id="drawerPlanImg" src="" alt="" />
+              <span class="illust-tag">Imagen ilustrativa</span>
+            </div>
+            <div class="drawer-plan-bar">
+              <span id="drawerPlanCaption">Planta de arquitectura</span>
+              <strong>Ampliar plano</strong>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div id="drawerPhotosPanel" hidden>
+        <div class="drawer-photos" id="drawerPhotosGrid"></div>
+      </div>
+
+      <div>
+        <p class="drawer-section-label">Características incluidas</p>
+        <ul class="unit-features" id="drawerFeatures"></ul>
+      </div>
+
+      <p class="drawer-note" id="drawerNote" hidden></p>
+    </div>
+
+    <div class="drawer-foot">
+      <div class="drawer-foot-row">
+        <a class="btn btn-wa" id="drawerWaLink" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos." target="_blank" rel="noopener noreferrer">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+          Consultar por esta unidad
+        </a>
+        <button class="btn-share" type="button" id="drawerShareBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span id="drawerShareLabel">Compartir</span>
+        </button>
+      </div>
+      <span style="font-size:12px;color:var(--muted);">Valores al contado en dólares. Consultá por formas de pago.</span>
+    </div>
+  </aside>
+
+  <!-- ================= LIGHTBOX NATIVO ================= -->
+  <dialog class="lightbox" id="lightbox" aria-label="Vista ampliada de imagen">
+    <div class="lightbox-top">
+      <span class="lightbox-title" id="lightboxTitle"></span>
+      <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" />
+      <span class="illust-tag">Imagen ilustrativa</span>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      // 1. Revelado suave en scroll (respeta prefers-reduced-motion)
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-ready");
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -40px 0px", threshold: 0.08 });
+
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+
+      // 2. Filtro de galería
+      var grid = document.getElementById("galleryGrid");
+      var filterBtns = document.querySelectorAll(".filter-btn");
+      var items = document.querySelectorAll(".gallery-item");
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var filter = btn.getAttribute("data-filter");
+          filterBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          grid.classList.toggle("is-all", filter === "all");
+          items.forEach(function (item) {
+            var match = filter === "all" || item.getAttribute("data-group") === filter;
+            item.hidden = !match;
+          });
+        });
+      });
+
+      // 3. Lightbox nativo <dialog>
+      var dialog = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightboxImg");
+      var lbTitle = document.getElementById("lightboxTitle");
+      var lbClose = document.getElementById("lightboxClose");
+
+      function openLightbox(src, title, alt) {
+        if (!dialog || typeof dialog.showModal !== "function") return;
+        lbImg.src = src;
+        lbImg.alt = alt || title;
+        lbTitle.textContent = title;
+        dialog.showModal();
+      }
+
+      if (dialog && typeof dialog.showModal === "function") {
+        document.querySelectorAll(".gallery-trigger").forEach(function (trigger) {
+          trigger.addEventListener("click", function () {
+            var src = trigger.getAttribute("data-lightbox-src");
+            var title = trigger.getAttribute("data-lightbox-title");
+            var imgEl = trigger.querySelector("img");
+            openLightbox(src, title, imgEl ? imgEl.alt : title);
+          });
+        });
+
+        lbClose.addEventListener("click", function () {
+          dialog.close();
+        });
+
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog) {
+            dialog.close();
+          }
+        });
+      }
+
+      // 4. Explorador interactivo por escenas + pantalla completa
+      var sceneTabs = document.querySelectorAll("[data-scene-btn]");
+      var scenes = document.querySelectorAll(".explorer-scene");
+      var crumbEl = document.getElementById("explorerCrumb");
+      var hintEl = document.getElementById("explorerHint");
+      var stageEl = document.getElementById("explorerStage");
+      var fsBtn = document.getElementById("explorerFsBtn");
+
+      function setScene(sceneId) {
+        scenes.forEach(function (sc) {
+          sc.classList.toggle("is-active", sc.getAttribute("data-scene") === sceneId);
+        });
+        sceneTabs.forEach(function (tab) {
+          var active = tab.getAttribute("data-scene-btn") === sceneId;
+          tab.setAttribute("aria-selected", active ? "true" : "false");
+          if (active && crumbEl) {
+            crumbEl.textContent = tab.getAttribute("data-crumb");
+          }
+        });
+      }
+
+      sceneTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          setScene(tab.getAttribute("data-scene-btn"));
+        });
+      });
+
+      if (fsBtn && stageEl) {
+        fsBtn.addEventListener("click", function () {
+          if (!document.fullscreenElement) {
+            if (stageEl.requestFullscreen) stageEl.requestFullscreen();
+          } else if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        });
+      }
+
+      // 5. Selector de proyectos (Cervantes / Carrodilla) + deep-linking (?proyecto=...)
+      var projectTabs = document.querySelectorAll("[data-select-project]");
+      var projectPanels = {
+        cervantes: document.getElementById("proyecto-cervantes"),
+        carrodilla: document.getElementById("proyecto-carrodilla")
+      };
+
+      function setProject(projectId, updateUrl) {
+        if (!projectPanels[projectId]) projectId = "cervantes";
+        projectTabs.forEach(function (tab) {
+          tab.setAttribute("aria-selected", tab.getAttribute("data-select-project") === projectId ? "true" : "false");
+        });
+        Object.keys(projectPanels).forEach(function (key) {
+          if (projectPanels[key]) {
+            projectPanels[key].hidden = key !== projectId;
+          }
+        });
+        if (updateUrl && window.history && window.history.replaceState) {
+          try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set("proyecto", projectId);
+            if (projectId !== "cervantes") nextUrl.searchParams.delete("unidad");
+            window.history.replaceState(null, "", nextUrl.toString());
+          } catch (e) {}
+        }
+      }
+
+      projectTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          setProject(tab.getAttribute("data-select-project"), true);
+        });
+      });
+
+      document.querySelectorAll("[data-require-project]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setProject(link.getAttribute("data-require-project"), true);
+        });
+      });
+
+      var backToCervantesBtn = document.getElementById("backToCervantesBtn");
+      if (backToCervantesBtn) {
+        backToCervantesBtn.addEventListener("click", function () {
+          setProject("cervantes", true);
+          var unitsEl = document.getElementById("unidades");
+          if (unitsEl) unitsEl.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+
+      // 6. Catálogo estructurado por proyecto + Drawer lateral de ficha + deep-linking (?unidad=...)
+      var PROJECTS = {
+        cervantes: {
+          name: "Complejo Cervantes",
+          status: "en-venta",
+          assetsBase: "./assets/proyectos/cervantes/"
+        },
+        carrodilla: {
+          name: "Carrodilla",
+          status: "proximamente",
+          assetsBase: "./assets/proyectos/carrodilla/"
+        }
+      };
+
+      var CERV_BASE = PROJECTS.cervantes.assetsBase;
+      var UNITS = {
+        "etapa-3-pa": {
+          project: "cervantes",
+          scene: "etapa-3",
+          stage: "Etapa 3 · Obra actual, ya levantada",
+          title: "Depto planta alta",
+          price: "USD 70.000",
+          kpis: [
+            ["Superficie", "48,40 m² propios"],
+            ["Entrega desde boleto", "6 meses"],
+            ["Dormitorios", "2 dormitorios"],
+            ["Cochera", "Incluida"]
+          ],
+          plan: CERV_BASE + "plano-etapa-3-pa.webp",
+          planCaption: "Planta alta · Etapa 3 (48,40 m² propios)",
+          photos: [
+            { src: CERV_BASE + "etapa-3-fachada-frente.webp", alt: "Fachada frente Etapa 3" },
+            { src: CERV_BASE + "etapa-3-fachada-lateral-der.webp", alt: "Vista lateral derecha Etapa 3" },
+            { src: CERV_BASE + "etapa-3-fachada-lateral-izq.webp", alt: "Vista lateral izquierda Etapa 3" }
+          ],
+          features: [
+            { text: "Última unidad de la etapa", hi: true },
+            { text: "Calefacción central con losa radiante", hi: true },
+            { text: "2 dormitorios" },
+            { text: "Cochera" },
+            { text: "Preinstalación de aire acondicionado" },
+            { text: "Carpintería de aluminio" }
+          ],
+          note: "Obra actual ya levantada: la entrega más próxima del complejo.",
+          wa: "https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20Depto%20planta%20alta%20de%20Etapa%203%20(48%2C40%20m2%2C%20USD%2070.000)."
+        },
+        "etapa-4-pb-sur": {
+          project: "cervantes",
+          scene: "etapa-4-deptos",
+          stage: "Etapa 4 · Próxima etapa",
+          title: "Depto planta baja, lado sur",
+          price: "USD 89.000",
+          kpis: [
+            ["Superficie", "64,87 m² propios"],
+            ["Entrega desde boleto", "12 meses"],
+            ["Dormitorios", "2 con placares"],
+            ["Exterior", "Patio interno + cochera"]
+          ],
+          plan: CERV_BASE + "plano-etapa-4-pb.webp",
+          planCaption: "Planta baja · Etapa 4 (64,87 m² propios)",
+          photos: [
+            { src: CERV_BASE + "etapa-4-deptos-living.webp", alt: "Living comedor departamento Etapa 4" },
+            { src: CERV_BASE + "etapa-4-deptos-cocina.webp", alt: "Cocina equipada Etapa 4" },
+            { src: CERV_BASE + "etapa-4-deptos-dormitorio.webp", alt: "Dormitorio con placard Etapa 4" }
+          ],
+          features: [
+            { text: "Patio interno", hi: true },
+            { text: "2 dormitorios con placares" },
+            { text: "Cochera" },
+            { text: "Caldera dúo" },
+            { text: "Porcelanato" },
+            { text: "Cocina equipada" },
+            { text: "Preinstalación de AA y aluminio" }
+          ],
+          note: "",
+          wa: "https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20Depto%20planta%20baja%2C%20lado%20sur%20de%20Etapa%204%20(64%2C87%20m2%2C%20USD%2089.000)."
+        },
+        "etapa-4-pa-norte": {
+          project: "cervantes",
+          scene: "etapa-4-deptos",
+          stage: "Etapa 4 · Próxima etapa",
+          title: "Depto planta alta, lado norte",
+          price: "USD 83.000",
+          kpis: [
+            ["Superficie", "64,87 m² propios"],
+            ["Entrega desde boleto", "12 meses"],
+            ["Dormitorios", "2 con placares"],
+            ["Exterior", "Balcón + cochera"]
+          ],
+          plan: CERV_BASE + "plano-etapa-4-pa.webp",
+          planCaption: "Planta alta · Etapa 4 (64,87 m² propios)",
+          photos: [
+            { src: CERV_BASE + "etapa-4-deptos-fachada-atardecer.webp", alt: "Fachada departamentos Etapa 4 al atardecer" },
+            { src: CERV_BASE + "etapa-4-deptos-living.webp", alt: "Living comedor Etapa 4" },
+            { src: CERV_BASE + "etapa-4-deptos-cocina.webp", alt: "Cocina equipada Etapa 4" }
+          ],
+          features: [
+            { text: "Balcón", hi: true },
+            { text: "2 dormitorios con placares" },
+            { text: "Cochera" },
+            { text: "Caldera dúo" },
+            { text: "Porcelanato" },
+            { text: "Cocina equipada" },
+            { text: "Preinstalación de AA y aluminio" }
+          ],
+          note: "",
+          wa: "https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20Depto%20planta%20alta%2C%20lado%20norte%20de%20Etapa%204%20(64%2C87%20m2%2C%20USD%2083.000)."
+        },
+        "etapa-4-duplex": {
+          project: "cervantes",
+          scene: "etapa-4-duplex",
+          stage: "Etapa 4 · Próxima etapa",
+          title: "Dúplex individual",
+          price: "USD 98.000",
+          kpis: [
+            ["Superficie", "65,92 m² cubiertos"],
+            ["Entrega desde boleto", "12 meses"],
+            ["Dormitorios", "2 con placares"],
+            ["Baños", "1 completo + 1 toilette"]
+          ],
+          plan: CERV_BASE + "plano-etapa-4-duplex.webp",
+          planCaption: "Planta baja y planta alta · Dúplex individual (65,92 m² cubiertos)",
+          photos: [
+            { src: CERV_BASE + "etapa-4-duplex-fachada.webp", alt: "Fachada dúplex individual Etapa 4" },
+            { src: CERV_BASE + "etapa-4-duplex-living.webp", alt: "Living comedor y cocina de dúplex Etapa 4" },
+            { src: CERV_BASE + "etapa-4-deptos-dormitorio.webp", alt: "Referencia de dormitorio con placard Etapa 4" }
+          ],
+          features: [
+            { text: "1 baño completo y 1 toilette", hi: true },
+            { text: "2 dormitorios con placares" },
+            { text: "Cocina equipada" },
+            { text: "Caldera dúo" },
+            { text: "Preinstalación de aire acondicionado" },
+            { text: "Carpintería de aluminio" }
+          ],
+          note: "Hay dúplex ya construidos en el complejo que podés recorrer personalmente.",
+          wa: "https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20D%C3%BAplex%20individual%20de%20Etapa%204%20(65%2C92%20m2%20cubiertos%2C%20USD%2098.000)."
+        }
+      };
+
+      var drawer = document.getElementById("unitDrawer");
+      var backdrop = document.getElementById("drawerBackdrop");
+      var drawerClose = document.getElementById("drawerClose");
+      var drawerStage = document.getElementById("drawerStage");
+      var drawerTitle = document.getElementById("drawerTitle");
+      var drawerPrice = document.getElementById("drawerPrice");
+      var drawerKpis = document.getElementById("drawerKpis");
+      var drawerPlanImg = document.getElementById("drawerPlanImg");
+      var drawerPlanCaption = document.getElementById("drawerPlanCaption");
+      var drawerPlanZoom = document.getElementById("drawerPlanZoom");
+      var drawerPhotosGrid = document.getElementById("drawerPhotosGrid");
+      var drawerFeatures = document.getElementById("drawerFeatures");
+      var drawerNote = document.getElementById("drawerNote");
+      var drawerWaLink = document.getElementById("drawerWaLink");
+      var drawerShareBtn = document.getElementById("drawerShareBtn");
+      var drawerShareLabel = document.getElementById("drawerShareLabel");
+      var drawerTabs = document.querySelectorAll("[data-drawer-tab]");
+      var drawerPlanPanel = document.getElementById("drawerPlanPanel");
+      var drawerPhotosPanel = document.getElementById("drawerPhotosPanel");
+      var currentUnitId = null;
+
+      function setDrawerTab(tabName) {
+        drawerTabs.forEach(function (t) {
+          t.setAttribute("aria-selected", t.getAttribute("data-drawer-tab") === tabName ? "true" : "false");
+        });
+        drawerPlanPanel.hidden = tabName !== "plan";
+        drawerPhotosPanel.hidden = tabName !== "photos";
+      }
+
+      drawerTabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          setDrawerTab(t.getAttribute("data-drawer-tab"));
+        });
+      });
+
+      function openUnitDrawer(unitId, updateUrl) {
+        var u = UNITS[unitId];
+        if (!u || !drawer) return;
+        currentUnitId = unitId;
+        if (hintEl) hintEl.classList.add("is-hidden");
+        setScene(u.scene);
+
+        drawerStage.textContent = u.stage;
+        drawerTitle.textContent = u.title;
+        drawerPrice.textContent = u.price;
+
+        drawerKpis.innerHTML = u.kpis.map(function (k) {
+          return '<div class="spec-cell"><span class="spec-label">' + k[0] + '</span><span class="spec-value">' + k[1] + '</span></div>';
+        }).join("");
+
+        drawerPlanImg.src = u.plan;
+        drawerPlanImg.alt = "Plano de arquitectura de " + u.title;
+        drawerPlanCaption.textContent = u.planCaption;
+
+        drawerPhotosGrid.innerHTML = u.photos.map(function (p) {
+          return '<button class="drawer-photo-btn" type="button" data-p-src="' + p.src + '" data-p-alt="' + p.alt + '"><div class="media-frame"><img src="' + p.src + '" alt="' + p.alt + '" loading="lazy" /><span class="illust-tag">Imagen ilustrativa</span></div></button>';
+        }).join("");
+
+        drawerPhotosGrid.querySelectorAll(".drawer-photo-btn").forEach(function (b) {
+          b.addEventListener("click", function () {
+            openLightbox(b.getAttribute("data-p-src"), u.title + " · " + u.stage, b.getAttribute("data-p-alt"));
+          });
+        });
+
+        drawerFeatures.innerHTML = u.features.map(function (f) {
+          return '<li' + (f.hi ? ' class="feature-highlight"' : '') + '>' + f.text + '</li>';
+        }).join("");
+
+        if (u.note) {
+          drawerNote.textContent = u.note;
+          drawerNote.hidden = false;
+        } else {
+          drawerNote.hidden = true;
+        }
+
+        drawerWaLink.href = u.wa;
+        setDrawerTab("plan");
+
+        drawer.classList.add("is-open");
+        backdrop.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        if (updateUrl && window.history && window.history.replaceState) {
+          try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set("unidad", unitId);
+            window.history.replaceState(null, "", nextUrl.toString());
+          } catch (e) {}
+        }
+      }
+
+      function closeUnitDrawer() {
+        if (!drawer) return;
+        drawer.classList.remove("is-open");
+        backdrop.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        currentUnitId = null;
+        if (window.history && window.history.replaceState) {
+          try {
+            var nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.delete("unidad");
+            window.history.replaceState(null, "", nextUrl.toString());
+          } catch (e) {}
+        }
+      }
+
+      document.querySelectorAll("[data-open-unit]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          openUnitDrawer(el.getAttribute("data-open-unit"), true);
+        });
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openUnitDrawer(el.getAttribute("data-open-unit"), true);
+          }
+        });
+      });
+
+      if (drawerPlanZoom) {
+        drawerPlanZoom.addEventListener("click", function () {
+          if (!currentUnitId || !UNITS[currentUnitId]) return;
+          var u = UNITS[currentUnitId];
+          openLightbox(u.plan, u.planCaption, "Plano de arquitectura de " + u.title);
+        });
+      }
+
+      if (drawerClose) drawerClose.addEventListener("click", closeUnitDrawer);
+      if (backdrop) backdrop.addEventListener("click", closeUnitDrawer);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && drawer && drawer.classList.contains("is-open") && (!dialog || !dialog.open)) {
+          closeUnitDrawer();
+        }
+      });
+
+      if (drawerShareBtn) {
+        drawerShareBtn.addEventListener("click", function () {
+          if (!currentUnitId || !UNITS[currentUnitId]) return;
+          var u = UNITS[currentUnitId];
+          var shareUrl = window.location.href;
+          var shareTitle = "Perez Caffe Desarrollos · " + u.title + " (" + u.price + ")";
+          if (navigator.share) {
+            navigator.share({ title: shareTitle, url: shareUrl }).catch(function () {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(function () {
+              drawerShareLabel.textContent = "Link copiado";
+              setTimeout(function () { drawerShareLabel.textContent = "Compartir"; }, 2200);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      // Abrir automáticamente si viene ?proyecto=... o ?unidad=... en la URL
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var initialProject = params.get("proyecto");
+        var initialUnit = params.get("unidad");
+        if (initialUnit && UNITS[initialUnit]) {
+          setProject(UNITS[initialUnit].project || "cervantes", false);
+          openUnitDrawer(initialUnit, false);
+        } else if (initialProject && projectPanels[initialProject]) {
+          setProject(initialProject, false);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
