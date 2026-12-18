@@ -1024,6 +1024,22 @@
       stroke-width: 2;
     }
 
+    .tun-poly-house {
+      fill: rgba(218, 165, 84, 0.30);
+      stroke: #FFD97D;
+      stroke-width: 4;
+      cursor: pointer;
+      transition: fill 180ms var(--ease), stroke-width 180ms var(--ease), stroke 180ms var(--ease);
+    }
+
+    .tun-poly-house:hover,
+    .tun-poly-house:focus-visible {
+      fill: rgba(218, 165, 84, 0.50);
+      stroke: #FFF0C2;
+      stroke-width: 5.5;
+      outline: none;
+    }
+
     .tun-price-banner {
       padding: 20px 22px;
       border-radius: var(--radius-md);
@@ -4546,7 +4562,7 @@
             <p class="eyebrow">Valle de Uco · Las Pintadas, Tunuyán</p>
             <h2 id="tunuyan-title">Proyecto Tunuyán</h2>
             <p>
-              Fracciones de 5.000 m² (y hasta 5.207 m²) a <strong>USD 35.000</strong> y una <strong>casa de campo ya construida en venta a USD 250.000</strong> en Las Pintadas, Tunuyán, con frente a Calle Miguel Silva y circulación por callejones comuneros internos de 10 y 16 metros.
+              Fracciones de 5.000 m² (de 4.936 a 5.297 m²) a <strong>USD 35.000</strong> y una <strong>casa de campo ya construida en venta a USD 250.000</strong> (Fracción 7) en Las Pintadas, Tunuyán, con frente a Calle Miguel Silva y circulación por callejones comuneros internos de 10 y 16 metros.
             </p>
           </div>
 
@@ -4565,28 +4581,31 @@
                 <span class="illust-tag">Imagen ilustrativa</span>
 
                 <svg class="carr-plan-svg" viewBox="0 0 1500 1481" aria-label="Plano satelital interactivo de fracciones en Tunuyán">
-                  <!-- Fracciones no disponibles (sombreadas) -->
-                  <polygon class="tun-poly-closed" points="453,393 516,372 567,523 503,544" aria-label="Fracción A: no disponible" />
-                  <polygon class="tun-poly-closed" points="343,919 581,839 636,1007 593,1021 618,1095 400,1168" aria-label="Fracción 3: no disponible" />
-                  <polygon class="tun-poly-closed" points="400,1168 649,1085 709,1268 446,1356" aria-label="Fracción 4: no disponible" />
-                  <polygon class="tun-poly-closed" points="593,855 856,767 913,997 649,1085" aria-label="Fracción 7: no disponible" />
-                  <polygon class="tun-poly-closed" points="733,299 978,217 1046,429 795,513" aria-label="Fracción 10: no disponible" />
-                  <polygon class="tun-poly-closed" points="985,966 1198,895 1267,1107 1044,1182" aria-label="Sector sur este: no disponible" />
+                  <!-- Fracciones no disponibles (sombreadas: A, 3, 4, 5 y 10) -->
+                  <polygon class="tun-poly-closed" points="453,393 516,372 567,523 503,544" aria-label="Parcela A: no disponible" />
+                  <polygon class="tun-poly-closed" points="343,919 578,846 629,1019 586,1034 611,1110 398,1180" aria-label="Fracción 3: no disponible" />
+                  <polygon class="tun-poly-closed" points="398,1180 656,1084 710,1284 443,1388" aria-label="Fracción 4: no disponible" />
+                  <polygon class="tun-poly-closed" points="656,1084 934,996 983,1185 710,1284" aria-label="Fracción 5: no disponible" />
+                  <polygon class="tun-poly-closed" points="854,487 1037,426 1114,667 919,731" aria-label="Fracción 10: no disponible" />
+
+                  <!-- Fracción 7 en dorado: Casa de campo construida en venta (USD 250.000) -->
+                  <polygon class="tun-poly-house" points="559,725 837,642 885,818 607,905" data-scroll-tun-house role="button" tabindex="0" aria-label="Fracción 7: Casa de campo construida en venta (5.053,24 m² · USD 250.000). Tocá para ver ficha, video y fotos" />
 
                   <!-- Fracciones disponibles a la venta (1, 2, 6, 8, 9, 11, 12) -->
-                  <polygon class="tun-poly-avail" points="247,461 453,393 503,544 567,523 590,596 297,694" data-tun-frac="1" role="button" tabindex="0" aria-label="Seleccionar Fracción 1 disponible (5.207 m²)" />
-                  <polygon class="tun-poly-avail" points="297,694 590,596 613,663 531,690 581,839 343,919" data-tun-frac="2" role="button" tabindex="0" aria-label="Seleccionar Fracción 2 disponible (5.000 m²)" />
-                  <polygon class="tun-poly-avail" points="649,1085 913,997 971,1171 709,1268" data-tun-frac="6" role="button" tabindex="0" aria-label="Seleccionar Fracción 6 disponible (5.000 m²)" />
-                  <polygon class="tun-poly-avail" points="561,722 824,634 856,767 593,855" data-tun-frac="8" role="button" tabindex="0" aria-label="Seleccionar Fracción 8 disponible (5.000 m²)" />
-                  <polygon class="tun-poly-avail" points="567,355 733,299 813,581 655,634" data-tun-frac="9" role="button" tabindex="0" aria-label="Seleccionar Fracción 9 disponible (5.000 m²)" />
-                  <polygon class="tun-poly-avail" points="855,493 1046,429 1123,668 920,735" data-tun-frac="11" role="button" tabindex="0" aria-label="Seleccionar Fracción 11 disponible (5.000 m²)" />
-                  <polygon class="tun-poly-avail" points="920,735 1123,668 1198,895 985,966" data-tun-frac="12" role="button" tabindex="0" aria-label="Seleccionar Fracción 12 disponible (5.000 m²)" />
+                  <polygon class="tun-poly-avail" points="247,461 453,393 503,544 567,523 590,596 297,694" data-tun-frac="1" role="button" tabindex="0" aria-label="Seleccionar Fracción 1 disponible (5.207,00 m²)" />
+                  <polygon class="tun-poly-avail" points="297,694 590,596 613,663 531,690 578,846 343,919" data-tun-frac="2" role="button" tabindex="0" aria-label="Seleccionar Fracción 2 disponible (5.000,00 m²)" />
+                  <polygon class="tun-poly-avail" points="607,905 885,818 934,996 656,1084" data-tun-frac="6" role="button" tabindex="0" aria-label="Seleccionar Fracción 6 disponible (5.000,00 m²)" />
+                  <polygon class="tun-poly-avail" points="567,355 733,299 813,595 652,643" data-tun-frac="8" role="button" tabindex="0" aria-label="Seleccionar Fracción 8 disponible (4.936,03 m²)" />
+                  <polygon class="tun-poly-avail" points="733,299 969,214 1037,426 795,506" data-tun-frac="9" role="button" tabindex="0" aria-label="Seleccionar Fracción 9 disponible (5.297,86 m²)" />
+                  <polygon class="tun-poly-avail" points="919,731 1114,667 1190,902 982,969" data-tun-frac="11" role="button" tabindex="0" aria-label="Seleccionar Fracción 11 disponible (5.000,00 m²)" />
+                  <polygon class="tun-poly-avail" points="982,969 1190,902 1260,1117 1033,1197" data-tun-frac="12" role="button" tabindex="0" aria-label="Seleccionar Fracción 12 disponible (5.000,00 m²)" />
                 </svg>
               </div>
 
               <div class="carr-plan-footer">
                 <div class="carr-legend-row">
-                  <span class="legend-item"><span class="legend-swatch is-avail"></span>Disponibles (Fracciones 1, 2, 6, 8, 9, 11 y 12)</span>
+                  <span class="legend-item"><span class="legend-swatch is-avail"></span>Disponibles (1, 2, 6, 8, 9, 11 y 12)</span>
+                  <span class="legend-item"><span class="legend-swatch is-comm"></span>Casa en venta (Fracción 7)</span>
                   <span class="legend-item"><span class="legend-swatch is-closed"></span>No disponibles</span>
                 </div>
                 <button class="carr-plan-zoom-btn" type="button" id="tunPlanZoomBtn">
@@ -4603,7 +4622,7 @@
                   <span class="unit-price-note">Valor al contado por fracción</span>
                 </div>
                 <p class="carr-consult-legend" id="tunSelectedLegend">
-                  <strong>7 fracciones disponibles de 5.000 m² (y 5.207 m²).</strong> Tocá una fracción en el plano satelital o en la lista para consultar por WhatsApp.
+                  <strong>7 fracciones disponibles (1, 2, 6, 8, 9, 11 y 12).</strong> Tocá una fracción en verde para seleccionarla, o tocá la <strong>Fracción 7 en dorado</strong> para ver la casa construida.
                 </p>
                 <a
                   class="btn btn-wa"
@@ -4644,7 +4663,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.000,00 m² · Sector sur central del loteo</span>
+                  <span class="carr-lot-pos">5.000,00 m² · Sector central sobre callejón interno de 16 m</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%206%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 6 &rarr;</a>
                 </article>
 
@@ -4654,8 +4673,8 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.000,00 m² · Sector central sobre callejón de 16 m</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%208%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 8 &rarr;</a>
+                  <span class="carr-lot-pos">4.936,03 m² · Frente norte sobre Calle Miguel Silva</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%208%20(4.936%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 8 &rarr;</a>
                 </article>
 
                 <article class="carr-lot-card" data-tun-card="9">
@@ -4664,8 +4683,8 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.000,00 m² · Frente norte sobre Calle Miguel Silva</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%209%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 9 &rarr;</a>
+                  <span class="carr-lot-pos">5.297,86 m² (4.926,32 m² libres) · Esquina norte sobre Miguel Silva</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%209%20(5.297%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 9 &rarr;</a>
                 </article>
 
                 <article class="carr-lot-card" data-tun-card="11">
@@ -4674,7 +4693,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.000,00 m² (4.533,88 m² libres) · Sector este interno</span>
+                  <span class="carr-lot-pos">5.000,00 m² (4.556,67 m² libres) · Sector este sobre callejón de 16 m</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%2011%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 11 &rarr;</a>
                 </article>
 
@@ -4684,7 +4703,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.000,00 m² (4.556,67 m² libres) · Sector este interno</span>
+                  <span class="carr-lot-pos">5.000,00 m² (4.586,82 m² libres) · Sector sur este del loteo</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%2012%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 12 &rarr;</a>
                 </article>
               </div>
@@ -4700,16 +4719,16 @@
           <article id="tunuyan-casa" class="tun-house-showcase" aria-labelledby="tun-house-title">
             <div class="tun-house-top">
               <div class="tun-house-copy">
-                <span class="carr-sector-tag">Propiedad construida en el predio · En venta</span>
-                <h3 id="tun-house-title">Casa de campo sobre lote de 5.000 m²</h3>
+                <span class="carr-sector-tag">Fracción 7 · Propiedad construida en el predio · En venta</span>
+                <h3 id="tun-house-title">Casa de campo sobre lote de 5.053 m²</h3>
                 <p>
-                  Construcción reciente desarrollada en una sola planta sobre un terreno parquizado de 5.000 m² en Las Pintadas, Tunuyán. Cuenta con estar-comedor integrado con hogar a leña, cocina con barra y muebles de madera, tres dormitorios (uno de ellos en suite), amplia galería con pérgola, pileta y quincho techado con parrilla y horno de barro.
+                  Construcción reciente desarrollada en una sola planta sobre la Fracción 7 (5.053,24 m² parquizados) en Las Pintadas, Tunuyán. Cuenta con estar-comedor integrado con hogar a leña, cocina con barra y muebles de madera, tres dormitorios (uno de ellos en suite), amplia galería con pérgola, pileta y quincho techado con parrilla y horno de barro.
                 </p>
 
                 <div class="tun-house-kpis">
                   <div class="spec-cell">
-                    <span class="spec-label">Terreno</span>
-                    <span class="spec-value">5.000 m²</span>
+                    <span class="spec-label">Terreno (Fracción 7)</span>
+                    <span class="spec-value">5.053,24 m²</span>
                   </div>
                   <div class="spec-cell">
                     <span class="spec-label">Dormitorios</span>
@@ -4741,7 +4760,7 @@
                 </div>
                 <div class="tun-house-price-val">USD 250.000</div>
                 <p class="tun-house-price-note">
-                  Casa construida sobre fracción propia de 5.000 m² parquizados. Consultá por formas de pago o escribinos para coordinar una visita al predio.
+                  Casa construida sobre la Fracción 7 (5.053,24 m² parquizados). Consultá por formas de pago o escribinos para coordinar una visita al predio.
                 </p>
                 <a
                   class="btn btn-wa"
@@ -5280,6 +5299,20 @@
         card.addEventListener("click", function (e) {
           if (e.target.closest("a")) return;
           selectTunuyanFrac(card.getAttribute("data-tun-card"));
+        });
+      });
+
+      document.querySelectorAll("[data-scroll-tun-house]").forEach(function (poly) {
+        function goToTunHouse() {
+          var houseSec = document.getElementById("tunuyan-casa");
+          if (houseSec) houseSec.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        poly.addEventListener("click", goToTunHouse);
+        poly.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            goToTunHouse();
+          }
         });
       });
 
