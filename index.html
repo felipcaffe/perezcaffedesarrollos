@@ -3200,7 +3200,7 @@
         <a href="#unidades" data-require-project="cervantes">Unidades</a>
         <a href="#historial" data-require-project="cervantes">Historial</a>
         <a href="#galeria" data-require-project="cervantes">Galería</a>
-        <a href="#ubicacion" data-require-project="cervantes">Ubicación</a>
+        <a href="#ubicacion" id="navUbicacionLink">Ubicación</a>
       </nav>
 
       <a
@@ -4319,6 +4319,50 @@
           </div>
         </div>
       </section>
+
+      <!-- UBICACIÓN EXACTA CARRODILLA -->
+      <section id="ubicacion-carrodilla" class="band" aria-labelledby="carr-location-title">
+        <div class="container">
+          <div class="location-layout">
+            <div class="location-details">
+              <p class="eyebrow">Ubicación exacta</p>
+              <h2 id="carr-location-title">Las Tortugas, Godoy Cruz · calle Carrodilla</h2>
+              <p>
+                Sobre calle Carrodilla (entre Javier Morales y Julio A. Roca), en Las Tortugas, Godoy Cruz. Abrí el punto exacto en Google Maps o escribinos para coordinar una visita.
+              </p>
+              <div class="location-actions">
+                <a
+                  class="btn btn-outline-dark"
+                  href="https://maps.app.goo.gl/gDGMcK3f9NCnWM129"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cómo llegar
+                </a>
+                <a
+                  class="btn btn-wa"
+                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20al%20proyecto%20Carrodilla%20en%20Godoy%20Cruz."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Escribinos por WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="map-wrap">
+              <iframe
+                title="Mapa de ubicación del Proyecto Carrodilla en Las Tortugas, Godoy Cruz, Mendoza"
+                src="https://www.google.com/maps?q=-32.95918,-68.848317&z=17&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
     </div><!-- /proyecto-carrodilla -->
 
     <!-- ================= PROYECTO 3: TUNUYÁN (LAS PINTADAS) ================= -->
@@ -4504,6 +4548,50 @@
           <!-- Contenedor automático para cuando se suban las fotos reales del lugar y la casa -->
           <div id="tunuyanPhotosMount" style="margin-top:28px;" hidden></div>
 
+        </div>
+      </section>
+
+      <!-- UBICACIÓN EXACTA TUNUYÁN -->
+      <section id="ubicacion-tunuyan" class="band" aria-labelledby="tun-location-title">
+        <div class="container">
+          <div class="location-layout">
+            <div class="location-details">
+              <p class="eyebrow">Ubicación exacta</p>
+              <h2 id="tun-location-title">Las Pintadas, Tunuyán · calle Miguel Silva</h2>
+              <p>
+                En Las Pintadas, Tunuyán (Valle de Uco), con ingreso sobre calle Miguel Silva. Abrí el punto exacto en Google Maps o escribinos para coordinar una visita al predio.
+              </p>
+              <div class="location-actions">
+                <a
+                  class="btn btn-outline-dark"
+                  href="https://maps.app.goo.gl/j23KgbgjsS3cGpcL6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Cómo llegar
+                </a>
+                <a
+                  class="btn btn-wa"
+                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20al%20proyecto%20de%20Tunuy%C3%A1n%20(Las%20Pintadas)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Escribinos por WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="map-wrap">
+              <iframe
+                title="Mapa de ubicación del Proyecto Tunuyán en Las Pintadas, Valle de Uco, Mendoza"
+                src="https://www.google.com/maps?q=-33.5889015,-69.1154938&z=16&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
         </div>
       </section>
     </div><!-- /proyecto-tunuyan -->
@@ -4766,6 +4854,12 @@
 
       // 5. Selector de proyectos (Cervantes / Carrodilla / Tunuyán) + deep-linking (?proyecto=...)
       var projectTabs = document.querySelectorAll("[data-select-project]");
+      var navUbicacionLink = document.getElementById("navUbicacionLink");
+      var projectLocationAnchors = {
+        cervantes: "#ubicacion",
+        carrodilla: "#ubicacion-carrodilla",
+        tunuyan: "#ubicacion-tunuyan"
+      };
       var projectPanels = {
         cervantes: document.getElementById("proyecto-cervantes"),
         carrodilla: document.getElementById("proyecto-carrodilla"),
@@ -4782,6 +4876,9 @@
             projectPanels[key].hidden = key !== projectId;
           }
         });
+        if (navUbicacionLink) {
+          navUbicacionLink.setAttribute("href", projectLocationAnchors[projectId] || "#ubicacion");
+        }
         if (updateUrl && window.history && window.history.replaceState) {
           try {
             var nextUrl = new URL(window.location.href);
