@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Perez Caffe Desarrollos · Proyectos Cervantes y Carrodilla</title>
-  <meta name="description" content="Desarrollos inmobiliarios en Godoy Cruz, Mendoza. Complejo Cervantes (departamentos y dúplex desde USD 70.000) y Proyecto Carrodilla (locales comerciales y lotes en venta)." />
+  <title>Perez Caffe Desarrollos · Cervantes, Carrodilla y Tunuyán</title>
+  <meta name="description" content="Desarrollos inmobiliarios en Mendoza: Complejo Cervantes y Carrodilla en Godoy Cruz, y fracciones de 5.000 m² en Las Pintadas, Tunuyán (desde USD 35.000)." />
   <link rel="canonical" href="https://perezcaffedesarrollos.com/" />
-  <meta property="og:title" content="Perez Caffe Desarrollos · Proyectos Cervantes y Carrodilla" />
-  <meta property="og:description" content="Complejo Cervantes (departamentos desde USD 70.000) y Proyecto Carrodilla (locales comerciales y lotes en venta en Godoy Cruz)." />
+  <meta property="og:title" content="Perez Caffe Desarrollos · Cervantes, Carrodilla y Tunuyán" />
+  <meta property="og:description" content="Departamentos y dúplex en Godoy Cruz, locales y lotes en Carrodilla, y fracciones de 5.000 m² en Tunuyán." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://perezcaffedesarrollos.com/" />
   <meta property="og:image" content="https://perezcaffedesarrollos.com/assets/proyectos/cervantes/og-portada.jpg" />
@@ -529,6 +529,13 @@
     @media (min-width: 700px) {
       .projects-switcher {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .projects-switcher {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
       }
     }
@@ -630,7 +637,8 @@
 
     @media (max-width: 540px) {
       .btn-wa-consult,
-      #proyecto-carrodilla .btn {
+      #proyecto-carrodilla .btn,
+      #proyecto-tunuyan .btn {
         width: 100%;
         white-space: normal;
         text-align: center;
@@ -992,6 +1000,114 @@
       color: var(--muted);
       line-height: 1.45;
       font-variant-numeric: lining-nums;
+    }
+
+    /* ================= PROYECTO TUNUYÁN (PLANO SATELITAL + CASA) ================= */
+    .tun-poly-avail {
+      fill: rgba(56, 193, 114, 0.24);
+      stroke: #FAF7F2;
+      stroke-width: 3.5;
+      cursor: pointer;
+      transition: fill 180ms var(--ease), stroke-width 180ms var(--ease), stroke 180ms var(--ease);
+    }
+
+    .tun-poly-avail:hover,
+    .tun-poly-avail.is-selected {
+      fill: rgba(56, 193, 114, 0.48);
+      stroke: #FFDC6A;
+      stroke-width: 5.5;
+    }
+
+    .tun-poly-closed {
+      fill: rgba(20, 20, 26, 0.42);
+      stroke: rgba(250, 247, 242, 0.35);
+      stroke-width: 2;
+    }
+
+    .tun-price-banner {
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tun-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+    }
+
+    .tun-price-big {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.4vw, 42px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--graphite);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .tun-frac-price {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--graphite);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .tun-house-card {
+      margin-top: 32px;
+      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      background: var(--graphite);
+      color: #FAF7F2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .tun-house-card {
+        padding: 36px 40px;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 32px;
+      }
+    }
+
+    .tun-house-card h3 {
+      margin: 8px 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 36px);
+      font-weight: 600;
+      line-height: 1.1;
+      color: #FAF7F2;
+    }
+
+    .tun-house-card p {
+      margin: 10px 0 0;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: rgba(250, 247, 242, 0.86);
+      max-width: 58ch;
+    }
+
+    .tun-house-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    @media (min-width: 860px) {
+      .tun-house-actions {
+        align-items: flex-end;
+      }
     }
 
     /* ================= SHARED SECTION HEADERS ================= */
@@ -3166,6 +3282,15 @@
             <span class="project-card-loc">Las Tortugas, Godoy Cruz · Calle Carrodilla</span>
             <span class="project-card-meta">Locales comerciales al frente + 8 lotes internos a la venta</span>
           </button>
+
+          <button class="project-card-btn" type="button" role="tab" id="tab-tunuyan" aria-selected="false" aria-controls="proyecto-tunuyan" data-select-project="tunuyan">
+            <div class="project-card-top">
+              <span class="project-card-title">Tunuyán</span>
+              <span class="status-pill">En venta</span>
+            </div>
+            <span class="project-card-loc">Las Pintadas, Tunuyán · Calle Miguel Silva</span>
+            <span class="project-card-meta">7 fracciones de 5.000 m² · USD 35.000 + casa en venta</span>
+          </button>
         </div>
       </div>
     </section>
@@ -4179,6 +4304,193 @@
       </section>
     </div><!-- /proyecto-carrodilla -->
 
+    <!-- ================= PROYECTO 3: TUNUYÁN (LAS PINTADAS) ================= -->
+    <div id="proyecto-tunuyan" class="project-panel" role="tabpanel" aria-labelledby="tab-tunuyan" hidden>
+      <section class="band band-warm" aria-labelledby="tunuyan-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Valle de Uco · Las Pintadas, Tunuyán</p>
+            <h2 id="tunuyan-title">Proyecto Tunuyán</h2>
+            <p>
+              Fracciones de 5.000 m² (y hasta 5.207 m²) en Las Pintadas, Tunuyán, con frente a Calle Miguel Silva y circulación por callejones comuneros internos de 10 y 16 metros. Un entorno natural y arbolado en el Valle de Uco.
+            </p>
+          </div>
+
+          <div class="carr-lots-layout">
+
+            <!-- Plano satelital interactivo -->
+            <div class="carr-plan-card">
+              <div class="carr-plan-stage">
+                <img
+                  src="./assets/proyectos/tunuyan/plano-satelital.webp"
+                  alt="Plano satelital de fracciones en Las Pintadas, Tunuyán, con ingreso por Calle Miguel Silva"
+                  width="1500"
+                  height="1481"
+                  loading="lazy"
+                />
+                <span class="illust-tag">Imagen ilustrativa</span>
+
+                <svg class="carr-plan-svg" viewBox="0 0 1500 1481" aria-label="Plano satelital interactivo de fracciones en Tunuyán">
+                  <!-- Fracciones no disponibles (sombreadas) -->
+                  <polygon class="tun-poly-closed" points="453,393 516,372 567,523 503,544" aria-label="Fracción A: no disponible" />
+                  <polygon class="tun-poly-closed" points="343,919 581,839 636,1007 593,1021 618,1095 400,1168" aria-label="Fracción 3: no disponible" />
+                  <polygon class="tun-poly-closed" points="400,1168 649,1085 709,1268 446,1356" aria-label="Fracción 4: no disponible" />
+                  <polygon class="tun-poly-closed" points="593,855 856,767 913,997 649,1085" aria-label="Fracción 7: no disponible" />
+                  <polygon class="tun-poly-closed" points="733,299 978,217 1046,429 795,513" aria-label="Fracción 10: no disponible" />
+                  <polygon class="tun-poly-closed" points="985,966 1198,895 1267,1107 1044,1182" aria-label="Sector sur este: no disponible" />
+
+                  <!-- Fracciones disponibles a la venta (1, 2, 6, 8, 9, 11, 12) -->
+                  <polygon class="tun-poly-avail" points="247,461 453,393 503,544 567,523 590,596 297,694" data-tun-frac="1" role="button" tabindex="0" aria-label="Seleccionar Fracción 1 disponible (5.207 m²)" />
+                  <polygon class="tun-poly-avail" points="297,694 590,596 613,663 531,690 581,839 343,919" data-tun-frac="2" role="button" tabindex="0" aria-label="Seleccionar Fracción 2 disponible (5.000 m²)" />
+                  <polygon class="tun-poly-avail" points="649,1085 913,997 971,1171 709,1268" data-tun-frac="6" role="button" tabindex="0" aria-label="Seleccionar Fracción 6 disponible (5.000 m²)" />
+                  <polygon class="tun-poly-avail" points="561,722 824,634 856,767 593,855" data-tun-frac="8" role="button" tabindex="0" aria-label="Seleccionar Fracción 8 disponible (5.000 m²)" />
+                  <polygon class="tun-poly-avail" points="567,355 733,299 813,581 655,634" data-tun-frac="9" role="button" tabindex="0" aria-label="Seleccionar Fracción 9 disponible (5.000 m²)" />
+                  <polygon class="tun-poly-avail" points="855,493 1046,429 1123,668 920,735" data-tun-frac="11" role="button" tabindex="0" aria-label="Seleccionar Fracción 11 disponible (5.000 m²)" />
+                  <polygon class="tun-poly-avail" points="920,735 1123,668 1198,895 985,966" data-tun-frac="12" role="button" tabindex="0" aria-label="Seleccionar Fracción 12 disponible (5.000 m²)" />
+                </svg>
+              </div>
+
+              <div class="carr-plan-footer">
+                <div class="carr-legend-row">
+                  <span class="legend-item"><span class="legend-swatch is-avail"></span>Disponibles (Fracciones 1, 2, 6, 8, 9, 11 y 12)</span>
+                  <span class="legend-item"><span class="legend-swatch is-closed"></span>No disponibles</span>
+                </div>
+                <button class="carr-plan-zoom-btn" type="button" id="tunPlanZoomBtn">
+                  Ampliar plano satelital
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel derecho: precio USD 35.000 + las 7 fracciones disponibles -->
+            <div class="carr-lots-panel">
+              <div class="tun-price-banner">
+                <div class="tun-price-row">
+                  <span class="tun-price-big">USD 35.000</span>
+                  <span class="unit-price-note">Valor al contado por fracción</span>
+                </div>
+                <p class="carr-consult-legend" id="tunSelectedLegend">
+                  <strong>7 fracciones disponibles de 5.000 m² (y 5.207 m²).</strong> Tocá una fracción en el plano satelital o en la lista para consultar por WhatsApp.
+                </p>
+                <a
+                  class="btn btn-wa"
+                  id="tunMainWaBtn"
+                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20las%20fracciones%20disponibles%20en%20Tunuy%C3%A1n%20(Las%20Pintadas%2C%20USD%2035.000)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                  <span id="tunMainWaLabel">Consultar por fracciones en Tunuyán</span>
+                </a>
+              </div>
+
+              <div class="carr-lots-grid" id="tunFracsGrid">
+                <article class="carr-lot-card" data-tun-card="1">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Fracción 1</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="tun-frac-price">USD 35.000</span>
+                  <span class="carr-lot-pos">5.207,00 m² · Frente norte sobre Calle Miguel Silva</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%201%20(5.207%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 1 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-tun-card="2">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Fracción 2</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="tun-frac-price">USD 35.000</span>
+                  <span class="carr-lot-pos">5.000,00 m² · Sector oeste con ingreso por callejón interno</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%202%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 2 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-tun-card="6">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Fracción 6</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="tun-frac-price">USD 35.000</span>
+                  <span class="carr-lot-pos">5.000,00 m² · Sector sur central del loteo</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%206%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 6 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-tun-card="8">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Fracción 8</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="tun-frac-price">USD 35.000</span>
+                  <span class="carr-lot-pos">5.000,00 m² · Sector central sobre callejón de 16 m</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%208%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 8 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-tun-card="9">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Fracción 9</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="tun-frac-price">USD 35.000</span>
+                  <span class="carr-lot-pos">5.000,00 m² · Frente norte sobre Calle Miguel Silva</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%209%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 9 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-tun-card="11">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Fracción 11</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="tun-frac-price">USD 35.000</span>
+                  <span class="carr-lot-pos">5.000,00 m² (4.533,88 m² libres) · Sector este interno</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%2011%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 11 &rarr;</a>
+                </article>
+
+                <article class="carr-lot-card" data-tun-card="12">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Fracción 12</h3>
+                    <span class="status-pill">Disponible</span>
+                  </div>
+                  <span class="tun-frac-price">USD 35.000</span>
+                  <span class="carr-lot-pos">5.000,00 m² (4.556,67 m² libres) · Sector este interno</span>
+                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%2012%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 12 &rarr;</a>
+                </article>
+              </div>
+
+              <div class="carr-notice-note">
+                Valores al contado en dólares. Consultá por formas de pago y disponibilidad actualizada.
+              </div>
+            </div>
+
+          </div>
+
+          <!-- CASA YA CONSTRUIDA EN VENTA + SLOT DINÁMICO PARA FOTOS DEL LUGAR -->
+          <article class="tun-house-card">
+            <div>
+              <span class="carr-sector-tag" style="background: rgba(250,247,242,0.12); margin-bottom:0;">Propiedad construida en el predio · En venta</span>
+              <h3>Casa ya construida disponible para la venta</h3>
+              <p>
+                Dentro del desarrollo en Las Pintadas contamos también con una casa ya construida que se encuentra a la venta. Escribinos por WhatsApp para conocer comodidades, valor y coordinar una visita presencial al predio.
+              </p>
+            </div>
+            <div class="tun-house-actions">
+              <a
+                class="btn btn-wa"
+                href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20casa%20ya%20construida%20a%20la%20venta%20en%20el%20proyecto%20de%20Tunuy%C3%A1n%20(Las%20Pintadas)."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                Consultar por la casa construida
+              </a>
+            </div>
+          </article>
+
+          <!-- Contenedor automático para cuando se suban las fotos reales del lugar y la casa -->
+          <div id="tunuyanPhotosMount" style="margin-top:28px;" hidden></div>
+
+        </div>
+      </section>
+    </div><!-- /proyecto-tunuyan -->
+
   </main>
 
   <!-- ================= 8. CONTACTO Y PIE ================= -->
@@ -4188,7 +4500,7 @@
         <div class="footer-brand">
           <img class="footer-logo" src="./assets/marca/logo-perez-caffe.png" alt="Logo Perez Caffe Desarrollos" width="210" height="150" loading="lazy" />
           <p>
-            Proyectos Cervantes y Carrodilla en Godoy Cruz, Mendoza. Más de 20 años construyendo y entregando obras propias.
+            Proyectos Cervantes y Carrodilla (Godoy Cruz) y Tunuyán (Las Pintadas, Valle de Uco). Más de 20 años construyendo en Mendoza.
           </p>
         </div>
 
@@ -4435,11 +4747,12 @@
         });
       }
 
-      // 5. Selector de proyectos (Cervantes / Carrodilla) + deep-linking (?proyecto=...)
+      // 5. Selector de proyectos (Cervantes / Carrodilla / Tunuyán) + deep-linking (?proyecto=...)
       var projectTabs = document.querySelectorAll("[data-select-project]");
       var projectPanels = {
         cervantes: document.getElementById("proyecto-cervantes"),
-        carrodilla: document.getElementById("proyecto-carrodilla")
+        carrodilla: document.getElementById("proyecto-carrodilla"),
+        tunuyan: document.getElementById("proyecto-tunuyan")
       };
 
       function setProject(projectId, updateUrl) {
@@ -4549,6 +4862,93 @@
         });
       }
 
+      // 5c. Interactividad del plano satelital de Tunuyán + galería preparada para fotos futuras
+      var tunPolys = document.querySelectorAll("[data-tun-frac]");
+      var tunCards = document.querySelectorAll("[data-tun-card]");
+      var tunSelectedLegend = document.getElementById("tunSelectedLegend");
+      var tunMainWaBtn = document.getElementById("tunMainWaBtn");
+      var tunMainWaLabel = document.getElementById("tunMainWaLabel");
+      var tunPlanZoomBtn = document.getElementById("tunPlanZoomBtn");
+
+      function selectTunuyanFrac(fracNum) {
+        tunPolys.forEach(function (poly) {
+          poly.classList.toggle("is-selected", poly.getAttribute("data-tun-frac") === String(fracNum));
+        });
+        tunCards.forEach(function (card) {
+          card.classList.toggle("is-selected", card.getAttribute("data-tun-card") === String(fracNum));
+        });
+        if (tunSelectedLegend) {
+          tunSelectedLegend.innerHTML = "<strong>Fracción " + fracNum + " seleccionada (Disponible · USD 35.000).</strong> Escribinos por WhatsApp para recibir detalles y coordinar visita.";
+        }
+        if (tunMainWaLabel) {
+          tunMainWaLabel.textContent = "Consultar por Fracción " + fracNum + " (USD 35.000)";
+        }
+        if (tunMainWaBtn) {
+          tunMainWaBtn.href = "https://wa.me/5492617735418?text=" + encodeURIComponent(
+            "Hola, vi la web de Perez Caffe Desarrollos y quiero consultar por la Fracción " + fracNum + " (USD 35.000) en el proyecto de Tunuyán (Las Pintadas)."
+          );
+        }
+      }
+
+      tunPolys.forEach(function (poly) {
+        poly.addEventListener("click", function () {
+          var frac = poly.getAttribute("data-tun-frac");
+          selectTunuyanFrac(frac);
+          var card = document.querySelector('[data-tun-card="' + frac + '"]');
+          if (card && window.innerWidth < 960) {
+            card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+        poly.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectTunuyanFrac(poly.getAttribute("data-tun-frac"));
+          }
+        });
+      });
+
+      tunCards.forEach(function (card) {
+        card.addEventListener("click", function (e) {
+          if (e.target.closest("a")) return;
+          selectTunuyanFrac(card.getAttribute("data-tun-card"));
+        });
+      });
+
+      if (tunPlanZoomBtn) {
+        tunPlanZoomBtn.addEventListener("click", function () {
+          openLightbox(
+            "./assets/proyectos/tunuyan/plano-satelital.webp",
+            "Proyecto Tunuyán · Plano satelital en Las Pintadas (Calle Miguel Silva)",
+            "Plano satelital de fracciones de 5.000 m² en Las Pintadas, Tunuyán",
+            "Imagen ilustrativa"
+          );
+        });
+      }
+
+      // Arreglo preparado para fotos del predio y de la casa construida en Tunuyán
+      var TUNUYAN_PHOTOS = [];
+      var tunPhotosMount = document.getElementById("tunuyanPhotosMount");
+      if (tunPhotosMount && TUNUYAN_PHOTOS.length > 0) {
+        tunPhotosMount.hidden = false;
+        tunPhotosMount.innerHTML =
+          '<div class="history-renders-grid">' +
+            TUNUYAN_PHOTOS.map(function (p, i) {
+              return (
+                '<button class="history-photo-btn" type="button" data-tun-photo="' + i + '">' +
+                  '<div class="media-frame"><img src="' + p.src + '" alt="' + p.alt + '" loading="lazy" /><span class="illust-tag is-real">Foto real</span></div>' +
+                  '<span class="history-thumb-label">' + p.label + '</span>' +
+                '</button>'
+              );
+            }).join("") +
+          '</div>';
+        tunPhotosMount.querySelectorAll("[data-tun-photo]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var p = TUNUYAN_PHOTOS[parseInt(btn.getAttribute("data-tun-photo"), 10)];
+            if (p) openLightbox(p.src, "Tunuyán · " + p.label, p.alt, "Foto real");
+          });
+        });
+      }
+
       // 6. Catálogo estructurado por proyecto + Drawer lateral de ficha + deep-linking (?unidad=...)
       var PROJECTS = {
         cervantes: {
@@ -4560,6 +4960,11 @@
           name: "Carrodilla",
           status: "en-venta",
           assetsBase: "./assets/proyectos/carrodilla/"
+        },
+        tunuyan: {
+          name: "Tunuyán",
+          status: "en-venta",
+          assetsBase: "./assets/proyectos/tunuyan/"
         }
       };
 
