@@ -2663,6 +2663,63 @@
       gap: 28px;
     }
 
+    .history-card[hidden] {
+      display: none;
+    }
+
+    .history-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .history-tab {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      font: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .history-tab:hover {
+      border-color: var(--gold);
+    }
+
+    .history-tab:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .history-tab-stage {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .history-tab-units {
+      font-size: 12.5px;
+      opacity: 0.85;
+    }
+
+    .history-tab.is-active {
+      background: var(--graphite);
+      border-color: var(--graphite);
+      color: #FFFFFF;
+    }
+
+    .history-tab.is-active .history-tab-stage {
+      color: var(--gold-light);
+    }
+
     .history-card {
       display: flex;
       flex-direction: column;
@@ -3043,8 +3100,14 @@
 
     @media (min-width: 780px) {
       .timeline-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .timeline-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
@@ -4084,9 +4147,19 @@
         </div>
 
         <!-- Renderizado dinámicamente desde COMPLETED_STAGES para sumar nuevas etapas y fotos fácilmente -->
+        <div class="history-tabs" id="completedStagesTabs" role="tablist" aria-label="Etapas entregadas"></div>
         <div class="history-list" id="completedStagesList"></div>
 
         <div class="timeline-strip reveal" aria-label="Evolución de etapas del Complejo Cervantes">
+          <div class="timeline-step is-done">
+            <div class="timeline-step-top">
+              <span>Etapa 1</span>
+              <span>Completada</span>
+            </div>
+            <strong>Edificio de 4 departamentos</strong>
+            <span>Construida, entregada y actualmente habitada.</span>
+          </div>
+
           <div class="timeline-step is-done">
             <div class="timeline-step-top">
               <span>Etapa 2</span>
@@ -5650,8 +5723,52 @@
        * 2) Ejecutá: node scripts/procesar-fotos-historial.js cervantes <id>
        * 3) Agregá el objeto en COMPLETED_STAGES
        */
+      var E1_BASE = CERV_BASE + "historial/etapa-1/";
       var E2_BASE = CERV_BASE + "historial/etapa-2/";
       var COMPLETED_STAGES = [
+        {
+          id: "etapa-1",
+          project: "cervantes",
+          stage: "Etapa 1",
+          badge: "Etapa completada y entregada",
+          unitsLabel: "4 departamentos entregados",
+          title: "Edificio de 4 departamentos",
+          description: "La primera etapa del complejo de calle Cervantes: un edificio de 4 departamentos en dos plantas, con cocheras y escalera exterior de acceso a la planta alta. Abajo podés ver cómo se proyectó en los renders, cómo avanzó la obra y cómo quedó terminado y habitado.",
+          kpis: [
+            ["Unidades", "4 departamentos"],
+            ["Plantas", "Planta baja y planta alta"]
+          ],
+          highlights: [
+            { text: "Primera etapa del complejo", hi: true },
+            { text: "Cocheras" },
+            { text: "Escalera exterior a planta alta" },
+            { text: "Carpintería de aluminio" }
+          ],
+          renders: [
+            { src: E1_BASE + "render-01-esquina-cochera.webp", label: "Esquina y cochera cubierta", alt: "Render de planificación de la esquina del edificio Etapa 1 con revestimiento de piedra y pérgola de cochera" },
+            { src: E1_BASE + "render-02-frente-cocheras.webp", label: "Frente y cocheras", alt: "Render de planificación del frente del edificio Etapa 1 con cocheras cubiertas" },
+            { src: E1_BASE + "render-03-escalera-acceso.webp", label: "Escalera de acceso a planta alta", alt: "Render de planificación de la escalera exterior de acceso a los departamentos de planta alta de la Etapa 1" },
+            { src: E1_BASE + "render-04-fachada-piedra.webp", label: "Fachada con volumen en piedra", alt: "Render de planificación de la fachada de la Etapa 1 con volumen revestido en piedra" }
+          ],
+          obraPhotos: [
+            { src: E1_BASE + "obra-01-mamposteria.webp", label: "Mampostería de planta baja", alt: "Foto real de la obra de la Etapa 1 con la mampostería de planta baja en construcción" },
+            { src: E1_BASE + "obra-02-losa-planta-baja.webp", label: "Losa y muros de planta alta", alt: "Foto real de la obra de la Etapa 1 con la losa terminada y los muros de planta alta en ejecución" },
+            { src: E1_BASE + "obra-03-planta-alta.webp", label: "Planta alta revocada", alt: "Foto real de la obra de la Etapa 1 con la planta alta levantada y revoque grueso" },
+            { src: E1_BASE + "obra-04-estructura-completa.webp", label: "Estructura completa y pérgola", alt: "Foto real de la obra de la Etapa 1 con la estructura completa y la pérgola de cochera colocada" },
+            { src: E1_BASE + "obra-05-escalera-exterior.webp", label: "Escalera exterior colocada", alt: "Foto real de la obra de la Etapa 1 con la escalera metálica exterior colocada" }
+          ],
+          video: {
+            src: E1_BASE + "recorrido-exterior-etapa-1.mp4",
+            poster: E1_BASE + "recorrido-poster.webp",
+            label: "Video exterior real",
+            caption: "Recorrido por el exterior del edificio terminado y habitado dentro del complejo."
+          },
+          realPhotos: [
+            { src: E1_BASE + "real-01-conjunto-entregado.webp", label: "Etapa 1 entregada y habitada", alt: "Foto real del edificio de la Etapa 1 terminado y habitado junto a los dúplex de la Etapa 2 en el Complejo Cervantes" }
+          ],
+          visitText: "Estos 4 departamentos están terminados y habitados en el complejo. Podés verlos en persona al visitarnos.",
+          visitWa: "https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20para%20conocer%20los%20departamentos%20entregados%20de%20la%20Etapa%201."
+        },
         {
           id: "etapa-2",
           project: "cervantes",
@@ -5688,6 +5805,8 @@
           plan: {
             src: E2_BASE + "plano-duplex-72m2.webp",
             caption: "Planta baja (36,50 m²) y planta alta (36,10 m²) · Superficie cubierta total: 72,60 m²",
+            sub: "Distribución en dos plantas · 72,60 m² cubiertos",
+            title: "Plano de arquitectura (72,60 m²)",
             alt: "Plano de arquitectura de dúplex Etapa 2 con planta baja, planta alta y 72,60 m² cubiertos"
           },
           video: {
@@ -5702,6 +5821,7 @@
             { src: E2_BASE + "real-04-volumen-piedra.webp", label: "Terminaciones exteriores", alt: "Foto real de revestimiento en piedra y planta alta terminada en Etapa 2" },
             { src: E2_BASE + "real-05-callejon-interno.webp", label: "Callejón interno del complejo", alt: "Foto real del callejón interno del Complejo Cervantes con las etapas construidas y habitadas" }
           ],
+          visitText: "Estos 5 dúplex están terminados y habitados en el complejo. Podés verlos en persona al visitarnos.",
           visitWa: "https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20para%20conocer%20los%20d%C3%BAplex%20entregados%20de%20la%20Etapa%202."
         }
       ];
@@ -5718,27 +5838,43 @@
             return '<li' + (obj.hi ? ' class="feature-highlight"' : '') + '>' + obj.text + '</li>';
           }).join("");
 
+          var chapterN = 0;
+          var nextNum = function () { chapterN += 1; return (chapterN < 10 ? "0" : "") + chapterN; };
+          var thumbs = function (list, kind, isReal) {
+            return list.map(function (r, idx) {
+              return (
+                '<button class="history-photo-btn" type="button" data-hist-stage="' + st.id + '" data-hist-kind="' + kind + '" data-hist-idx="' + idx + '">' +
+                  '<div class="media-frame">' +
+                    '<img src="' + r.src + '" alt="' + r.alt + '" loading="lazy" />' +
+                    (isReal ? '<span class="illust-tag is-real">Foto real</span>' : '<span class="illust-tag">Imagen ilustrativa</span>') +
+                  '</div>' +
+                  '<span class="history-thumb-label">' + r.label + '</span>' +
+                '</button>'
+              );
+            }).join("");
+          };
+
           var rendersChapter = "";
           if (st.renders && st.renders.length > 0) {
             rendersChapter =
               '<div class="history-chapter">' +
                 '<div class="chapter-head">' +
-                  '<div class="chapter-title-wrap"><span class="chapter-num">01</span><h4>Cómo se planificó</h4></div>' +
+                  '<div class="chapter-title-wrap"><span class="chapter-num">' + nextNum() + '</span><h4>Cómo se planificó</h4></div>' +
                   '<span class="chapter-sub">Renders originales del proyecto · Tocá para ampliar</span>' +
                 '</div>' +
-                '<div class="history-renders-grid">' +
-                  st.renders.map(function (r, idx) {
-                    return (
-                      '<button class="history-photo-btn" type="button" data-hist-stage="' + st.id + '" data-hist-kind="renders" data-hist-idx="' + idx + '">' +
-                        '<div class="media-frame">' +
-                          '<img src="' + r.src + '" alt="' + r.alt + '" loading="lazy" />' +
-                          '<span class="illust-tag">Imagen ilustrativa</span>' +
-                        '</div>' +
-                        '<span class="history-thumb-label">' + r.label + '</span>' +
-                      '</button>'
-                    );
-                  }).join("") +
+                '<div class="history-renders-grid">' + thumbs(st.renders, "renders", false) + '</div>' +
+              '</div>';
+          }
+
+          var obraChapter = "";
+          if (st.obraPhotos && st.obraPhotos.length > 0) {
+            obraChapter =
+              '<div class="history-chapter">' +
+                '<div class="chapter-head">' +
+                  '<div class="chapter-title-wrap"><span class="chapter-num">' + nextNum() + '</span><h4>Cómo avanzó la obra</h4></div>' +
+                  '<span class="chapter-sub">Fotos reales del proceso de construcción · Tocá para ampliar</span>' +
                 '</div>' +
+                '<div class="history-renders-grid">' + thumbs(st.obraPhotos, "obraPhotos", true) + '</div>' +
               '</div>';
           }
 
@@ -5747,8 +5883,8 @@
             planChapter =
               '<div class="history-chapter">' +
                 '<div class="chapter-head">' +
-                  '<div class="chapter-title-wrap"><span class="chapter-num">02</span><h4>El plano de arquitectura</h4></div>' +
-                  '<span class="chapter-sub">Distribución en dos plantas · 72,60 m² cubiertos</span>' +
+                  '<div class="chapter-title-wrap"><span class="chapter-num">' + nextNum() + '</span><h4>El plano de arquitectura</h4></div>' +
+                  '<span class="chapter-sub">' + (st.plan.sub || "") + '</span>' +
                 '</div>' +
                 '<div class="history-plan-card">' +
                   '<button class="history-plan-btn" type="button" data-hist-plan="' + st.id + '">' +
@@ -5777,7 +5913,7 @@
                     '</video>' +
                   '</div>' +
                   '<div class="video-caption">' +
-                    '<strong>Video interior real</strong>' +
+                    '<strong>' + (st.video.label || "Video interior real") + '</strong>' +
                     st.video.caption +
                   '</div>' +
                 '</div>';
@@ -5804,8 +5940,8 @@
             realityChapter =
               '<div class="history-chapter">' +
                 '<div class="chapter-head">' +
-                  '<div class="chapter-title-wrap"><span class="chapter-num">03</span><h4>Cómo se entregó en la realidad</h4></div>' +
-                  '<span class="chapter-sub">Video del interior y fotos actuales de la etapa terminada</span>' +
+                  '<div class="chapter-title-wrap"><span class="chapter-num">' + nextNum() + '</span><h4>Cómo se entregó en la realidad</h4></div>' +
+                  '<span class="chapter-sub">' + (st.realitySub || "Video y fotos actuales de la etapa terminada") + '</span>' +
                 '</div>' +
                 '<div class="reality-grid">' +
                   videoBlock +
@@ -5815,7 +5951,7 @@
           }
 
           return (
-            '<article class="history-card" data-stage-id="' + st.id + '">' +
+            '<article class="history-card" id="hist-panel-' + st.id + '" role="tabpanel" aria-labelledby="hist-tab-' + st.id + '" data-stage-id="' + st.id + '">' +
               '<div class="history-top">' +
                 '<div class="history-meta">' +
                   '<span class="pill-delivered">' + st.badge + '</span>' +
@@ -5831,16 +5967,56 @@
               '</div>' +
               '<div class="history-chapters">' +
                 rendersChapter +
+                obraChapter +
                 planChapter +
                 realityChapter +
               '</div>' +
               '<div class="history-visit-bar">' +
-                '<span>Estos 5 dúplex están terminados y habitados en el complejo. Podés verlos en persona al visitarnos.</span>' +
+                '<span>' + st.visitText + '</span>' +
                 '<a class="history-visit-link" href="' + st.visitWa + '" target="_blank" rel="noopener noreferrer">Coordinar visita por WhatsApp &rarr;</a>' +
               '</div>' +
             '</article>'
           );
         }).join("");
+
+        // Pestañas por etapa (orden cronológico; se abre la más reciente)
+        var tabsEl = document.getElementById("completedStagesTabs");
+        var showStage = function (stId) {
+          completedListEl.querySelectorAll(".history-card").forEach(function (card) {
+            card.hidden = card.getAttribute("data-stage-id") !== stId;
+          });
+          if (tabsEl) {
+            tabsEl.querySelectorAll(".history-tab").forEach(function (t) {
+              var on = t.getAttribute("data-stage-tab") === stId;
+              t.classList.toggle("is-active", on);
+              t.setAttribute("aria-selected", on ? "true" : "false");
+              t.tabIndex = on ? 0 : -1;
+            });
+          }
+        };
+        if (tabsEl && COMPLETED_STAGES.length > 0) {
+          tabsEl.innerHTML = COMPLETED_STAGES.map(function (st) {
+            return (
+              '<button class="history-tab" type="button" role="tab" id="hist-tab-' + st.id + '" aria-controls="hist-panel-' + st.id + '" data-stage-tab="' + st.id + '">' +
+                '<span class="history-tab-stage">' + st.stage + '</span>' +
+                '<span class="history-tab-units">' + st.unitsLabel.split(" · ")[0] + '</span>' +
+              '</button>'
+            );
+          }).join("");
+          var tabBtns = Array.prototype.slice.call(tabsEl.querySelectorAll(".history-tab"));
+          tabBtns.forEach(function (t, i) {
+            t.addEventListener("click", function () { showStage(t.getAttribute("data-stage-tab")); });
+            t.addEventListener("keydown", function (e) {
+              var d = e.key === "ArrowRight" ? 1 : (e.key === "ArrowLeft" ? -1 : 0);
+              if (!d) return;
+              e.preventDefault();
+              var n = tabBtns[(i + d + tabBtns.length) % tabBtns.length];
+              n.focus();
+              n.click();
+            });
+          });
+          showStage(COMPLETED_STAGES[COMPLETED_STAGES.length - 1].id);
+        }
 
         completedListEl.querySelectorAll(".history-photo-btn").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -5850,7 +6026,7 @@
             var st = COMPLETED_STAGES.find(function (s) { return s.id === stId; });
             if (!st || !st[kind] || !st[kind][idx]) return;
             var p = st[kind][idx];
-            var tag = kind === "realPhotos" ? "Obra entregada · Foto real" : "Imagen ilustrativa";
+            var tag = kind === "realPhotos" ? "Obra entregada · Foto real" : (kind === "obraPhotos" ? "Obra en construcción · Foto real" : "Imagen ilustrativa");
             openLightbox(p.src, st.stage + " · " + p.label, p.alt, tag);
           });
         });
@@ -5860,7 +6036,7 @@
             var stId = btn.getAttribute("data-hist-plan");
             var st = COMPLETED_STAGES.find(function (s) { return s.id === stId; });
             if (!st || !st.plan) return;
-            openLightbox(st.plan.src, st.stage + " · Plano de arquitectura (72,60 m²)", st.plan.alt, "Imagen ilustrativa");
+            openLightbox(st.plan.src, st.stage + " · " + (st.plan.title || "Plano de arquitectura"), st.plan.alt, "Imagen ilustrativa");
           });
         });
       }
