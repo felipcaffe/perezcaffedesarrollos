@@ -3477,7 +3477,7 @@
 
       <nav class="site-nav" aria-label="Secciones principales">
         <a href="#proyectos">Proyectos</a>
-        <a href="#unidades" data-require-project="cervantes">Unidades</a>
+        <a href="#unidades" id="navUnidadesLink">Unidades</a>
         <a href="#historial" data-require-project="cervantes">Historial</a>
         <a href="#ubicacion" id="navUbicacionLink">Ubicación</a>
       </nav>
@@ -4630,7 +4630,7 @@
 
     <!-- ================= PROYECTO 3: TUNUYÁN (LAS PINTADAS) ================= -->
     <div id="proyecto-tunuyan" class="project-panel" role="tabpanel" aria-labelledby="tab-tunuyan" hidden>
-      <section class="band band-warm" aria-labelledby="tunuyan-title">
+      <section id="tunuyan-fracciones" class="band band-warm" aria-labelledby="tunuyan-title">
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Valle de Uco · Las Pintadas, Tunuyán</p>
@@ -5318,7 +5318,13 @@
 
       // 5. Selector de proyectos (Cervantes / Carrodilla / Tunuyán) + deep-linking (?proyecto=...)
       var projectTabs = document.querySelectorAll("[data-select-project]");
+      var navUnidadesLink = document.getElementById("navUnidadesLink");
       var navUbicacionLink = document.getElementById("navUbicacionLink");
+      var projectUnitsAnchors = {
+        cervantes: "#unidades",
+        carrodilla: "#carrodilla-lotes",
+        tunuyan: "#tunuyan-fracciones"
+      };
       var projectLocationAnchors = {
         cervantes: "#ubicacion",
         carrodilla: "#ubicacion-carrodilla",
@@ -5340,6 +5346,9 @@
             projectPanels[key].hidden = key !== projectId;
           }
         });
+        if (navUnidadesLink) {
+          navUnidadesLink.setAttribute("href", projectUnitsAnchors[projectId] || "#unidades");
+        }
         if (navUbicacionLink) {
           navUbicacionLink.setAttribute("href", projectLocationAnchors[projectId] || "#ubicacion");
         }
