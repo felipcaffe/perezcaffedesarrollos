@@ -1447,19 +1447,19 @@
       max-width: 58ch;
     }
 
-    /* ================= SECTION: ¿POR QUÉ NOSOTROS? ================= */
+    /* ================= SECTION: ¿POR QUÉ CERVANTES? ================= */
     .why-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: center;
+      max-width: 760px;
+      margin-inline: auto;
     }
 
-    @media (min-width: 960px) {
-      .why-layout {
-        grid-template-columns: 5fr 7fr;
-        gap: 56px;
-      }
+    #complejo .section-head {
+      text-align: center;
+      margin-inline: auto;
+    }
+
+    #complejo .section-head p {
+      margin-inline: auto;
     }
 
     .why-aside {
@@ -1497,18 +1497,6 @@
       color: var(--ink-2);
       line-height: 1.55;
       max-width: 52ch;
-    }
-
-    .why-photo {
-      border-radius: var(--radius-md);
-      aspect-ratio: 16 / 10;
-      border: 1px solid var(--border);
-    }
-
-    .why-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
     .pillars-list {
@@ -4203,30 +4191,17 @@
       </div>
     </section>
 
-    <!-- ================= 6. ¿POR QUÉ NOSOTROS? ================= -->
+    <!-- ================= 6. ¿POR QUÉ CERVANTES? ================= -->
     <section id="complejo" class="band band-warm" aria-labelledby="why-title">
       <div class="container">
         <div class="section-head reveal">
-          <h2 id="why-title">¿Por qué nosotros?</h2>
+          <h2 id="why-title">¿Por qué Cervantes?</h2>
           <p>
             Un desarrollo en corazón de manzana pensado para vivir con tranquilidad, respaldado por etapas ya entregadas y habitadas en el mismo terreno.
           </p>
         </div>
 
         <div class="why-layout">
-          <div class="why-aside reveal">
-            <div class="media-frame why-photo">
-              <img
-                src="./assets/proyectos/cervantes/etapa-3-fachada-frente.webp"
-                alt="Frente de la Etapa 3 del Complejo Cervantes finalizando obra con cocheras cubiertas"
-                width="1536"
-                height="768"
-                loading="lazy"
-              />
-              <span class="illust-tag">Imagen ilustrativa</span>
-            </div>
-          </div>
-
           <ol class="pillars-list reveal">
             <li class="pillar-item">
               <span class="pillar-index">01</span>
