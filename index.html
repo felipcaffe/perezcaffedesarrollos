@@ -2997,6 +2997,10 @@
       }
     }
 
+    .reality-grid.is-video-only {
+      grid-template-columns: minmax(0, 270px);
+    }
+
     .video-box {
       border-radius: var(--radius-md);
       overflow: hidden;
@@ -3107,7 +3111,7 @@
 
     @media (min-width: 1080px) {
       .timeline-strip {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
       }
     }
 
@@ -4151,6 +4155,15 @@
         <div class="history-list" id="completedStagesList"></div>
 
         <div class="timeline-strip reveal" aria-label="Evolución de etapas del Complejo Cervantes">
+          <div class="timeline-step is-done">
+            <div class="timeline-step-top">
+              <span>Etapa 0</span>
+              <span>Completada</span>
+            </div>
+            <strong>2 departamentos</strong>
+            <span>Construida, entregada y actualmente habitada.</span>
+          </div>
+
           <div class="timeline-step is-done">
             <div class="timeline-step-top">
               <span>Etapa 1</span>
@@ -5723,9 +5736,40 @@
        * 2) Ejecutá: node scripts/procesar-fotos-historial.js cervantes <id>
        * 3) Agregá el objeto en COMPLETED_STAGES
        */
+      var E0_BASE = CERV_BASE + "historial/etapa-0/";
       var E1_BASE = CERV_BASE + "historial/etapa-1/";
       var E2_BASE = CERV_BASE + "historial/etapa-2/";
       var COMPLETED_STAGES = [
+        {
+          id: "etapa-0",
+          project: "cervantes",
+          stage: "Etapa 0",
+          badge: "Etapa completada y entregada",
+          unitsLabel: "2 departamentos entregados",
+          title: "Los primeros 2 departamentos",
+          description: "El punto de partida del complejo de calle Cervantes: 2 departamentos en planta baja, los primeros que construimos y entregamos en este terreno. Abajo podés ver cómo avanzó la obra y cómo están hoy, terminados y habitados.",
+          kpis: [
+            ["Unidades", "2 departamentos"],
+            ["Plantas", "Planta baja"]
+          ],
+          highlights: [
+            { text: "Primera obra del complejo", hi: true },
+            { text: "Carpintería de aluminio" }
+          ],
+          obraPhotos: [
+            { src: E0_BASE + "obra-01-mamposteria.webp", label: "Mampostería en ejecución", alt: "Foto real de la obra de la Etapa 0 con la mampostería de ladrillo de los departamentos en ejecución" },
+            { src: E0_BASE + "obra-02-revoque-grueso.webp", label: "Revoque grueso exterior", alt: "Foto real de la obra de la Etapa 0 con el revoque grueso exterior terminado" },
+            { src: E0_BASE + "obra-03-aberturas-colocadas.webp", label: "Revoque fino y aberturas", alt: "Foto real de la obra de la Etapa 0 con revoque fino y aberturas de aluminio colocadas" }
+          ],
+          video: {
+            src: E0_BASE + "recorrido-exterior-etapa-0.mp4",
+            poster: E0_BASE + "recorrido-poster.webp",
+            label: "Video exterior real",
+            caption: "Recorrido por el exterior de los departamentos terminados y habitados dentro del complejo."
+          },
+          visitText: "Estos 2 departamentos están terminados y habitados en el complejo. Podés verlos en persona al visitarnos.",
+          visitWa: "https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20para%20conocer%20los%20departamentos%20entregados%20de%20la%20Etapa%200."
+        },
         {
           id: "etapa-1",
           project: "cervantes",
@@ -5943,7 +5987,7 @@
                   '<div class="chapter-title-wrap"><span class="chapter-num">' + nextNum() + '</span><h4>Cómo se entregó en la realidad</h4></div>' +
                   '<span class="chapter-sub">' + (st.realitySub || "Video y fotos actuales de la etapa terminada") + '</span>' +
                 '</div>' +
-                '<div class="reality-grid">' +
+                '<div class="reality-grid' + (realGrid ? '' : ' is-video-only') + '">' +
                   videoBlock +
                   realGrid +
                 '</div>' +
