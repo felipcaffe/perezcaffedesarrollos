@@ -3555,6 +3555,7 @@
       <nav class="site-nav" aria-label="Secciones principales">
         <a href="#proyectos">Proyectos</a>
         <a href="#unidades" id="navUnidadesLink">Unidades</a>
+        <a href="#complejo" id="navPorQueLink">¿Por qué?</a>
         <a href="#historial" data-require-project="cervantes">Historial</a>
         <a href="#ubicacion" id="navUbicacionLink">Ubicación</a>
       </nav>
@@ -5529,6 +5530,12 @@
       var projectTabs = document.querySelectorAll("[data-select-project]");
       var navUnidadesLink = document.getElementById("navUnidadesLink");
       var navUbicacionLink = document.getElementById("navUbicacionLink");
+      var navPorQueLink = document.getElementById("navPorQueLink");
+      var projectWhyAnchors = {
+        cervantes: "#complejo",
+        carrodilla: "#por-que-carrodilla",
+        tunuyan: "#por-que-tunuyan"
+      };
       var projectUnitsAnchors = {
         cervantes: "#unidades",
         carrodilla: "#carrodilla-lotes",
@@ -5560,6 +5567,9 @@
         }
         if (navUbicacionLink) {
           navUbicacionLink.setAttribute("href", projectLocationAnchors[projectId] || "#ubicacion");
+        }
+        if (navPorQueLink) {
+          navPorQueLink.setAttribute("href", projectWhyAnchors[projectId] || "#complejo");
         }
         if (updateUrl && window.history && window.history.replaceState) {
           try {
