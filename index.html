@@ -1425,12 +1425,12 @@
       max-width: 58ch;
     }
 
-    /* ================= SECTION 2: POR QUÉ ESTE COMPLEJO ================= */
+    /* ================= SECTION: ¿POR QUÉ NOSOTROS? ================= */
     .why-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 36px;
-      align-items: start;
+      gap: 32px;
+      align-items: center;
     }
 
     @media (min-width: 960px) {
@@ -1446,20 +1446,22 @@
     }
 
     .heritage-box {
-      padding: 24px;
+      padding: 20px 22px;
       border-radius: var(--radius-md);
       background-color: var(--surface);
+      color: var(--graphite);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--gold);
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 10px 28px rgba(15, 15, 20, 0.16);
     }
 
     .heritage-num {
       font-family: var(--font-display);
-      font-size: clamp(44px, 6vw, 58px);
+      font-size: clamp(24px, 3.1vw, 31px);
       font-weight: 600;
-      line-height: 0.95;
+      line-height: 1.12;
       color: var(--graphite);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
       font-variant-numeric: lining-nums;
     }
 
@@ -1467,11 +1469,12 @@
       color: var(--gold);
     }
 
-    .heritage-text {
-      margin: 10px 0 0;
-      font-size: 15px;
+    .heritage-box .heritage-text {
+      margin: 8px 0 0;
+      font-size: 14.5px;
       color: var(--ink-2);
       line-height: 1.55;
+      max-width: 52ch;
     }
 
     .why-photo {
@@ -3115,7 +3118,7 @@
       color: #FAF7F2;
     }
 
-    .visit-copy p {
+    .visit-copy > p {
       margin: 0;
       font-size: 16px;
       line-height: 1.62;
@@ -4104,14 +4107,6 @@
 
         <div class="why-layout">
           <div class="why-aside reveal">
-            <div class="heritage-box">
-              <div class="heritage-num"><span>+</span>20 años</div>
-              <p class="heritage-text">
-                Construyendo y entregando en este mismo lote de Godoy Cruz. Las etapas anteriores ya están habitadas y muestran la misma calidad constructiva que entregamos hoy.
-              </p>
-              <a class="heritage-link" href="#historial">Ver historial de etapas entregadas &rarr;</a>
-            </div>
-
             <div class="media-frame why-photo">
               <img
                 src="./assets/proyectos/cervantes/etapa-3-fachada-frente.webp"
@@ -4174,6 +4169,13 @@
             <p>
               En el complejo hay departamentos terminados y dúplex ya construidos que podés recorrer personalmente. Vení a conocer las terminaciones, el acceso por Cervantes y la tranquilidad del lugar antes de decidir.
             </p>
+            <div class="heritage-box">
+              <div class="heritage-num"><span>+</span>20 años de experiencia en el rubro.</div>
+              <p class="heritage-text">
+                Construyendo y entregando en diferentes proyectos. Las etapas anteriores ya están habitadas y muestran la misma calidad constructiva que entregamos hoy.
+              </p>
+              <a class="heritage-link" href="#historial">Ver historial de etapas entregadas &rarr;</a>
+            </div>
             <div class="visit-actions">
               <a
                 class="btn btn-wa"
