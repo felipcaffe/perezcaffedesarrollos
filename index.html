@@ -1041,6 +1041,28 @@
       background: #FFFFFF;
     }
 
+    .carr-lot-card.is-sold {
+      background: rgba(48, 48, 56, 0.045);
+      border-color: var(--border);
+      cursor: default;
+      opacity: 0.78;
+    }
+
+    .carr-lot-card.is-sold:hover {
+      border-color: var(--border);
+      transform: none;
+    }
+
+    .status-pill.is-sold {
+      background: rgba(48, 48, 56, 0.12);
+      color: var(--ink-2);
+      letter-spacing: 0.04em;
+    }
+
+    .status-pill.is-sold::before {
+      background: var(--muted);
+    }
+
     .carr-lot-top {
       display: flex;
       align-items: center;
@@ -4389,8 +4411,8 @@
                   <polygon class="lot-poly-comm" points="437,1257 628,1274 613,1436 422,1428" data-scroll-comm="1" role="button" tabindex="0" aria-label="Lote 1: sector de locales comerciales al frente" />
                   <polygon class="lot-poly-comm" points="715,1282 816,1291 802,1445 701,1440" data-scroll-comm="11" role="button" tabindex="0" aria-label="Lote 11: sector de locales comerciales al frente" />
 
-                  <!-- Fuera de venta: Lote 2 -->
-                  <polygon class="lot-poly-closed" points="456,1055 647,1072 628,1274 437,1257" aria-label="Lote 2: no disponible para la venta" />
+                  <!-- Vendido: Lote 2 -->
+                  <polygon class="lot-poly-closed" points="456,1055 647,1072 628,1274 437,1257" aria-label="Lote 2: vendido" />
 
                   <!-- Lotes a la venta: Lotes 3 al 10 -->
                   <polygon class="lot-poly-avail" points="469,911 660,928 647,1072 456,1055" data-carr-lot="3" role="button" tabindex="0" aria-label="Seleccionar Lote 3 disponible" />
@@ -4408,7 +4430,7 @@
                 <div class="carr-legend-row">
                   <span class="legend-item"><span class="legend-swatch is-avail"></span>A la venta (Lotes 3 al 10)</span>
                   <span class="legend-item"><span class="legend-swatch is-comm"></span>Locales comerciales (Lotes 1 y 11)</span>
-                  <span class="legend-item"><span class="legend-swatch is-closed"></span>No está a la venta (Lote 2)</span>
+                  <span class="legend-item"><span class="legend-swatch is-closed"></span>Vendido (Lote 2)</span>
                 </div>
                 <button class="carr-plan-zoom-btn" type="button" id="carrPlanZoomBtn">
                   Ampliar plano completo
@@ -4444,6 +4466,14 @@
               </div>
 
               <div class="carr-lots-grid" id="carrLotsGrid">
+                <article class="carr-lot-card is-sold" aria-disabled="true">
+                  <div class="carr-lot-top">
+                    <h3 class="carr-lot-name">Lote 2</h3>
+                    <span class="status-pill is-sold">VENDIDO</span>
+                  </div>
+                  <span class="carr-lot-pos">Frente al callejón comunero central · Lote no disponible.</span>
+                </article>
+
                 <article class="carr-lot-card" data-carr-card="3">
                   <div class="carr-lot-top">
                     <h3 class="carr-lot-name">Lote 3</h3>
@@ -4526,7 +4556,7 @@
               </div>
 
               <div class="carr-notice-note">
-                Nota sobre el plano: los lotes 1 y 11 corresponden al sector de locales comerciales al frente; el lote 2 no se encuentra a la venta. Superficies del plano sujetas a confirmación definitiva.
+                Nota sobre el plano: los lotes 1 y 11 corresponden al sector de locales comerciales al frente; el lote 2 se encuentra vendido. Superficies del plano sujetas a confirmación definitiva.
               </div>
 
               <div>
