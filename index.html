@@ -1447,6 +1447,27 @@
       max-width: 58ch;
     }
 
+    .section-head .section-points,
+    .carr-commercial-copy .section-points {
+      margin: 14px 0 0;
+      padding-left: 1.2em;
+      font-size: 16px;
+      color: var(--ink-2);
+      max-width: 62ch;
+      display: grid;
+      gap: 8px;
+    }
+
+    .section-head .section-points li::marker,
+    .carr-commercial-copy .section-points li::marker {
+      color: var(--gold, #B88848);
+    }
+
+    .section-head .section-points strong,
+    .carr-commercial-copy .section-points strong {
+      color: var(--graphite);
+    }
+
     /* ================= SECTION: ¿POR QUÉ CERVANTES? ================= */
     .why-layout {
       max-width: 760px;
@@ -3719,7 +3740,7 @@
               <span class="status-pill">En venta</span>
             </div>
             <span class="project-card-loc">Las Tortugas, Godoy Cruz · Calle Carrodilla</span>
-            <span class="project-card-meta">Locales al frente + 8 lotes internos · USD 150 / m² · Financiación y contado</span>
+            <span class="project-card-meta">Locales al frente + 8 lotes internos · USD 150 / m² · Financiación propia</span>
           </button>
 
           <button class="project-card-btn" type="button" role="tab" id="tab-tunuyan" aria-selected="false" aria-controls="proyecto-tunuyan" data-select-project="tunuyan">
@@ -3743,9 +3764,10 @@
         <div class="section-head reveal">
           <p class="eyebrow">Godoy Cruz, Mendoza · Calle Cervantes</p>
           <h2 id="units-title">Proyecto Cervantes</h2>
-          <p>
-            Departamentos de 2 dormitorios con cochera y dúplex individual en corazón de manzana con acceso privado por calle Cervantes: <strong>4 unidades disponibles desde USD 70.000 hasta USD 98.000</strong> en Etapa 3 (finalizando obra, entrega en 6 meses) y Etapa 4 (en proceso, entrega en 12 meses), dentro de un predio con etapas anteriores ya entregadas y habitadas.
-          </p>
+          <ul class="section-points">
+            <li>Departamentos de 2 dormitorios con terraza y cochera desde <strong>USD 70.000</strong> hasta <strong>USD 89.000</strong> (Etapa 3 con entrega <strong>Junio 2027</strong> / Etapa 4 con entrega <strong>Diciembre 2027</strong>)</li>
+            <li>Dúplex con terraza y cochera ubicado en corazón de manzana <strong>USD 98.000</strong> (Etapa 4 con entrega <strong>Diciembre 2027</strong>)</li>
+          </ul>
         </div>
 
         <!-- EXPLORADOR INTERACTIVO DE FACHADAS Y PLANOS -->
@@ -3865,8 +3887,8 @@
                   <span class="spec-value">48,40 m² propios</span>
                 </div>
                 <div class="spec-cell">
-                  <span class="spec-label">Entrega desde boleto</span>
-                  <span class="spec-value">6 meses</span>
+                  <span class="spec-label">Entrega</span>
+                  <span class="spec-value">Junio 2027</span>
                 </div>
               </div>
 
@@ -3925,8 +3947,8 @@
                   <span class="spec-value">64,87 m² propios</span>
                 </div>
                 <div class="spec-cell">
-                  <span class="spec-label">Entrega desde boleto</span>
-                  <span class="spec-value">12 meses</span>
+                  <span class="spec-label">Entrega</span>
+                  <span class="spec-value">Diciembre 2027</span>
                 </div>
               </div>
 
@@ -3985,8 +4007,8 @@
                   <span class="spec-value">64,87 m² propios</span>
                 </div>
                 <div class="spec-cell">
-                  <span class="spec-label">Entrega desde boleto</span>
-                  <span class="spec-value">12 meses</span>
+                  <span class="spec-label">Entrega</span>
+                  <span class="spec-value">Diciembre 2027</span>
                 </div>
               </div>
 
@@ -4045,8 +4067,8 @@
                   <span class="spec-value">65,92 m² cubiertos</span>
                 </div>
                 <div class="spec-cell">
-                  <span class="spec-label">Entrega desde boleto</span>
-                  <span class="spec-value">12 meses</span>
+                  <span class="spec-label">Entrega</span>
+                  <span class="spec-value">Diciembre 2027</span>
                 </div>
               </div>
 
@@ -4119,7 +4141,7 @@
               Si buscás resguardar capital en ladrillos, comprar en pozo cuesta menos y el valor aumenta a medida que avanza la obra.
             </p>
             <ul class="audience-list">
-              <li>Plazos de entrega cortos: 6 meses en Etapa 3 (finalizando obra) y 12 meses en Etapa 4 (en proceso).</li>
+              <li>Plazos de entrega cortos: Junio 2027 en Etapa 3 (finalizando obra) y Diciembre 2027 en Etapa 4 (en proceso).</li>
               <li>Unidades de 2 dormitorios con cochera en zona céntrica de Godoy Cruz.</li>
               <li>Más de 20 años construyendo y entregando en este mismo lote.</li>
               <li>Podés recorrer obras ya terminadas en el lugar antes de invertir.</li>
@@ -4177,7 +4199,7 @@
               <span>Finalizando obra</span>
             </div>
             <strong>Departamentos con cochera</strong>
-            <span>Entrega en 6 meses · Última unidad disponible.</span>
+            <span>Entrega Junio 2027 · Última unidad disponible.</span>
           </a>
 
           <a class="timeline-step" href="#unidades">
@@ -4186,7 +4208,7 @@
               <span>En proceso</span>
             </div>
             <strong>Departamentos y dúplex</strong>
-            <span>Entrega en 12 meses · 3 unidades disponibles.</span>
+            <span>Entrega Diciembre 2027 · 3 unidades disponibles.</span>
           </a>
         </div>
       </div>
@@ -4343,8 +4365,13 @@
             <p class="eyebrow">Las Tortugas, Godoy Cruz · Calle Carrodilla</p>
             <h2 id="carrodilla-title">Proyecto Carrodilla</h2>
             <p>
-              Un desarrollo organizado en dos sectores complementarios sobre calle Carrodilla (entre Javier Morales y Julio A. Roca): locales comerciales sobre todo el frente hacia la calle y un conjunto habitacional interno con acceso privado. <strong>Oportunidad única a USD 150 por m²</strong>, con financiación, forma de pago a convenir y hasta ofertas de contado.
+              Desarrollo inmobiliario organizado en dos sectores complementarios sobre Calle La Carrodilla (entre Javier Morales y Julio A. Roca), Godoy Cruz.
             </p>
+            <ul class="section-points">
+              <li>6 locales comerciales al frente hacia calle La Carrodilla</li>
+              <li>Conjunto habitacional interno con acceso privado: terrenos desde <strong>200 m²</strong> hasta <strong>620 m²</strong> a <strong>USD 150 por m²</strong>, aptos para PH con todos los servicios incluidos (agua, luz, cloaca, gas en red)</li>
+            </ul>
+            <p><strong>FINANCIACIÓN PROPIA, FORMAS DE PAGO A CONVENIR</strong></p>
           </div>
 
           <article class="carr-commercial-card">
@@ -4369,30 +4396,27 @@
             <div class="carr-commercial-body">
               <div class="carr-commercial-copy">
                 <span class="carr-sector-tag">Parte 01 · Frente hacia calle Carrodilla</span>
-                <h3>Locales comerciales al frente (Lotes 1 y 11)</h3>
+                <h3>Locales comerciales</h3>
                 <p>
-                  Sobre el frente hacia la calle de todo el desarrollo se ubican los locales comerciales, ocupando los lotes 1 y 11 del plano a ambos lados del ingreso vehicular y peatonal al complejo. Cuentan con vidrieras en doble altura, excelente visibilidad sobre calle Carrodilla y dársenas de estacionamiento frontal.
+                  En el frente de todo el desarrollo hacia calle La Carrodilla se ubican los 6 locales comerciales (lotes 1 y 11) con ingreso vehicular y peatonal.
                 </p>
-                <ul class="unit-features" style="margin-top:16px;">
-                  <li class="feature-highlight">Ocupan Lotes 1 y 11</li>
-                  <li>Frente directo a calle Carrodilla</li>
-                  <li>Doble altura vidriada</li>
-                  <li>Estacionamiento frontal</li>
+                <ul class="section-points">
+                  <li>6 locales de dos plantas de <strong>80 m²</strong>, con baño, cocina y escalera interna, vidrieras en doble altura, excelente visibilidad y estacionamiento para clientes.</li>
                 </ul>
               </div>
 
               <div class="carr-consult-box">
                 <p class="carr-consult-legend">
-                  <strong>Sector comercial frontal.</strong> Para confirmar medidas y valores, consultanos.
+                  <strong>Sector comercial frontal.</strong> Consultanos por valores y disponibilidad.
                 </p>
                 <a
                   class="btn btn-wa btn-wa-consult"
-                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%20y%20valores%20del%20sector%20de%20locales%20comerciales%20(Lotes%201%20y%2011)%20en%20Carrodilla."
+                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20los%20locales%20comerciales%20(Lotes%201%20y%2011)%20en%20Carrodilla."
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-                  Para confirmar medidas y valores, consultanos
+                  Consultar por los locales
                 </a>
               </div>
             </div>
@@ -4407,8 +4431,9 @@
             <span class="carr-sector-tag">Parte 02 · Interior del conjunto habitacional</span>
             <h2 id="carr-lots-title">Lotes a la venta (Lotes 3 al 10)</h2>
             <p>
-              Hacia el interior del complejo, con acceso privado por portón central y circulación por callejón comunero arbolado de 8 metros, se encuentran a la venta los lotes 3, 4, 5, 6, 7, 8, 9 y 10 a un valor de <strong>USD 150 por metro cuadrado</strong>. Es una oportunidad única: ofrecemos financiación, forma de pago a convenir y hasta ofertas de contado.
+              Hacia el interior del complejo, con acceso privado por portón central eléctrico y circulación por callejón comunero arbolado de <strong>8 metros</strong>, se encuentran a la venta los lotes 3, 4, 5, 6, 7, 8, 9 y 10 a un valor de <strong>USD 150 por m²</strong>, aptos para PH con todos los servicios incluidos (agua, luz, cloaca, gas en red).
             </p>
+            <p><strong>FINANCIACIÓN PROPIA, FORMAS DE PAGO A CONVENIR</strong></p>
           </div>
 
           <!-- Renders del conjunto interior -->
@@ -4505,15 +4530,15 @@
               <div class="tun-price-banner">
                 <div class="tun-price-row">
                   <span class="tun-price-big">USD 150 <small style="font-size:0.55em;font-weight:600;color:var(--ink-2);">/ m²</small></span>
-                  <span class="pill-soon">Oportunidad única</span>
+                  <span class="pill-soon">Aptos para PH</span>
                 </div>
                 <ul class="unit-features" style="margin: 2px 0;">
-                  <li class="feature-highlight">Financiación disponible</li>
-                  <li>Forma de pago a convenir</li>
-                  <li>Ofertas de contado</li>
+                  <li class="feature-highlight">Financiación propia</li>
+                  <li>Formas de pago a convenir</li>
+                  <li>Todos los servicios incluidos</li>
                 </ul>
                 <p class="carr-consult-legend" id="carrSelectedLegend">
-                  <strong>Lotes 3, 4, 5, 6, 7, 8, 9 y 10 disponibles a 150 USD por metro cuadrado.</strong> Es una oportunidad única ya que podemos ofrecer financiación, forma de pago a convenir y hasta ofertas de contado. Para confirmar medidas y valores, consultanos.
+                  <strong>Lotes 3, 4, 5, 6, 7, 8, 9 y 10 disponibles a USD 150 por m².</strong> Aptos para PH con todos los servicios incluidos. Financiación propia, formas de pago a convenir. Consultanos por medidas y disponibilidad.
                 </p>
                 <a
                   class="btn btn-wa btn-wa-consult"
@@ -4542,7 +4567,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Frente al callejón comunero central · Financiación, pago a convenir u oferta de contado.</span>
+                  <span class="carr-lot-pos">Frente al callejón comunero central · Financiación propia, formas de pago a convenir.</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%203%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 3 &rarr;</a>
                 </article>
 
@@ -4552,7 +4577,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Frente al callejón comunero central · Financiación, pago a convenir u oferta de contado.</span>
+                  <span class="carr-lot-pos">Frente al callejón comunero central · Financiación propia, formas de pago a convenir.</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%204%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 4 &rarr;</a>
                 </article>
 
@@ -4562,7 +4587,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Frente al callejón comunero central · Financiación, pago a convenir u oferta de contado.</span>
+                  <span class="carr-lot-pos">Frente al callejón comunero central · Financiación propia, formas de pago a convenir.</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%205%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 5 &rarr;</a>
                 </article>
 
@@ -4572,7 +4597,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Sector rotonda interna del complejo · Financiación, pago a convenir u oferta de contado.</span>
+                  <span class="carr-lot-pos">Sector rotonda interna del complejo · Financiación propia, formas de pago a convenir.</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%206%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 6 &rarr;</a>
                 </article>
 
@@ -4582,7 +4607,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Financiación, pago a convenir u oferta de contado.</span>
+                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Financiación propia, formas de pago a convenir.</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%207%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 7 &rarr;</a>
                 </article>
 
@@ -4592,7 +4617,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Financiación, pago a convenir u oferta de contado.</span>
+                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Financiación propia, formas de pago a convenir.</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%208%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 8 &rarr;</a>
                 </article>
 
@@ -4602,7 +4627,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Financiación, pago a convenir u oferta de contado.</span>
+                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Financiación propia, formas de pago a convenir.</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%209%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 9 &rarr;</a>
                 </article>
 
@@ -4612,7 +4637,7 @@
                     <span class="status-pill">Disponible</span>
                   </div>
                   <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Lateral este sobre callejón comunero · Financiación, pago a convenir u oferta de contado.</span>
+                  <span class="carr-lot-pos">Lateral este sobre callejón comunero · Financiación propia, formas de pago a convenir.</span>
                   <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%2010%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 10 &rarr;</a>
                 </article>
               </div>
@@ -4647,8 +4672,8 @@
             <li class="pillar-item">
               <span class="pillar-index">01</span>
               <div class="pillar-body">
-                <h3>USD 150 por m² con financiación</h3>
-                <p>Un valor de oportunidad, con financiación, forma de pago a convenir y ofertas de contado.</p>
+                <h3>USD 150 por m² con financiación propia</h3>
+                <p>Terrenos aptos para PH con todos los servicios incluidos (agua, luz, cloaca, gas en red), financiación propia y formas de pago a convenir.</p>
               </div>
             </li>
             <li class="pillar-item">
@@ -4793,9 +4818,14 @@
           <div class="section-head">
             <p class="eyebrow">Valle de Uco · Las Pintadas, Tunuyán</p>
             <h2 id="tunuyan-title">Proyecto Tunuyán</h2>
+            <ul class="section-points">
+              <li>Fracciones de <strong>5.000 m²</strong> a <strong>USD 35.000</strong>.</li>
+              <li>Casa de campo construida en <strong>2025</strong> de <strong>3 habitaciones</strong>, <strong>2 baños</strong>, cocina, living-comedor, pileta con quincho y horno de barro a <strong>USD 189.000</strong> (Fracción 7).</li>
+            </ul>
             <p>
-              Fracciones de 5.000 m² (de 4.936 a 5.297 m²) a <strong>USD 35.000</strong> y una <strong>casa de campo ya construida en venta a USD 189.000</strong> (Fracción 7) en Las Pintadas, Tunuyán, con frente a Calle Miguel Silva y circulación por callejones comuneros internos de 10 y 16 metros.
+              Con frente a calle Miguel Silva y callejones comuneros internos de <strong>10 y 16 metros</strong>. Las fracciones cuentan con <strong>luz eléctrica</strong> y <strong>agua de pozo</strong>. En el predio vive un <strong>casero</strong> que se encarga del cuidado, la seguridad del loteo, mantenimientos generales, la limpieza de las fracciones, y ayuda con los trabajos de obra en tu lote. Todo en el Valle de Uco, con vista a la cordillera y viviendas ya terminadas en el mismo loteo.
             </p>
+            <p><strong>FINANCIACIÓN PROPIA, FORMAS DE PAGO A CONVENIR, PERMUTA</strong></p>
           </div>
 
           <div class="carr-lots-layout">
@@ -5617,7 +5647,7 @@
           card.classList.toggle("is-selected", card.getAttribute("data-carr-card") === String(lotNum));
         });
         if (carrSelectedLegend) {
-          carrSelectedLegend.innerHTML = "<strong>Lote " + lotNum + " seleccionado (Disponible · USD 150 / m²).</strong> Oportunidad única con financiación, forma de pago a convenir y hasta ofertas de contado. Para confirmar medidas y valores, consultanos.";
+          carrSelectedLegend.innerHTML = "<strong>Lote " + lotNum + " seleccionado (Disponible · USD 150 / m²).</strong> Apto para PH con todos los servicios incluidos. Financiación propia, formas de pago a convenir. Consultanos por medidas y disponibilidad.";
         }
         if (carrMainWaBtn) {
           carrMainWaBtn.href = "https://wa.me/5492617735418?text=" + encodeURIComponent(
@@ -6197,7 +6227,7 @@
           price: "USD 70.000",
           kpis: [
             ["Superficie", "48,40 m² propios"],
-            ["Entrega desde boleto", "6 meses"],
+            ["Entrega", "Junio 2027"],
             ["Dormitorios", "2 dormitorios"],
             ["Cochera", "Incluida"]
           ],
@@ -6227,7 +6257,7 @@
           price: "USD 89.000",
           kpis: [
             ["Superficie", "64,87 m² propios"],
-            ["Entrega desde boleto", "12 meses"],
+            ["Entrega", "Diciembre 2027"],
             ["Dormitorios", "2 con placares"],
             ["Exterior", "Patio interno + cochera"]
           ],
@@ -6258,7 +6288,7 @@
           price: "USD 83.000",
           kpis: [
             ["Superficie", "64,87 m² propios"],
-            ["Entrega desde boleto", "12 meses"],
+            ["Entrega", "Diciembre 2027"],
             ["Dormitorios", "2 con placares"],
             ["Exterior", "Balcón + cochera"]
           ],
@@ -6289,7 +6319,7 @@
           price: "USD 98.000",
           kpis: [
             ["Superficie", "65,92 m² cubiertos"],
-            ["Entrega desde boleto", "12 meses"],
+            ["Entrega", "Diciembre 2027"],
             ["Dormitorios", "2 con placares"],
             ["Baños", "1 completo + 1 toilette"]
           ],
