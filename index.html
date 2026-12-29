@@ -225,6 +225,67 @@
       }
     }
 
+    /* Navegación móvil: logo a la izquierda y menú a la derecha */
+    .mobile-nav-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      background: rgba(255,255,255,.42);
+      color: var(--graphite);
+    }
+    .mobile-nav-toggle span {
+      display: block;
+      width: 21px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+    @media (max-width: 899px) {
+      .header-inner { justify-content: space-between; }
+      .mobile-nav-toggle {
+        display: inline-flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative;
+        z-index: 65;
+      }
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        left: auto;
+        transform: none;
+        width: min(310px, calc(100vw - 32px));
+        padding: 10px 18px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border: 1px solid var(--border-strong);
+        border-radius: 16px;
+        background: rgba(250,247,242,.98);
+        box-shadow: 0 14px 36px rgba(0,0,0,.16);
+        z-index: 60;
+      }
+      .site-nav.is-open { display: flex; }
+      .site-nav a {
+        display: block;
+        padding: 13px 2px;
+        font-size: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .site-nav a:last-child { border-bottom: 0; }
+      .site-nav a::after { display: none; }
+    }
+
     /* ================= BUTTONS ================= */
     .btn {
       display: inline-flex;
@@ -4205,7 +4266,10 @@
         <img class="brand-logo" src="./assets/marca/logo-perez-caffe.png" alt="Logo Perez Caffe Desarrollos" width="160" height="114" />
       </a>
 
-      <nav class="site-nav" aria-label="Secciones principales">
+      <button class="mobile-nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNavigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="mainNavigation" aria-label="Secciones principales">
         <a href="#proyectos">Proyectos</a>
         <a href="#unidades" id="navUnidadesLink">Unidades disponibles</a>
         <a href="#historial" data-require-project="cervantes">Historial</a>
@@ -6622,5 +6686,37 @@
       } catch (e) {}
     })();
   </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('.mobile-nav-toggle');
+      var nav = document.getElementById('mainNavigation');
+      if (!toggle || !nav) return;
+      function closeMenu() {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menú');
+      }
+      toggle.addEventListener('click', function () {
+        var opening = !nav.classList.contains('is-open');
+        nav.classList.toggle('is-open', opening);
+        toggle.setAttribute('aria-expanded', String(opening));
+        toggle.setAttribute('aria-label', opening ? 'Cerrar menú' : 'Abrir menú');
+      });
+      nav.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+      document.addEventListener('click', function (event) {
+        if (!nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenu();
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 900) closeMenu();
+      });
+    })();
+  </script>
+
 </body>
 </html>
