@@ -155,6 +155,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      position: relative;
     }
 
     .brand-link {
@@ -216,6 +217,11 @@
     @media (min-width: 900px) {
       .site-nav {
         display: flex;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        justify-content: center;
       }
     }
 
@@ -514,6 +520,147 @@
       .hero-content {
         padding-top: 48px;
         padding-bottom: 48px;
+      }
+    }
+
+    /* ================= PORTADA: NUESTROS PROYECTOS ================= */
+    .projects-hero {
+      min-height: min(78dvh, 700px);
+      max-height: 760px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .projects-hero .hero-scrim {
+      background:
+        linear-gradient(180deg, rgba(22, 23, 28, 0.30) 0%, rgba(22, 23, 28, 0.48) 45%, rgba(22, 23, 28, 0.70) 100%),
+        radial-gradient(ellipse at center, rgba(22, 23, 28, 0.10) 0%, rgba(22, 23, 28, 0.34) 100%);
+    }
+
+    .projects-hero .hero-content {
+      padding-top: clamp(72px, 12vh, 120px);
+      padding-bottom: clamp(72px, 12vh, 120px);
+    }
+
+    .hero-projects-content {
+      width: min(100%, 900px);
+      margin-inline: auto;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-kicker {
+      margin: 0 0 12px;
+      color: #F0D8B2;
+      font-size: clamp(14px, 2vw, 17px);
+      font-weight: 800;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+    }
+
+    .projects-hero h1 {
+      margin: 0;
+      color: #FFFDF9;
+      font-family: var(--font-display);
+      font-size: clamp(40px, 6.5vw, 68px);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: 0.005em;
+      text-transform: uppercase;
+    }
+
+    .hero-projects-subtitle {
+      margin: 18px 0 34px;
+      color: rgba(255, 253, 249, 0.92);
+      font-size: clamp(14px, 2vw, 17px);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+    }
+
+    .hero-project-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      width: min(100%, 780px);
+      margin-inline: auto;
+    }
+
+    .hero-project-link {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border: 1px solid rgba(255, 253, 249, 0.68);
+      border-radius: 14px;
+      background: rgba(35, 35, 42, 0.38);
+      color: #FFFDF9;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.14);
+      backdrop-filter: blur(9px);
+      -webkit-backdrop-filter: blur(9px);
+      font-size: clamp(15px, 2vw, 18px);
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      text-shadow: none;
+      transition: background-color 220ms var(--ease), border-color 220ms var(--ease), transform 220ms var(--ease), box-shadow 220ms var(--ease);
+    }
+
+    .hero-project-link:hover {
+      transform: translateY(-3px);
+      border-color: #F0D8B2;
+      background: rgba(184, 136, 72, 0.88);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+    }
+
+    .hero-project-link:focus-visible {
+      outline: 2px solid #FFFDF9;
+      outline-offset: 4px;
+    }
+
+    .hero-project-link-arrow {
+      color: #F0D8B2;
+      font-size: 18px;
+      transition: transform 220ms var(--ease);
+    }
+
+    .hero-project-link:hover .hero-project-link-arrow {
+      color: #FFFDF9;
+      transform: translate(2px, -2px);
+    }
+
+    @media (max-width: 640px) {
+      .projects-hero {
+        min-height: 570px;
+        max-height: 680px;
+      }
+
+      .projects-hero .hero-content {
+        padding-top: 76px;
+        padding-bottom: 76px;
+      }
+
+      .hero-projects-subtitle {
+        max-width: 300px;
+        margin: 16px auto 26px;
+      }
+
+      .hero-project-links {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        width: min(100%, 340px);
+      }
+
+      .hero-project-link {
+        min-height: 58px;
+        justify-content: space-between;
+        padding: 13px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-project-link,
+      .hero-project-link-arrow {
+        transition: none;
       }
     }
 
@@ -1466,6 +1613,27 @@
     .section-head .section-points strong,
     .carr-commercial-copy .section-points strong {
       color: var(--graphite);
+    }
+
+    /* Cervantes: permitir que cada descripción ocupe el ancho disponible en escritorio */
+    @media (min-width: 768px) {
+      #unidades .section-head {
+        max-width: 100%;
+      }
+
+      #unidades .section-head .section-points {
+        max-width: 100%;
+        width: 100%;
+        font-size: clamp(16px, 1.45vw, 21px);
+        line-height: 1.45;
+      }
+    }
+
+    @media (max-width: 767px) {
+      #unidades .section-head .section-points {
+        max-width: 100%;
+        line-height: 1.5;
+      }
     }
 
     /* ================= SECTION: ¿POR QUÉ CERVANTES? ================= */
@@ -3562,7 +3730,471 @@
         transition: none;
       }
     }
-  </style>
+  
+    .lightbox-stage { position:relative; touch-action:pan-y; user-select:none; }
+    .lightbox-stage img { user-select:none; -webkit-user-drag:none; }
+    .lightbox-nav { position:absolute; z-index:8; top:50%; transform:translateY(-50%); width:48px; height:56px; border:1px solid rgba(255,255,255,.65); border-radius:14px; background:rgba(25,25,30,.76); color:#fff; font-size:36px; line-height:1; cursor:pointer; display:grid; place-items:center; }
+    .lightbox-nav[hidden] { display:none !important; }
+    .lightbox-prev { left:14px; } .lightbox-next { right:14px; }
+    .lightbox-nav:hover { background:rgba(184,136,72,.95); }
+    .lightbox-counter { padding:9px 14px 12px; color:rgba(250,247,242,.85); text-align:center; font-size:13px; }
+    @media(max-width:600px){ .lightbox-nav{width:40px;height:48px;} .lightbox-prev{left:8px}.lightbox-next{right:8px} }
+
+    .unit-media[data-open-unit] { cursor: pointer; }
+    .unit-media[data-open-unit]:focus-visible { outline: 3px solid var(--accent, #b88a4a); outline-offset: 3px; }
+    .unit-media[data-open-unit] img { transition: transform 280ms ease; }
+    .unit-media[data-open-unit]:hover img { transform: scale(1.025); }
+
+
+    /* ================= MOBILE REFINEMENT v14 ================= */
+    @media (max-width: 639px) {
+      .unit-drawer {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+      }
+
+      .drawer-head {
+        padding: 14px 16px 12px;
+        gap: 10px;
+      }
+
+      .drawer-badges {
+        gap: 6px;
+        margin-bottom: 6px;
+      }
+
+      .status-pill,
+      .stage-pill {
+        padding: 3px 9px;
+        font-size: 11px;
+      }
+
+      .drawer-title {
+        font-size: clamp(23px, 6.2vw, 26px);
+        line-height: 1.12;
+        letter-spacing: -0.015em;
+        max-width: 100%;
+      }
+
+      .drawer-price-line {
+        margin-top: 6px;
+      }
+
+      .drawer-price {
+        font-size: clamp(28px, 7.4vw, 31px);
+        letter-spacing: -0.02em;
+      }
+
+      .drawer-close {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+      }
+
+      .drawer-body {
+        padding: 13px 16px 16px;
+        gap: 14px;
+      }
+
+      .drawer-kpis {
+        gap: 8px;
+      }
+
+      .drawer-kpis .spec-cell {
+        padding: 9px 10px;
+        border-radius: 11px;
+      }
+
+      .drawer-kpis .spec-label {
+        font-size: 11px;
+      }
+
+      .drawer-kpis .spec-value {
+        margin-top: 3px;
+        font-size: 14px;
+        line-height: 1.3;
+      }
+
+      .drawer-tabs {
+        padding: 3px;
+        gap: 4px;
+        border-radius: 11px;
+      }
+
+      .drawer-tab {
+        min-height: 40px;
+        font-size: 13px;
+        border-radius: 8px;
+      }
+
+      .drawer-plan-box {
+        border-radius: 11px;
+      }
+
+      .drawer-plan-box img {
+        max-height: min(34vh, 250px);
+        padding: 5px;
+      }
+
+      .drawer-plan-bar {
+        padding: 8px 10px;
+        font-size: 11.5px;
+      }
+
+      .drawer-photos {
+        gap: 8px;
+      }
+
+      .drawer-photo-btn {
+        border-radius: 9px;
+      }
+
+      .drawer-photo-btn .media-frame {
+        aspect-ratio: 4 / 3;
+      }
+
+      .drawer-section-label {
+        margin-bottom: 7px;
+        font-size: 11px;
+        letter-spacing: 0.07em;
+      }
+
+      .unit-features {
+        gap: 7px;
+      }
+
+      .unit-features li {
+        padding: 7px 10px;
+        font-size: 12.5px;
+        line-height: 1.3;
+      }
+
+      .drawer-note {
+        padding: 10px 12px;
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+
+      .drawer-foot {
+        padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+        gap: 0;
+      }
+
+      .drawer-foot-row {
+        grid-template-columns: minmax(0, 1fr) 46px;
+        gap: 7px;
+      }
+
+      .drawer-foot-row .btn {
+        min-height: 44px;
+        padding: 0 10px;
+        font-size: 13px;
+        gap: 7px;
+      }
+
+      .btn-share {
+        width: 46px;
+        min-width: 46px;
+        min-height: 44px;
+        padding: 0;
+        font-size: 0;
+        gap: 0;
+      }
+
+      .btn-share svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .drawer-foot > span {
+        display: none;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .drawer-head { padding-inline: 13px; }
+      .drawer-body { padding-inline: 13px; }
+      .drawer-title { font-size: 23px; }
+      .drawer-price { font-size: 27px; }
+      .drawer-kpis .spec-value { font-size: 13px; }
+      .drawer-foot { padding-inline: 11px; }
+    }
+
+
+
+    /* Ajuste v20: reducir espacios verticales y compactar el recorrido */
+    section.band {
+      padding-block: 42px;
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .units-footnote {
+      margin-top: 16px;
+    }
+    .history-list {
+      gap: 18px;
+    }
+    .history-tabs {
+      margin-bottom: 12px;
+    }
+    .timeline-strip {
+      margin-top: 20px;
+    }
+    .location-layout {
+      gap: 24px;
+    }
+    @media (min-width: 920px) {
+      section.band {
+        padding-block: 48px;
+      }
+      .section-head {
+        margin-bottom: 28px;
+      }
+      .location-layout {
+        gap: 32px;
+      }
+    }
+    @media (max-width: 767px) {
+      section.band {
+        padding-block: 32px;
+      }
+      .section-head {
+        margin-bottom: 20px;
+      }
+    }
+
+  
+    /* Carrodilla: usar el ancho disponible en escritorio para evitar cortes innecesarios */
+    @media (min-width: 768px) {
+      #carrodilla-comercial .section-head {
+        max-width: 100%;
+        width: 100%;
+      }
+      #carrodilla-comercial .section-head > p,
+      #carrodilla-comercial .section-head .section-points {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+  
+    /* v26: textos de introducción de todos los proyectos a ancho completo en escritorio */
+    @media (min-width: 768px) {
+      .project-panel .section-head {
+        width: 100%;
+        max-width: 100%;
+      }
+      .project-panel .section-head > p,
+      .project-panel .section-head .section-points {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+
+  
+    /* Carrodilla: plano de lotes + ficha informativa simple */
+    .carr-lots-layout-simple {
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      align-items: stretch;
+      gap: 28px;
+    }
+    .carr-info-card {
+      align-self: stretch;
+      min-height: 100%;
+      padding: clamp(28px, 4vw, 52px);
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+    .carr-info-price {
+      margin: 0;
+      color: var(--graphite);
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.05;
+      font-weight: 600;
+    }
+    .carr-info-price span {
+      font-family: var(--font-body);
+      font-size: .48em;
+      font-weight: 600;
+    }
+    .carr-info-card h2 {
+      margin: 0;
+      color: var(--graphite);
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 38px);
+      line-height: 1.1;
+    }
+    .carr-info-card ul {
+      margin: 0;
+      padding-left: 1.2em;
+      display: grid;
+      gap: 14px;
+      color: var(--ink-2);
+      font-size: clamp(17px, 1.5vw, 21px);
+      line-height: 1.45;
+    }
+    .carr-info-card li::marker { color: var(--gold); }
+    @media (max-width: 959px) {
+      .carr-lots-layout-simple { grid-template-columns: 1fr; }
+      .carr-info-card { min-height: 0; }
+    }
+
+  
+    /* v28: resaltar el panel informativo al seleccionar o pasar por un lote disponible */
+    .carr-info-card {
+      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+    .carr-info-card.is-lot-selected {
+      border-color: var(--wa);
+      background: #FFFFFF;
+      box-shadow: 0 14px 34px rgba(30, 126, 69, 0.16);
+      transform: translateY(-2px);
+    }
+    .carr-plan-svg .lot-poly-avail {
+      cursor: pointer;
+      outline: none;
+    }
+    .carr-plan-svg .lot-poly-avail:focus,
+    .carr-plan-svg .lot-poly-avail.is-selected {
+      fill: rgba(30, 126, 69, 0.36);
+      stroke: #12522C;
+      stroke-width: 6;
+    }
+    .carr-info-financing {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .carr-info-wa {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+      white-space: normal;
+    }
+
+  
+    /* Tunuyán v33: vista general sin fracción preseleccionada */
+    #tunFracsGrid {
+      margin-top: 0;
+    }
+    .carr-lots-panel:has(#tunFracsGrid) {
+      align-content: start;
+    }
+    @media (min-width: 960px) {
+      .carr-lots-panel:has(#tunFracsGrid) {
+        padding-top: 0;
+      }
+    }
+
+  
+    /* Criterio tipográfico unificado para las introducciones de los tres proyectos */
+    #unidades .section-head,
+    #carrodilla-comercial .section-head,
+    #tunuyan-fracciones .section-head {
+      max-width: 100%;
+    }
+
+    #unidades .section-head > p,
+    #carrodilla-comercial .section-head > p,
+    #tunuyan-fracciones .section-head > p,
+    #unidades .section-head .section-points,
+    #carrodilla-comercial .section-head .section-points,
+    #tunuyan-fracciones .section-head .section-points {
+      max-width: 100%;
+      width: 100%;
+      font-size: clamp(16px, 1.45vw, 21px);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 767px) {
+      #unidades .section-head > p,
+      #carrodilla-comercial .section-head > p,
+      #tunuyan-fracciones .section-head > p,
+      #unidades .section-head .section-points,
+      #carrodilla-comercial .section-head .section-points,
+      #tunuyan-fracciones .section-head .section-points {
+        font-size: 16px;
+        line-height: 1.5;
+      }
+    }
+
+
+/* Ficha compacta premium · Cervantes */
+.unit-drawer {
+  width: min(540px, 100vw);
+}
+@media (min-width: 640px) {
+  .unit-drawer {
+    width: min(540px, calc(100vw - 28px));
+  }
+}
+.drawer-head {
+  padding: 16px 18px 13px;
+  gap: 10px;
+}
+.drawer-badges { gap: 6px; margin-bottom: 6px; }
+.drawer-title {
+  font-size: clamp(24px, 3.2vw, 29px);
+  line-height: 1.06;
+}
+.drawer-price-line { margin-top: 5px; }
+.drawer-price { font-size: clamp(29px, 4vw, 36px); }
+.drawer-close { width: 36px; height: 36px; }
+.drawer-body {
+  padding: 14px 18px 16px;
+  gap: 13px;
+}
+.drawer-kpis { gap: 8px; }
+.drawer-kpis .spec-cell {
+  padding: 10px 12px;
+  min-height: 0;
+  border-radius: 12px;
+}
+.drawer-kpis .spec-label { font-size: 11.5px; margin-bottom: 3px; }
+.drawer-kpis .spec-value { font-size: 14px; line-height: 1.25; }
+.drawer-tabs { padding: 3px; border-radius: 11px; }
+.drawer-tab { min-height: 35px; font-size: 13px; }
+.drawer-plan-box { border-radius: 13px; }
+.drawer-plan-box img {
+  max-height: 245px;
+  padding: 6px;
+}
+.drawer-plan-bar { padding: 7px 10px; font-size: 11.5px; }
+.drawer-photos { gap: 8px; }
+.drawer-photo-btn { border-radius: 10px; }
+.drawer-foot {
+  padding: 10px 16px 12px;
+  gap: 0;
+}
+.drawer-foot-row { gap: 8px; }
+.drawer-foot-row .btn { min-height: 44px; font-size: 13px; }
+.btn-share { min-height: 44px; font-size: 12.5px; }
+.drawer-section-label, #drawerFeatures { display: none !important; }
+.drawer-body > div:has(#drawerFeatures) { display: none !important; }
+@media (max-width: 639px) {
+  .unit-drawer { width: 100vw; }
+  .drawer-head { padding: 13px 15px 11px; }
+  .drawer-body { padding: 11px 15px 13px; gap: 11px; }
+  .drawer-kpis { gap: 7px; }
+  .drawer-kpis .spec-cell { padding: 9px 10px; }
+  .drawer-kpis .spec-value { font-size: 13px; }
+  .drawer-plan-box img { max-height: 27vh; }
+  .drawer-foot { padding: 9px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .drawer-foot-row .btn { font-size: 12px; padding-inline: 9px; }
+  .btn-share { padding-inline: 10px; }
+}
+
+</style>
 </head>
 <body>
 
@@ -3575,33 +4207,22 @@
 
       <nav class="site-nav" aria-label="Secciones principales">
         <a href="#proyectos">Proyectos</a>
-        <a href="#unidades" id="navUnidadesLink">Unidades</a>
-        <a href="#complejo" id="navPorQueLink">¿Por qué?</a>
+        <a href="#unidades" id="navUnidadesLink">Unidades disponibles</a>
         <a href="#historial" data-require-project="cervantes">Historial</a>
         <a href="#ubicacion" id="navUbicacionLink">Ubicación</a>
       </nav>
-
-      <a
-        class="btn btn-dark btn-wa-sm"
-        href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20recibir%20informaci%C3%B3n%20sobre%20Complejo%20Cervantes."
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-        Escribinos
-      </a>
     </div>
   </header>
 
   <main id="inicio">
 
     <!-- ================= 1. PORTADA ================= -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero projects-hero" id="proyectos" aria-labelledby="hero-title">
       <div class="hero-slides" id="heroSlides" aria-hidden="true">
         <img
           class="hero-bg is-active"
           src="./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp"
-          alt="Fachada iluminada al atardecer de los departamentos de la Etapa 4 del Complejo Cervantes en Godoy Cruz"
+          alt="Fachada de los departamentos de la Etapa 4 del Complejo Cervantes"
           width="1536"
           height="1024"
           fetchpriority="high"
@@ -3609,12 +4230,12 @@
           data-slide-tag="Imagen ilustrativa"
           data-slide-real="false"
           data-slide-project="cervantes"
-          data-slide-caption="Proyecto Cervantes · Departamentos Etapa 4 →"
+          data-slide-caption="Proyecto Cervantes"
         />
         <img
           class="hero-bg"
           src="./assets/proyectos/carrodilla/conjunto-render-03.webp"
-          alt="Callejón interno arbolado y viviendas proyectadas del conjunto Carrodilla en Godoy Cruz"
+          alt="Conjunto residencial proyectado de Carrodilla"
           width="1536"
           height="890"
           loading="lazy"
@@ -3622,12 +4243,12 @@
           data-slide-tag="Imagen ilustrativa"
           data-slide-real="false"
           data-slide-project="carrodilla"
-          data-slide-caption="Proyecto Carrodilla · Conjunto interno arbolado →"
+          data-slide-caption="Proyecto Carrodilla"
         />
         <img
           class="hero-bg"
           src="./assets/proyectos/tunuyan/galeria/casa-02-pileta-y-parque.webp"
-          alt="Foto real de la pileta, el parque arbolado y la cordillera de fondo en el proyecto Tunuyán, Las Pintadas"
+          alt="Casa de campo, pileta y parque en Tunuyán"
           width="1200"
           height="1600"
           loading="lazy"
@@ -3636,12 +4257,12 @@
           data-slide-real="true"
           data-slide-project="tunuyan"
           data-slide-target="#tunuyan-casa"
-          data-slide-caption="Proyecto Tunuyán · Casa y parque en Las Pintadas →"
+          data-slide-caption="Proyecto Tunuyán"
         />
         <img
           class="hero-bg"
           src="./assets/proyectos/cervantes/etapa-4-duplex-fachada.webp"
-          alt="Render exterior del dúplex individual de la Etapa 4 en Complejo Cervantes"
+          alt="Dúplex individual de la Etapa 4 en Complejo Cervantes"
           width="1536"
           height="1024"
           loading="lazy"
@@ -3649,12 +4270,12 @@
           data-slide-tag="Imagen ilustrativa"
           data-slide-real="false"
           data-slide-project="cervantes"
-          data-slide-caption="Proyecto Cervantes · Dúplex individual Etapa 4 →"
+          data-slide-caption="Proyecto Cervantes"
         />
         <img
           class="hero-bg"
           src="./assets/proyectos/carrodilla/frente-locales-comerciales.webp"
-          alt="Render del frente de locales comerciales sobre calle Carrodilla en Las Tortugas, Godoy Cruz"
+          alt="Locales comerciales sobre calle Carrodilla"
           width="1536"
           height="726"
           loading="lazy"
@@ -3662,12 +4283,12 @@
           data-slide-tag="Imagen ilustrativa"
           data-slide-real="false"
           data-slide-project="carrodilla"
-          data-slide-caption="Proyecto Carrodilla · Locales comerciales al frente →"
+          data-slide-caption="Proyecto Carrodilla"
         />
         <img
           class="hero-bg"
           src="./assets/proyectos/tunuyan/galeria/casa-01-galeria-pergola.webp"
-          alt="Foto real de la galería techada con pérgola de madera y vista al parque en la casa de Tunuyán"
+          alt="Galería techada y parque de la casa de campo en Tunuyán"
           width="1200"
           height="1600"
           loading="lazy"
@@ -3676,81 +4297,30 @@
           data-slide-real="true"
           data-slide-project="tunuyan"
           data-slide-target="#tunuyan-casa"
-          data-slide-caption="Proyecto Tunuyán · Galería de la casa en venta →"
+          data-slide-caption="Proyecto Tunuyán"
         />
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
-      <span class="illust-tag" id="heroIllustTag">Imagen ilustrativa</span>
 
       <div class="container hero-content">
-        <div class="hero-stack">
-          <p class="eyebrow">Proyecto Cervantes · Godoy Cruz, Mendoza</p>
-          <h1 id="hero-title">
-            Departamentos de 2 dormitorios con cochera en Godoy Cruz,
-            <span class="hero-price-accent">desde USD 70.000</span>
-          </h1>
-          <div class="hero-actions">
-            <a
-              class="btn btn-wa"
-              href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20los%20departamentos%20del%20Complejo%20Cervantes."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-              Consultá por WhatsApp
-            </a>
-            <a class="btn btn-outline-light" href="#proyectos">Ver nuestros proyectos</a>
+        <div class="hero-projects-content">
+          <p class="hero-kicker">PEREZ CAFFE DESARROLLOS</p>
+          <h1 id="hero-title">Nuestros proyectos</h1>
+          <p class="hero-projects-subtitle">Conocé nuestros desarrollos y encontrá tu próximo lugar.</p>
+          <div class="hero-project-links" role="tablist" aria-label="Elegir un proyecto">
+            <button class="hero-project-link" type="button" role="tab" id="tab-cervantes" aria-selected="true" aria-controls="proyecto-cervantes" data-select-project="cervantes">
+              <span class="hero-project-link-name">Cervantes</span>
+              <span class="hero-project-link-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="hero-project-link" type="button" role="tab" id="tab-carrodilla" aria-selected="false" aria-controls="proyecto-carrodilla" data-select-project="carrodilla">
+              <span class="hero-project-link-name">Carrodilla</span>
+              <span class="hero-project-link-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="hero-project-link" type="button" role="tab" id="tab-tunuyan" aria-selected="false" aria-controls="proyecto-tunuyan" data-select-project="tunuyan">
+              <span class="hero-project-link-name">Tunuyán</span>
+              <span class="hero-project-link-arrow" aria-hidden="true">↗</span>
+            </button>
           </div>
-          <div class="hero-slider-meta" aria-label="Imágenes destacadas de los desarrollos">
-            <div class="hero-dots" id="heroDots" role="tablist" aria-label="Elegir imagen de portada">
-              <button class="hero-dot" type="button" role="tab" aria-selected="true" aria-label="Imagen 1: Proyecto Cervantes Etapa 4" data-hero-dot="0"></button>
-              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Imagen 2: Proyecto Carrodilla" data-hero-dot="1"></button>
-              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Imagen 3: Proyecto Tunuyán parque y pileta" data-hero-dot="2"></button>
-              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Imagen 4: Proyecto Cervantes Dúplex" data-hero-dot="3"></button>
-              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Imagen 5: Proyecto Carrodilla frente comercial" data-hero-dot="4"></button>
-              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Imagen 6: Proyecto Tunuyán galería de la casa" data-hero-dot="5"></button>
-            </div>
-            <button class="hero-slide-caption" type="button" id="heroSlideCaption">Proyecto Cervantes · Departamentos Etapa 4 →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= SELECTOR DE PROYECTOS ================= -->
-    <section id="proyectos" class="projects-band" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="projects-head">
-          <h2 id="projects-title">Nuestros proyectos</h2>
-          <p>Elegí un complejo para ver su disponibilidad y detalles.</p>
-        </div>
-
-        <div class="projects-switcher" role="tablist" aria-label="Seleccionar proyecto de Perez Caffe Desarrollos">
-          <button class="project-card-btn" type="button" role="tab" id="tab-cervantes" aria-selected="true" aria-controls="proyecto-cervantes" data-select-project="cervantes">
-            <div class="project-card-top">
-              <span class="project-card-title">Cervantes</span>
-              <span class="status-pill">En venta</span>
-            </div>
-            <span class="project-card-loc">Godoy Cruz, Mendoza · Calle Cervantes</span>
-            <span class="project-card-meta">Etapa 3 y Etapa 4 · 4 unidades disponibles · desde USD 70.000</span>
-          </button>
-
-          <button class="project-card-btn" type="button" role="tab" id="tab-carrodilla" aria-selected="false" aria-controls="proyecto-carrodilla" data-select-project="carrodilla">
-            <div class="project-card-top">
-              <span class="project-card-title">Carrodilla</span>
-              <span class="status-pill">En venta</span>
-            </div>
-            <span class="project-card-loc">Las Tortugas, Godoy Cruz · Calle Carrodilla</span>
-            <span class="project-card-meta">Locales al frente + 8 lotes internos · USD 150 / m² · Financiación propia</span>
-          </button>
-
-          <button class="project-card-btn" type="button" role="tab" id="tab-tunuyan" aria-selected="false" aria-controls="proyecto-tunuyan" data-select-project="tunuyan">
-            <div class="project-card-top">
-              <span class="project-card-title">Tunuyán</span>
-              <span class="status-pill">En venta</span>
-            </div>
-            <span class="project-card-loc">Las Pintadas, Tunuyán · Calle Miguel Silva</span>
-            <span class="project-card-meta">7 fracciones de 5.000 m² · USD 35.000 + casa de campo · USD 189.000</span>
-          </button>
         </div>
       </div>
     </section>
@@ -3765,8 +4335,9 @@
           <p class="eyebrow">Godoy Cruz, Mendoza · Calle Cervantes</p>
           <h2 id="units-title">Proyecto Cervantes</h2>
           <ul class="section-points">
-            <li>Departamentos de 2 dormitorios con terraza y cochera desde <strong>USD 70.000</strong> hasta <strong>USD 89.000</strong> (Etapa 3 con entrega <strong>Junio 2027</strong> / Etapa 4 con entrega <strong>Diciembre 2027</strong>)</li>
-            <li>Dúplex con terraza y cochera ubicado en corazón de manzana <strong>USD 98.000</strong> (Etapa 4 con entrega <strong>Diciembre 2027</strong>)</li>
+            <li>Departamento 50 m²: 2 dormitorios y 1 baño con cochera (Etapa 3 con entrega <strong>Junio 2027</strong>)</li>
+            <li>Departamentos 65 m²: 2 dormitorios, 1 baño, terraza y cochera (Etapa 4 con entrega <strong>Diciembre 2027</strong>)</li>
+            <li>Dúplex 65 m²: 2 dormitorios, 1 baño y 1 toilette, terraza y cochera (Etapa 4 con entrega <strong>Diciembre 2027</strong>)</li>
           </ul>
         </div>
 
@@ -3860,7 +4431,7 @@
 
           <!-- Unidad 1: Etapa 3 · Depto planta alta -->
           <article class="unit-card reveal">
-            <div class="media-frame unit-media">
+            <div class="media-frame unit-media" data-open-unit="etapa-3-pa" role="button" tabindex="0" aria-label="Abrir ficha completa de esta unidad">
               <span class="unit-stage-badge is-urgent">Etapa 3 · Finalizando obra</span>
               <img
                 src="./assets/proyectos/cervantes/etapa-3-fachada-frente.webp"
@@ -3878,7 +4449,6 @@
 
               <div class="unit-price-block">
                 <span class="unit-price">USD 70.000</span>
-                <span class="unit-price-note">Valor al contado</span>
               </div>
 
               <div class="unit-specs">
@@ -3920,7 +4490,7 @@
 
           <!-- Unidad 2: Etapa 4 · Depto planta baja, lado sur -->
           <article class="unit-card reveal">
-            <div class="media-frame unit-media">
+            <div class="media-frame unit-media" data-open-unit="etapa-4-pb-sur" role="button" tabindex="0" aria-label="Abrir ficha completa de esta unidad">
               <span class="unit-stage-badge">Etapa 4 · En proceso</span>
               <img
                 src="./assets/proyectos/cervantes/etapa-4-deptos-living.webp"
@@ -3938,7 +4508,6 @@
 
               <div class="unit-price-block">
                 <span class="unit-price">USD 89.000</span>
-                <span class="unit-price-note">Valor al contado</span>
               </div>
 
               <div class="unit-specs">
@@ -3980,7 +4549,7 @@
 
           <!-- Unidad 3: Etapa 4 · Depto planta alta, lado norte -->
           <article class="unit-card reveal">
-            <div class="media-frame unit-media">
+            <div class="media-frame unit-media" data-open-unit="etapa-4-pa-norte" role="button" tabindex="0" aria-label="Abrir ficha completa de esta unidad">
               <span class="unit-stage-badge">Etapa 4 · En proceso</span>
               <img
                 src="./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp"
@@ -3998,7 +4567,6 @@
 
               <div class="unit-price-block">
                 <span class="unit-price">USD 83.000</span>
-                <span class="unit-price-note">Valor al contado</span>
               </div>
 
               <div class="unit-specs">
@@ -4040,7 +4608,7 @@
 
           <!-- Unidad 4: Etapa 4 · Dúplex individual -->
           <article class="unit-card reveal">
-            <div class="media-frame unit-media">
+            <div class="media-frame unit-media" data-open-unit="etapa-4-duplex" role="button" tabindex="0" aria-label="Abrir ficha completa de esta unidad">
               <span class="unit-stage-badge">Etapa 4 · En proceso</span>
               <img
                 src="./assets/proyectos/cervantes/etapa-4-duplex-fachada.webp"
@@ -4058,7 +4626,6 @@
 
               <div class="unit-price-block">
                 <span class="unit-price">USD 98.000</span>
-                <span class="unit-price-note">Valor al contado</span>
               </div>
 
               <div class="unit-specs">
@@ -4103,54 +4670,13 @@
         </div>
 
         <div class="units-footnote reveal">
-          <span><strong>Valores al contado en dólares.</strong> Consultá por formas de pago.</span>
+          <span>Consultá por formas de pago.</span>
           <span>Preinstalación de aire acondicionado y carpintería de aluminio en todas las unidades.</span>
         </div>
       </div>
     </section>
 
     <!-- ================= 3. ¿PARA VIVIR O PARA INVERTIR? ================= -->
-    <section class="band band-warm" aria-labelledby="audience-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 id="audience-title">¿Para vivir o para invertir?</h2>
-          <p>
-            El complejo responde a los dos objetivos con unidades de 2 dormitorios con cochera en una ubicación consolidada de Godoy Cruz.
-          </p>
-        </div>
-
-        <div class="audience-grid">
-          <article class="audience-card is-living reveal">
-            <span class="audience-tag">Vivienda propia</span>
-            <h3>Tranquilidad en el centro de Godoy Cruz</h3>
-            <p>
-              Si buscás tu casa o departamento para mudarte, tenés el silencio del corazón de manzana sin alejarte de la ciudad.
-            </p>
-            <ul class="audience-list">
-              <li>Corazón de manzana sin ruido directo de calle y con acceso privado por Cervantes.</li>
-              <li>Portón eléctrico, callejón comunero iluminado, alarma perimetral y cámaras.</li>
-              <li>Etapas anteriores ya entregadas y con familias viviendo en el complejo.</li>
-              <li>Misma calidad constructiva y terminaciones en cada nueva unidad.</li>
-            </ul>
-          </article>
-
-          <article class="audience-card is-invest reveal">
-            <span class="audience-tag">Inversión en pozo</span>
-            <h3>Entrás a valor de pozo con plazos cortos</h3>
-            <p>
-              Si buscás resguardar capital en ladrillos, comprar en pozo cuesta menos y el valor aumenta a medida que avanza la obra.
-            </p>
-            <ul class="audience-list">
-              <li>Plazos de entrega cortos: Junio 2027 en Etapa 3 (finalizando obra) y Diciembre 2027 en Etapa 4 (en proceso).</li>
-              <li>Unidades de 2 dormitorios con cochera en zona céntrica de Godoy Cruz.</li>
-              <li>Más de 20 años construyendo y entregando en este mismo lote.</li>
-              <li>Podés recorrer obras ya terminadas en el lugar antes de invertir.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= 5 BIS. HISTORIAL DE ETAPAS ENTREGADAS ================= -->
     <section id="historial" class="band" aria-labelledby="history-title">
       <div class="container">
@@ -4165,149 +4691,12 @@
         <div class="history-tabs" id="completedStagesTabs" role="tablist" aria-label="Etapas entregadas"></div>
         <div class="history-list" id="completedStagesList"></div>
 
-        <div class="timeline-strip reveal" aria-label="Evolución de etapas del Complejo Cervantes">
-          <div class="timeline-step is-done">
-            <div class="timeline-step-top">
-              <span>Etapa 0</span>
-              <span>Completada</span>
-            </div>
-            <strong>2 departamentos</strong>
-            <span>Construida, entregada y actualmente habitada.</span>
-          </div>
-
-          <div class="timeline-step is-done">
-            <div class="timeline-step-top">
-              <span>Etapa 1</span>
-              <span>Completada</span>
-            </div>
-            <strong>Edificio de 4 departamentos</strong>
-            <span>Construida, entregada y actualmente habitada.</span>
-          </div>
-
-          <div class="timeline-step is-done">
-            <div class="timeline-step-top">
-              <span>Etapa 2</span>
-              <span>Completada</span>
-            </div>
-            <strong>Complejo de 5 dúplex</strong>
-            <span>Construida, entregada y actualmente habitada.</span>
-          </div>
-
-          <a class="timeline-step" href="#unidades">
-            <div class="timeline-step-top">
-              <span>Etapa 3</span>
-              <span>Finalizando obra</span>
-            </div>
-            <strong>Departamentos con cochera</strong>
-            <span>Entrega Junio 2027 · Última unidad disponible.</span>
-          </a>
-
-          <a class="timeline-step" href="#unidades">
-            <div class="timeline-step-top">
-              <span>Etapa 4</span>
-              <span>En proceso</span>
-            </div>
-            <strong>Departamentos y dúplex</strong>
-            <span>Entrega Diciembre 2027 · 3 unidades disponibles.</span>
-          </a>
-        </div>
       </div>
     </section>
 
     <!-- ================= 6. ¿POR QUÉ CERVANTES? ================= -->
-    <section id="complejo" class="band band-warm why-section" aria-labelledby="why-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 id="why-title">¿Por qué Cervantes?</h2>
-          <p>
-            Un desarrollo en corazón de manzana pensado para vivir con tranquilidad, respaldado por etapas ya entregadas y habitadas en el mismo terreno.
-          </p>
-        </div>
-
-        <div class="why-layout">
-          <ol class="pillars-list reveal">
-            <li class="pillar-item">
-              <span class="pillar-index">01</span>
-              <div class="pillar-body">
-                <h3>Corazón de manzana con acceso privado</h3>
-                <p>Ingreso exclusivo por calle Cervantes hacia el interior de la manzana, alejado del tránsito diario.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">02</span>
-              <div class="pillar-body">
-                <h3>Portón eléctrico y callejón comunero iluminado</h3>
-                <p>Acceso vehicular automatizado y circulación interna cuidada e iluminada durante toda la noche.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">03</span>
-              <div class="pillar-body">
-                <h3>Alarma perimetral y cámaras de seguridad</h3>
-                <p>Sistema de seguridad en el perímetro y puntos comunes para que te muevas tranquilo todos los días.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">04</span>
-              <div class="pillar-body">
-                <h3>Sin ruido directo de calle</h3>
-                <p>La ubicación interna reduce el ruido urbano y te da un entorno sereno para descansar o trabajar desde casa.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">05</span>
-              <div class="pillar-body">
-                <h3>Zona céntrica de Godoy Cruz</h3>
-                <p>A minutos de todo lo que necesitás en el día a día, con accesos rápidos hacia el resto del Gran Mendoza.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
     <!-- ================= 7. NO TE PEDIMOS QUE CONFÍES, TE PEDIMOS QUE LO VEAS ================= -->
-    <section class="visit-band" aria-labelledby="visit-title">
-      <div class="container">
-        <div class="visit-shell reveal">
-          <div class="visit-copy">
-            <h2 id="visit-title">No te pedimos que confíes, te pedimos que lo veas</h2>
-            <p>
-              En el complejo hay departamentos terminados y dúplex ya construidos que podés recorrer personalmente. Vení a conocer las terminaciones, el acceso por Cervantes y la tranquilidad del lugar antes de decidir.
-            </p>
-            <div class="heritage-box">
-              <div class="heritage-num"><span>+</span>20 años de experiencia en el rubro.</div>
-              <p class="heritage-text">
-                Construyendo y entregando en diferentes proyectos. Las etapas anteriores ya están habitadas y muestran la misma calidad constructiva que entregamos hoy.
-              </p>
-              <a class="heritage-link" href="#historial">Ver historial de etapas entregadas &rarr;</a>
-            </div>
-            <div class="visit-actions">
-              <a
-                class="btn btn-wa"
-                href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20al%20Complejo%20Cervantes."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-                Coordiná una visita
-              </a>
-            </div>
-          </div>
-
-          <div class="media-frame visit-media">
-            <img
-              src="./assets/proyectos/cervantes/etapa-4-duplex-living.webp"
-              alt="Interior luminoso de dúplex con cocina integrada y comedor en Complejo Cervantes"
-              width="1536"
-              height="1024"
-              loading="lazy"
-            />
-            <span class="illust-tag">Imagen ilustrativa</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- ================= 7. UBICACIÓN EXACTA ================= -->
     <section id="ubicacion" class="band" aria-labelledby="location-title">
@@ -4365,11 +4754,11 @@
             <p class="eyebrow">Las Tortugas, Godoy Cruz · Calle Carrodilla</p>
             <h2 id="carrodilla-title">Proyecto Carrodilla</h2>
             <p>
-              Desarrollo inmobiliario organizado en dos sectores complementarios sobre Calle La Carrodilla (entre Javier Morales y Julio A. Roca), Godoy Cruz.
+              Desarrollo inmobiliario sobre calle La Carrodilla (entre Javier Morales y Julio A. Roca), Godoy Cruz.
             </p>
             <ul class="section-points">
-              <li>6 locales comerciales al frente hacia calle La Carrodilla</li>
-              <li>Conjunto habitacional interno con acceso privado: terrenos desde <strong>200 m²</strong> hasta <strong>620 m²</strong> a <strong>USD 150 por m²</strong>, aptos para PH con todos los servicios incluidos (agua, luz, cloaca, gas en red)</li>
+              <li>6 locales comerciales de <strong>80 m²</strong> al frente hacia calle La Carrodilla.</li>
+              <li>Callejón con acceso privado: terrenos desde <strong>200 m²</strong> hasta <strong>620 m²</strong>, aptos para PH con todos los servicios incluidos (agua, luz, cloaca, gas en red).</li>
             </ul>
             <p><strong>FINANCIACIÓN PROPIA, FORMAS DE PAGO A CONVENIR</strong></p>
           </div>
@@ -4398,11 +4787,8 @@
                 <span class="carr-sector-tag">Parte 01 · Frente hacia calle Carrodilla</span>
                 <h3>Locales comerciales</h3>
                 <p>
-                  En el frente de todo el desarrollo hacia calle La Carrodilla se ubican los 6 locales comerciales (lotes 1 y 11) con ingreso vehicular y peatonal.
+                  En el frente del complejo se ubican 6 locales de <strong>80 m²</strong>, divididos cada uno en dos plantas por una escalera interna. Cada local cuenta con baño, cocina, vidrieras en doble altura, excelente visibilidad y estacionamiento para clientes.
                 </p>
-                <ul class="section-points">
-                  <li>6 locales de dos plantas de <strong>80 m²</strong>, con baño, cocina y escalera interna, vidrieras en doble altura, excelente visibilidad y estacionamiento para clientes.</li>
-                </ul>
               </div>
 
               <div class="carr-consult-box">
@@ -4429,9 +4815,9 @@
         <div class="container">
           <div class="section-head">
             <span class="carr-sector-tag">Parte 02 · Interior del conjunto habitacional</span>
-            <h2 id="carr-lots-title">Lotes a la venta (Lotes 3 al 10)</h2>
+            <h2 id="carr-lots-title">Lotes en Venta</h2>
             <p>
-              Hacia el interior del complejo, con acceso privado por portón central eléctrico y circulación por callejón comunero arbolado de <strong>8 metros</strong>, se encuentran a la venta los lotes 3, 4, 5, 6, 7, 8, 9 y 10 a un valor de <strong>USD 150 por m²</strong>, aptos para PH con todos los servicios incluidos (agua, luz, cloaca, gas en red).
+              Hacia el interior del complejo, con entrada privada por portón eléctrico, se encuentran los lotes aptos para PH con todos los servicios incluidos (agua, luz, cloaca y gas en red).
             </p>
             <p><strong>FINANCIACIÓN PROPIA, FORMAS DE PAGO A CONVENIR</strong></p>
           </div>
@@ -4439,7 +4825,7 @@
           <!-- Renders del conjunto interior -->
           <div class="carr-renders-grid">
             <figure class="gallery-item">
-              <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-01.webp" data-lightbox-title="Callejón interno arbolado e ingreso · Proyecto Carrodilla">
+              <button class="gallery-trigger" type="button" data-lightbox-group="carrodilla-conjunto" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-01.webp" data-lightbox-title="Callejón interno arbolado e ingreso · Proyecto Carrodilla">
                 <div class="media-frame">
                   <img src="./assets/proyectos/carrodilla/conjunto-render-01.webp" alt="Render del callejón comunero arbolado y portón de acceso interno del proyecto Carrodilla" width="1536" height="892" loading="lazy" />
                   <span class="illust-tag">Imagen ilustrativa</span>
@@ -4452,7 +4838,7 @@
             </figure>
 
             <figure class="gallery-item">
-              <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-02.webp" data-lightbox-title="Perspectiva de veredas y arquitectura proyectada · Carrodilla">
+              <button class="gallery-trigger" type="button" data-lightbox-group="carrodilla-conjunto" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-02.webp" data-lightbox-title="Perspectiva de veredas y arquitectura proyectada · Carrodilla">
                 <div class="media-frame">
                   <img src="./assets/proyectos/carrodilla/conjunto-render-02.webp" alt="Render de la circulación interna, veredas y fachadas en piedra del conjunto habitacional Carrodilla" width="1536" height="892" loading="lazy" />
                   <span class="illust-tag">Imagen ilustrativa</span>
@@ -4465,7 +4851,7 @@
             </figure>
 
             <figure class="gallery-item">
-              <button class="gallery-trigger" type="button" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-03.webp" data-lightbox-title="Entorno residencial interno · Proyecto Carrodilla">
+              <button class="gallery-trigger" type="button" data-lightbox-group="carrodilla-conjunto" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-03.webp" data-lightbox-title="Entorno residencial interno · Proyecto Carrodilla">
                 <div class="media-frame">
                   <img src="./assets/proyectos/carrodilla/conjunto-render-03.webp" alt="Render del entorno tranquilo y arbolado en el interior del complejo Carrodilla" width="1536" height="890" loading="lazy" />
                   <span class="illust-tag">Imagen ilustrativa</span>
@@ -4478,9 +4864,7 @@
             </figure>
           </div>
 
-          <!-- Plano interactivo + 7 lotes a la venta -->
-          <div class="carr-lots-layout">
-
+          <div class="carr-lots-layout carr-lots-layout-simple">
             <!-- Plano de lotes -->
             <div class="carr-plan-card">
               <div class="carr-plan-stage">
@@ -4493,10 +4877,10 @@
                 />
                 <span class="illust-tag">Imagen ilustrativa</span>
 
-                <svg class="carr-plan-svg" viewBox="0 0 1400 1691" aria-label="Mapa interactivo de lotes en Carrodilla">
+                <svg class="carr-plan-svg" viewBox="0 0 1400 1691" aria-label="Plano de lotes de Carrodilla con sectores vendidos, disponibles y comerciales">
                   <!-- Frente comercial: Lotes 1 y 11 -->
-                  <polygon class="lot-poly-comm" points="437,1257 628,1274 613,1436 422,1428" data-scroll-comm="1" role="button" tabindex="0" aria-label="Lote 1: sector de locales comerciales al frente" />
-                  <polygon class="lot-poly-comm" points="715,1282 816,1291 802,1445 701,1440" data-scroll-comm="11" role="button" tabindex="0" aria-label="Lote 11: sector de locales comerciales al frente" />
+                  <polygon class="lot-poly-comm" points="437,1257 628,1274 613,1436 422,1428" aria-label="Lote 1: sector de locales comerciales al frente" />
+                  <polygon class="lot-poly-comm" points="715,1282 816,1291 802,1445 701,1440" aria-label="Lote 11: sector de locales comerciales al frente" />
 
                   <!-- Vendido: Lote 2 -->
                   <polygon class="lot-poly-closed" points="456,1055 647,1072 628,1274 437,1257" aria-label="Lote 2: vendido" />
@@ -4525,248 +4909,23 @@
               </div>
             </div>
 
-            <!-- Listado de los 8 lotes a la venta + valor USD 150/m² + CTA pedido -->
-            <div class="carr-lots-panel">
-              <div class="tun-price-banner">
-                <div class="tun-price-row">
-                  <span class="tun-price-big">USD 150 <small style="font-size:0.55em;font-weight:600;color:var(--ink-2);">/ m²</small></span>
-                  <span class="pill-soon">Aptos para PH</span>
-                </div>
-                <ul class="unit-features" style="margin: 2px 0;">
-                  <li class="feature-highlight">Financiación propia</li>
-                  <li>Formas de pago a convenir</li>
-                  <li>Todos los servicios incluidos</li>
-                </ul>
-                <p class="carr-consult-legend" id="carrSelectedLegend">
-                  <strong>Lotes 3, 4, 5, 6, 7, 8, 9 y 10 disponibles a USD 150 por m².</strong> Aptos para PH con todos los servicios incluidos. Financiación propia, formas de pago a convenir. Consultanos por medidas y disponibilidad.
-                </p>
-                <a
-                  class="btn btn-wa btn-wa-consult"
-                  id="carrMainWaBtn"
-                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valores%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20de%20los%20lotes%20en%20Carrodilla."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-                  <span id="carrMainWaLabel">Para confirmar medidas y valores, consultanos</span>
-                </a>
-              </div>
-
-              <div class="carr-lots-grid" id="carrLotsGrid">
-                <article class="carr-lot-card is-sold" aria-disabled="true">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Lote 2</h3>
-                    <span class="status-pill is-sold">VENDIDO</span>
-                  </div>
-                  <span class="carr-lot-pos">Frente al callejón comunero central · Lote no disponible.</span>
-                </article>
-
-                <article class="carr-lot-card" data-carr-card="3">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Lote 3</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Frente al callejón comunero central · Financiación propia, formas de pago a convenir.</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%203%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 3 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-carr-card="4">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Lote 4</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Frente al callejón comunero central · Financiación propia, formas de pago a convenir.</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%204%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 4 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-carr-card="5">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Lote 5</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Frente al callejón comunero central · Financiación propia, formas de pago a convenir.</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%205%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 5 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-carr-card="6">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Lote 6</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Sector rotonda interna del complejo · Financiación propia, formas de pago a convenir.</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%206%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 6 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-carr-card="7">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Lote 7</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Financiación propia, formas de pago a convenir.</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%207%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 7 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-carr-card="8">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Lote 8</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Financiación propia, formas de pago a convenir.</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%208%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 8 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-carr-card="9">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Lote 9</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Sector norte al fondo del conjunto · Financiación propia, formas de pago a convenir.</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%209%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 9 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-carr-card="10">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Lote 10</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 150 / m²</span>
-                  <span class="carr-lot-pos">Lateral este sobre callejón comunero · Financiación propia, formas de pago a convenir.</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20confirmar%20medidas%2C%20valor%20(USD%20150%2Fm2)%20y%20formas%20de%20pago%20del%20Lote%2010%20en%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar por Lote 10 &rarr;</a>
-                </article>
-              </div>
-
-              <div class="carr-notice-note">
-                Nota sobre el plano: los lotes 1 y 11 corresponden al sector de locales comerciales al frente; el lote 2 se encuentra vendido. Superficies del plano sujetas a confirmación definitiva.
-              </div>
-
-              <div>
-                <button class="btn btn-outline-dark" type="button" id="backToCervantesBtn">
-                  Ver departamentos y dúplex en Proyecto Cervantes
-                </button>
-              </div>
-            </div>
-
+            <aside class="carr-info-card" id="carrInfoCard" aria-label="Precio y características de los lotes disponibles">
+              <p class="carr-info-price">USD 150 <span>por m²</span></p>
+              <h2>Aptos para PH</h2>
+              <ul>
+                <li>Financiación propia</li>
+                <li>Formas de pago a convenir</li>
+                <li>Todos los servicios incluidos</li>
+              </ul>
+              <a class="btn btn-wa carr-info-wa" id="carrMainWaBtn" href="https://wa.me/5492617735418?text=Hola%2C%20quiero%20consultar%20medidas%20y%20valores%20disponibles%20de%20los%20lotes%20de%20Carrodilla." target="_blank" rel="noopener noreferrer">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.1.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+                Consultar medidas y valores disponibles
+              </a>
+            </aside>
           </div>
         </div>
       </section>
 
-      <!-- ¿POR QUÉ CARRODILLA? -->
-      <section id="por-que-carrodilla" class="band why-section" aria-labelledby="why-title-carrodilla">
-        <div class="container">
-          <div class="section-head reveal">
-            <h2 id="why-title-carrodilla">¿Por qué Carrodilla?</h2>
-            <p>
-              Lotes para construir tu casa dentro de un conjunto con acceso privado, en Las Tortugas, Godoy Cruz, a un valor por metro cuadrado difícil de repetir.
-            </p>
-          </div>
-
-          <div class="why-layout">
-            <ol class="pillars-list reveal">
-            <li class="pillar-item">
-              <span class="pillar-index">01</span>
-              <div class="pillar-body">
-                <h3>USD 150 por m² con financiación propia</h3>
-                <p>Terrenos aptos para PH con todos los servicios incluidos (agua, luz, cloaca, gas en red), financiación propia y formas de pago a convenir.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">02</span>
-              <div class="pillar-body">
-                <h3>Portón eléctrico, cámaras y alarma</h3>
-                <p>Acceso privado por portón eléctrico central, con cámaras y alarma para cuidar todo el conjunto.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">03</span>
-              <div class="pillar-body">
-                <h3>Callejón comunero semiprivado</h3>
-                <p>Circulación interna semiprivada y apartada de la calle para llegar a cada lote con tranquilidad.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">04</span>
-              <div class="pillar-body">
-                <h3>Locales comerciales al frente</h3>
-                <p>Le dan una mejor fachada al complejo y suman seguridad al ocultar el frente del conjunto habitacional.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">05</span>
-              <div class="pillar-body">
-                <h3>Todos los servicios en cada lote</h3>
-                <p>Agua, luz, cloaca y gas en todos los lotes.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">06</span>
-              <div class="pillar-body">
-                <h3>Todo a mano</h3>
-                <p>Supermercados al lado, escuelas cerca y muchos negocios de barrio.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">07</span>
-              <div class="pillar-body">
-                <h3>Las Tortugas, pegado al Acceso Sur</h3>
-                <p>Sobre calle Carrodilla, entre Javier Morales y Julio A. Roca, con salidas rápidas hacia cualquier destino de Mendoza.</p>
-              </div>
-            </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <!-- NO TE PEDIMOS QUE CONFÍES, TE PEDIMOS QUE LO VEAS (CARRODILLA) -->
-      <section class="visit-band" aria-labelledby="visit-title-carrodilla">
-        <div class="container">
-          <div class="visit-shell">
-            <div class="visit-copy">
-              <h2 id="visit-title-carrodilla">No te pedimos que confíes, te pedimos que lo veas</h2>
-              <p>
-                El terreno está sobre calle Carrodilla y lo podés recorrer personalmente. Vení a conocer la ubicación de cada lote, el frente comercial y la tranquilidad de Las Tortugas antes de decidir.
-              </p>
-              <div class="heritage-box">
-                <div class="heritage-num"><span>+</span>20 años de experiencia en el rubro.</div>
-                <p class="heritage-text">
-                  Construyendo y entregando en diferentes proyectos. Las etapas anteriores ya están habitadas y muestran la misma calidad constructiva que entregamos hoy.
-                </p>
-                <a class="heritage-link" href="#historial" data-require-project="cervantes">Ver historial de etapas entregadas &rarr;</a>
-              </div>
-              <div class="visit-actions">
-                <a
-                  class="btn btn-wa"
-                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20al%20proyecto%20Carrodilla."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-                  Coordiná una visita
-                </a>
-              </div>
-            </div>
-
-            <div class="media-frame visit-media">
-              <img
-                src="./assets/proyectos/carrodilla/conjunto-render-01.webp"
-                alt="Render del callejón interno arbolado del proyecto Carrodilla en Las Tortugas, Godoy Cruz"
-                width="1536"
-                height="892"
-                loading="lazy"
-              />
-              <span class="illust-tag">Imagen ilustrativa</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- UBICACIÓN EXACTA CARRODILLA -->
       <section id="ubicacion-carrodilla" class="band" aria-labelledby="carr-location-title">
         <div class="container">
           <div class="location-layout">
@@ -4816,16 +4975,15 @@
       <section id="tunuyan-fracciones" class="band band-warm" aria-labelledby="tunuyan-title">
         <div class="container">
           <div class="section-head">
-            <p class="eyebrow">Valle de Uco · Las Pintadas, Tunuyán</p>
+            <p class="eyebrow">VALLE DE UCO · LAS PINTADAS, TUNUYÁN</p>
             <h2 id="tunuyan-title">Proyecto Tunuyán</h2>
             <ul class="section-points">
-              <li>Fracciones de <strong>5.000 m²</strong> a <strong>USD 35.000</strong>.</li>
-              <li>Casa de campo construida en <strong>2025</strong> de <strong>3 habitaciones</strong>, <strong>2 baños</strong>, cocina, living-comedor, pileta con quincho y horno de barro a <strong>USD 189.000</strong> (Fracción 7).</li>
+              <li>Fracciones en venta de <strong>5.000 m²</strong>.</li>
+              <li>Casa de campo construida en <strong>2025</strong>, de 3 habitaciones, dos baños, cocina, living-comedor, pileta con quincho y horno de barro (Fracción 7).</li>
             </ul>
             <p>
-              Con frente a calle Miguel Silva y callejones comuneros internos de <strong>10 y 16 metros</strong>. Las fracciones cuentan con <strong>luz eléctrica</strong> y <strong>agua de pozo</strong>. En el predio vive un <strong>casero</strong> que se encarga del cuidado, la seguridad del loteo, mantenimientos generales, la limpieza de las fracciones, y ayuda con los trabajos de obra en tu lote. Todo en el Valle de Uco, con vista a la cordillera y viviendas ya terminadas en el mismo loteo.
+              Con frente a calle Miguel Silva. Las fracciones cuentan con <strong>luz eléctrica</strong> y <strong>agua de pozo</strong>. En el predio vive un casero encargado de la seguridad del loteo, mantenimientos generales y disponible para tareas particulares.
             </p>
-            <p><strong>FINANCIACIÓN PROPIA, FORMAS DE PAGO A CONVENIR, PERMUTA</strong></p>
           </div>
 
           <div class="carr-lots-layout">
@@ -4878,26 +5036,6 @@
 
             <!-- Panel derecho: precio USD 35.000 + las 7 fracciones disponibles -->
             <div class="carr-lots-panel">
-              <div class="tun-price-banner">
-                <div class="tun-price-row">
-                  <span class="tun-price-big">USD 35.000</span>
-                  <span class="unit-price-note">Valor al contado por fracción</span>
-                </div>
-                <p class="carr-consult-legend" id="tunSelectedLegend">
-                  <strong>7 fracciones disponibles (1, 2, 6, 8, 9, 11 y 12).</strong> Tocá una fracción en verde para seleccionarla, o tocá la <strong>Fracción 7 en dorado</strong> para ver la casa construida.
-                </p>
-                <a
-                  class="btn btn-wa"
-                  id="tunMainWaBtn"
-                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20las%20fracciones%20disponibles%20en%20Tunuy%C3%A1n%20(Las%20Pintadas%2C%20USD%2035.000)."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-                  <span id="tunMainWaLabel">Consultar por fracciones en Tunuyán</span>
-                </a>
-              </div>
-
               <div class="carr-lots-grid" id="tunFracsGrid">
                 <article class="carr-lot-card" data-tun-card="1">
                   <div class="carr-lot-top">
@@ -4971,7 +5109,7 @@
               </div>
 
               <div class="carr-notice-note">
-                Valores al contado en dólares. Consultá por formas de pago y disponibilidad actualizada.
+                Consultá por formas de pago y disponibilidad actualizada.
               </div>
             </div>
 
@@ -4982,9 +5120,9 @@
             <div class="tun-house-top">
               <div class="tun-house-copy">
                 <span class="carr-sector-tag">Fracción 7 · Propiedad construida en el predio · En venta</span>
-                <h3 id="tun-house-title">Casa de campo sobre lote de 5.053 m²</h3>
+                <h3 id="tun-house-title">Casa de campo</h3>
                 <p>
-                  Construcción reciente desarrollada en una sola planta sobre la Fracción 7 (5.053,24 m² parquizados) en Las Pintadas, Tunuyán. Cuenta con estar-comedor integrado con hogar a leña, cocina con barra y muebles de madera, tres dormitorios (uno de ellos en suite), amplia galería con pérgola, pileta y quincho techado con parrilla y horno de barro.
+                  Construcción del 2025 desarrollada sobre una planta (Fracción 7: 5.000 m² parquizados). La casa cuenta con estar-comedor integrado con hogar a leña, cocina con barra y muebles de madera, tres dormitorios, 2 baños (uno en suite), amplia galería con pérgola, pileta, quincho techado con parrilla y horno de barro.
                 </p>
 
                 <div class="tun-house-kpis">
@@ -5006,13 +5144,7 @@
                   </div>
                 </div>
 
-                <ul class="unit-features">
-                  <li class="feature-highlight">Construcción reciente lista para habitar</li>
-                  <li>Estar-comedor con hogar a leña</li>
-                  <li>Cocina con barra y muebles de madera</li>
-                  <li>Galería amplia con pérgola</li>
-                  <li>Quincho semicerrado con parrilla y horno de barro</li>
-                </ul>
+                
               </div>
 
               <div class="tun-house-price-card">
@@ -5021,9 +5153,6 @@
                   <span class="status-pill">Disponible</span>
                 </div>
                 <div class="tun-house-price-val">USD 189.000</div>
-                <p class="tun-house-price-note">
-                  Casa construida sobre la Fracción 7 (5.053,24 m² parquizados). Consultá por formas de pago o escribinos para coordinar una visita al predio.
-                </p>
                 <a
                   class="btn btn-wa"
                   href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20casa%20de%20campo%20en%20venta%20en%20Tunuy%C3%A1n%20(Las%20Pintadas%2C%20USD%20189.000)."
@@ -5088,99 +5217,8 @@
       </section>
 
       <!-- ¿POR QUÉ TUNUYÁN? -->
-      <section id="por-que-tunuyan" class="band why-section" aria-labelledby="why-title-tunuyan">
-        <div class="container">
-          <div class="section-head reveal">
-            <h2 id="why-title-tunuyan">¿Por qué Tunuyán?</h2>
-            <p>
-              Fracciones de 5.000 m² en el Valle de Uco para tener tu lugar en el campo, con la posibilidad de comprar una casa ya construida en el mismo loteo.
-            </p>
-          </div>
-
-          <div class="why-layout">
-            <ol class="pillars-list reveal">
-            <li class="pillar-item">
-              <span class="pillar-index">01</span>
-              <div class="pillar-body">
-                <h3>5.000 m² a USD 35.000</h3>
-                <p>Fracciones de entre 4.936 y 5.297 m².</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">02</span>
-              <div class="pillar-body">
-                <h3>Valle de Uco, a minutos de Colonia Las Rosas</h3>
-                <p>En Las Pintadas, Tunuyán, cerca de bodegas y lugares turísticos para pasear o relajarte.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">03</span>
-              <div class="pillar-body">
-                <h3>Estilo y tranquilidad rural</h3>
-                <p>Un loteo pensado para mantener el estilo del campo y la tranquilidad de la vida rural.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">04</span>
-              <div class="pillar-body">
-                <h3>Viviendas finalizadas y casero encargado</h3>
-                <p>El loteo ya tiene viviendas terminadas y un casero encargado del cuidado y la seguridad.</p>
-              </div>
-            </li>
-            <li class="pillar-item">
-              <span class="pillar-index">05</span>
-              <div class="pillar-body">
-                <h3>Para vivir, descansar o invertir</h3>
-                <p>Espacio de sobra para una casa de fin de semana, una vivienda permanente o una inversión en tierra.</p>
-              </div>
-            </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
       <!-- NO TE PEDIMOS QUE CONFÍES, TE PEDIMOS QUE LO VEAS (TUNUYÁN) -->
-      <section class="visit-band" aria-labelledby="visit-title-tunuyan">
-        <div class="container">
-          <div class="visit-shell">
-            <div class="visit-copy">
-              <h2 id="visit-title-tunuyan">No te pedimos que confíes, te pedimos que lo veas</h2>
-              <p>
-                La casa de campo ya está construida y las fracciones se pueden recorrer personalmente. Vení a Las Pintadas a conocer el predio, la casa, la pileta y el parque antes de decidir.
-              </p>
-              <div class="heritage-box">
-                <div class="heritage-num"><span>+</span>20 años de experiencia en el rubro.</div>
-                <p class="heritage-text">
-                  Construyendo y entregando en diferentes proyectos. Las etapas anteriores ya están habitadas y muestran la misma calidad constructiva que entregamos hoy.
-                </p>
-                <a class="heritage-link" href="#historial" data-require-project="cervantes">Ver historial de etapas entregadas &rarr;</a>
-              </div>
-              <div class="visit-actions">
-                <a
-                  class="btn btn-wa"
-                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20coordinar%20una%20visita%20al%20proyecto%20de%20Tunuy%C3%A1n%20(Las%20Pintadas)."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-                  Coordiná una visita
-                </a>
-              </div>
-            </div>
-
-            <div class="media-frame visit-media">
-              <img
-                src="./assets/proyectos/tunuyan/galeria/casa-02-pileta-y-parque.webp"
-                alt="Foto real de la pileta y el parque arbolado de la casa de campo en Las Pintadas, Tunuyán"
-                width="1200"
-                height="1600"
-                loading="lazy"
-              />
-              <span class="illust-tag is-real">Foto real</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      
 
       <!-- UBICACIÓN EXACTA TUNUYÁN -->
       <section id="ubicacion-tunuyan" class="band" aria-labelledby="tun-location-title">
@@ -5236,7 +5274,7 @@
         <div class="footer-brand">
           <img class="footer-logo" src="./assets/marca/logo-perez-caffe.png" alt="Logo Perez Caffe Desarrollos" width="210" height="150" loading="lazy" />
           <p>
-            Proyectos Cervantes y Carrodilla (Godoy Cruz) y Tunuyán (Las Pintadas, Valle de Uco). Más de 20 años construyendo en Mendoza.
+            Proyecto Cervantes, Carrodilla y Tunuyán. Más de 20 años construyendo en Mendoza. Te invitamos a conocer nuestro trabajo.
           </p>
         </div>
 
@@ -5270,7 +5308,7 @@
       </div>
 
       <div class="footer-legal">
-        <p>Valores al contado en dólares. Consultá por formas de pago.</p>
+        <p>Consultá por formas de pago.</p>
         <p>Imágenes ilustrativas, no contractuales.</p>
       </div>
     </div>
@@ -5300,7 +5338,6 @@
         <h3 class="drawer-title" id="drawerTitle">Unidad</h3>
         <div class="drawer-price-line">
           <span class="drawer-price" id="drawerPrice">USD 70.000</span>
-          <span class="unit-price-note">Valor al contado</span>
         </div>
       </div>
       <button class="drawer-close" type="button" id="drawerClose" aria-label="Cerrar ficha de unidad">&times;</button>
@@ -5354,7 +5391,7 @@
           <span id="drawerShareLabel">Compartir</span>
         </button>
       </div>
-      <span style="font-size:12px;color:var(--muted);">Valores al contado en dólares. Consultá por formas de pago.</span>
+      
     </div>
   </aside>
 
@@ -5364,10 +5401,13 @@
       <span class="lightbox-title" id="lightboxTitle"></span>
       <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
     </div>
-    <div class="lightbox-stage">
-      <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-stage" id="lightboxStage">
+      <button class="lightbox-nav lightbox-prev" type="button" id="lightboxPrev" aria-label="Render anterior">‹</button>
+      <img id="lightboxImg" src="" alt="" draggable="false" />
+      <button class="lightbox-nav lightbox-next" type="button" id="lightboxNext" aria-label="Render siguiente">›</button>
       <span class="illust-tag">Imagen ilustrativa</span>
     </div>
+    <div class="lightbox-counter" id="lightboxCounter" aria-live="polite"></div>
   </dialog>
 
   <script>
@@ -5397,7 +5437,7 @@
       var heroCapEl = document.getElementById("heroSlideCaption");
       var heroIdx = 0;
       var heroTimer = null;
-      var HERO_INTERVAL_MS = 4800;
+      var HERO_INTERVAL_MS = 5000;
 
       function preloadHeroImg(idx) {
         var target = heroImgs[(idx + heroImgs.length) % heroImgs.length];
@@ -5482,41 +5522,88 @@
         restartHeroTimer();
       }
 
-      // 3. Lightbox nativo <dialog>
+      // 3. Lightbox con navegación de los renders de cada unidad
       var dialog = document.getElementById("lightbox");
       var lbImg = document.getElementById("lightboxImg");
       var lbTitle = document.getElementById("lightboxTitle");
       var lbClose = document.getElementById("lightboxClose");
       var lbTag = dialog ? dialog.querySelector(".illust-tag") : null;
+      var lbPrev = document.getElementById("lightboxPrev");
+      var lbNext = document.getElementById("lightboxNext");
+      var lbCounter = document.getElementById("lightboxCounter");
+      var lbStage = document.getElementById("lightboxStage");
+      var lightboxItems = [];
+      var lightboxIndex = 0;
 
-      function openLightbox(src, title, alt, tagLabel) {
+      function showLightboxItem(index) {
+        if (!lightboxItems.length) return;
+        lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+        var item = lightboxItems[lightboxIndex];
+        lbImg.src = item.src;
+        lbImg.alt = item.alt || item.title || "";
+        lbTitle.textContent = item.title || "";
+        if (lbTag) lbTag.textContent = item.tag || "Imagen ilustrativa";
+        if (lbCounter) lbCounter.textContent = (lightboxIndex + 1) + " / " + lightboxItems.length;
+        var multiple = lightboxItems.length > 1;
+        if (lbPrev) lbPrev.hidden = !multiple;
+        if (lbNext) lbNext.hidden = !multiple;
+      }
+
+      function openLightbox(src, title, alt, tagLabel, items) {
         if (!dialog || typeof dialog.showModal !== "function") return;
-        lbImg.src = src;
-        lbImg.alt = alt || title;
-        lbTitle.textContent = title;
-        if (lbTag) lbTag.textContent = tagLabel || "Imagen ilustrativa";
+        lightboxItems = (items && items.length ? items : [{src:src, title:title, alt:alt, tag:tagLabel}]);
+        var index = lightboxItems.findIndex(function (item) { return item.src === src; });
+        showLightboxItem(index >= 0 ? index : 0);
         dialog.showModal();
       }
 
       if (dialog && typeof dialog.showModal === "function") {
         document.querySelectorAll(".gallery-trigger").forEach(function (trigger) {
           trigger.addEventListener("click", function () {
-            var src = trigger.getAttribute("data-lightbox-src");
-            var title = trigger.getAttribute("data-lightbox-title");
             var imgEl = trigger.querySelector("img");
-            openLightbox(src, title, imgEl ? imgEl.alt : title);
+            var group = trigger.getAttribute("data-lightbox-group");
+            var groupedItems = null;
+            if (group) {
+              groupedItems = Array.prototype.slice.call(
+                document.querySelectorAll('.gallery-trigger[data-lightbox-group="' + group + '"]')
+              ).map(function (item) {
+                var image = item.querySelector("img");
+                return {
+                  src: item.getAttribute("data-lightbox-src"),
+                  title: item.getAttribute("data-lightbox-title") || "",
+                  alt: image ? image.alt : "",
+                  tag: "Imagen ilustrativa"
+                };
+              });
+            }
+            openLightbox(
+              trigger.getAttribute("data-lightbox-src"),
+              trigger.getAttribute("data-lightbox-title"),
+              imgEl ? imgEl.alt : "",
+              null,
+              groupedItems
+            );
           });
         });
-
-        lbClose.addEventListener("click", function () {
-          dialog.close();
+        if (lbPrev) lbPrev.addEventListener("click", function () { showLightboxItem(lightboxIndex - 1); });
+        if (lbNext) lbNext.addEventListener("click", function () { showLightboxItem(lightboxIndex + 1); });
+        lbClose.addEventListener("click", function () { dialog.close(); });
+        dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+        dialog.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowLeft") { e.preventDefault(); showLightboxItem(lightboxIndex - 1); }
+          if (e.key === "ArrowRight") { e.preventDefault(); showLightboxItem(lightboxIndex + 1); }
         });
-
-        dialog.addEventListener("click", function (e) {
-          if (e.target === dialog) {
-            dialog.close();
-          }
-        });
+        var swipeStartX = null;
+        if (lbStage) {
+          lbStage.addEventListener("pointerdown", function (e) { swipeStartX = e.clientX; });
+          lbStage.addEventListener("pointerup", function (e) {
+            if (swipeStartX === null) return;
+            var dx = e.clientX - swipeStartX;
+            swipeStartX = null;
+            if (Math.abs(dx) > 45) showLightboxItem(lightboxIndex + (dx < 0 ? 1 : -1));
+          });
+          lbStage.addEventListener("pointercancel", function () { swipeStartX = null; });
+        }
       }
 
       // 4. Explorador interactivo por escenas + pantalla completa
@@ -5613,7 +5700,14 @@
 
       projectTabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
-          setProject(tab.getAttribute("data-select-project"), true);
+          var selectedProject = tab.getAttribute("data-select-project");
+          setProject(selectedProject, true);
+          var destination = projectPanels[selectedProject];
+          if (destination) {
+            window.setTimeout(function () {
+              destination.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 80);
+          }
         });
       });
 
@@ -5646,17 +5740,25 @@
         carrCards.forEach(function (card) {
           card.classList.toggle("is-selected", card.getAttribute("data-carr-card") === String(lotNum));
         });
-        if (carrSelectedLegend) {
-          carrSelectedLegend.innerHTML = "<strong>Lote " + lotNum + " seleccionado (Disponible · USD 150 / m²).</strong> Apto para PH con todos los servicios incluidos. Financiación propia, formas de pago a convenir. Consultanos por medidas y disponibilidad.";
+        var infoCard = document.getElementById("carrInfoCard");
+        if (infoCard) {
+          infoCard.classList.add("is-lot-selected");
+          infoCard.setAttribute("aria-label", "Precio y características del Lote " + lotNum);
         }
         if (carrMainWaBtn) {
           carrMainWaBtn.href = "https://wa.me/5492617735418?text=" + encodeURIComponent(
-            "Hola, vi la web de Perez Caffe Desarrollos y quiero confirmar medidas, valor (USD 150/m2) y formas de pago del Lote " + lotNum + " en el proyecto Carrodilla."
+            "Hola, quiero consultar medidas y valores disponibles del Lote " + lotNum + " del proyecto Carrodilla."
           );
         }
       }
 
       carrPolys.forEach(function (poly) {
+        poly.addEventListener("mouseenter", function () {
+          selectCarrodillaLot(poly.getAttribute("data-carr-lot"));
+        });
+        poly.addEventListener("focus", function () {
+          selectCarrodillaLot(poly.getAttribute("data-carr-lot"));
+        });
         poly.addEventListener("click", function () {
           var lot = poly.getAttribute("data-carr-lot");
           selectCarrodillaLot(lot);
@@ -5835,8 +5937,14 @@
           '</div>';
         tunPhotosMount.querySelectorAll("[data-tun-photo]").forEach(function (btn) {
           btn.addEventListener("click", function () {
-            var p = TUNUYAN_PHOTOS[parseInt(btn.getAttribute("data-tun-photo"), 10)];
-            if (p) openLightbox(p.src, "Tunuyán · " + p.label, p.alt, "Foto real");
+            var idx = parseInt(btn.getAttribute("data-tun-photo"), 10);
+            var p = TUNUYAN_PHOTOS[idx];
+            if (p) {
+              var tunItems = TUNUYAN_PHOTOS.map(function (photo) {
+                return { src: photo.src, title: "Tunuyán · " + photo.label, alt: photo.alt, tag: "Foto real" };
+              });
+              openLightbox(p.src, "Tunuyán · " + p.label, p.alt, "Foto real", tunItems);
+            }
           });
         });
       }
@@ -5971,9 +6079,6 @@
           renders: [
             { src: E2_BASE + "render-01-fachada-frente.webp", label: "Fachada principal proyectada", alt: "Render de planificación de fachada principal en piedra y grafito de dúplex Etapa 2" },
             { src: E2_BASE + "render-02-conjunto-cocheras.webp", label: "Conjunto y cocheras", alt: "Render de planificación del conjunto de dúplex Etapa 2 con pérgolas de cocheras" },
-            { src: E2_BASE + "render-03-detalle-ingreso.webp", label: "Detalle de ingreso en piedra", alt: "Render de detalle de puerta principal en madera y revestimiento de piedra en Etapa 2" },
-            { src: E2_BASE + "render-04-exterior-piedra.webp", label: "Volumetría exterior", alt: "Render exterior de volúmenes en piedra y hormigón de los dúplex Etapa 2" },
-            { src: E2_BASE + "render-05-vista-posterior.webp", label: "Vista exterior y pérgolas", alt: "Render exterior posterior de los dúplex Etapa 2" },
             { src: E2_BASE + "render-06-living-comedor.webp", label: "Living comedor integrado", alt: "Render interior de living comedor integrado con cocina en dúplex Etapa 2" },
             { src: E2_BASE + "render-07-estar-comedor.webp", label: "Estar principal", alt: "Render interior de estar comedor proyectado para Etapa 2" },
             { src: E2_BASE + "render-08-cocina.webp", label: "Cocina equipada", alt: "Render interior de cocina con muebles bajo mesada en madera y ventana apaisada" },
@@ -6204,7 +6309,10 @@
             if (!st || !st[kind] || !st[kind][idx]) return;
             var p = st[kind][idx];
             var tag = kind === "realPhotos" ? "Obra entregada · Foto real" : (kind === "obraPhotos" ? "Obra en construcción · Foto real" : "Imagen ilustrativa");
-            openLightbox(p.src, st.stage + " · " + p.label, p.alt, tag);
+            var historyItems = st[kind].map(function (photo) {
+              return { src: photo.src, title: st.stage + " · " + photo.label, alt: photo.alt, tag: tag };
+            });
+            openLightbox(p.src, st.stage + " · " + p.label, p.alt, tag, historyItems);
           });
         });
 
@@ -6403,7 +6511,10 @@
 
         drawerPhotosGrid.querySelectorAll(".drawer-photo-btn").forEach(function (b) {
           b.addEventListener("click", function () {
-            openLightbox(b.getAttribute("data-p-src"), u.title + " · " + u.stage, b.getAttribute("data-p-alt"));
+            var unitPhotoItems = (u.photos || []).map(function (photo) {
+              return { src: photo.src, alt: photo.alt, title: u.title + " · " + u.stage, tag: "Imagen ilustrativa" };
+            });
+            openLightbox(b.getAttribute("data-p-src"), u.title + " · " + u.stage, b.getAttribute("data-p-alt"), "Imagen ilustrativa", unitPhotoItems);
           });
         });
 
