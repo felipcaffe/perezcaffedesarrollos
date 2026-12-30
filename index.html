@@ -1856,18 +1856,40 @@
     }
 
     .hotspot-zone {
-      fill: rgba(184, 136, 72, 0.14);
-      stroke: rgba(250, 247, 242, 0.72);
+      fill: rgba(250, 247, 242, 0.10);
+      stroke: rgba(255, 255, 255, 0.96);
       stroke-width: 3;
+      vector-effect: non-scaling-stroke;
       cursor: pointer;
-      transition: fill 200ms var(--ease), stroke 200ms var(--ease);
+      pointer-events: all;
+      transition: fill 220ms var(--ease), stroke 220ms var(--ease), filter 220ms var(--ease), stroke-width 220ms var(--ease);
+    }
+
+    .availability-outline {
+      fill: rgba(255, 255, 255, 0.10);
+      stroke: rgba(255, 255, 255, 0.96);
+      stroke-width: 3;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none;
     }
 
     .hotspot-zone:hover,
-    .hotspot-zone:focus-visible {
-      fill: rgba(184, 136, 72, 0.34);
-      stroke: #FAF7F2;
+    .hotspot-zone:focus-visible,
+    .hotspot-zone:active {
+      fill: rgba(255, 255, 255, 0.20);
+      stroke: #FFFFFF;
+      stroke-width: 4;
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, .90)) drop-shadow(0 0 13px rgba(255, 255, 255, .48));
       outline: none;
+    }
+
+    @media (hover: none) {
+      .hotspot-zone:active,
+      .hotspot-zone:focus-visible {
+        fill: rgba(255, 255, 255, 0.22);
+        stroke: #FFFFFF;
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, .85));
+      }
     }
 
     .explorer-topbar {
@@ -2316,6 +2338,38 @@
       top: 8px;
       bottom: auto;
       right: 8px;
+    }
+
+    /* Identificación de la unidad disponible en su plano 2D */
+    .drawer-plan-box .media-frame { position: relative; }
+    .drawer-plan-highlight {
+      display: none;
+      position: absolute;
+      left: 5.2%;
+      top: 10.6%;
+      width: 48%;
+      height: 60%;
+      box-sizing: border-box;
+      border: clamp(5px, .7vw, 9px) solid #76BF36;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .drawer-plan-box.is-etapa-3-pa .drawer-plan-highlight,
+    .drawer-plan-box.is-etapa-4-pb-sur .drawer-plan-highlight,
+    .drawer-plan-box.is-etapa-4-pa-norte .drawer-plan-highlight { display: block; }
+    .drawer-plan-box.is-etapa-4-pb-sur .drawer-plan-highlight {
+      /* Departamento izquierdo: contorno ajustado al perímetro de la unidad */
+      left: 8.5%;
+      top: 1.5%;
+      width: 42.5%;
+      height: 96%;
+    }
+    .drawer-plan-box.is-etapa-4-pa-norte .drawer-plan-highlight {
+      /* Departamento derecho: contorno ajustado al perímetro de la unidad */
+      left: 46%;
+      top: 1.2%;
+      width: 43.5%;
+      height: 96.9%;
     }
 
     .drawer-plan-box img {
@@ -3757,6 +3811,35 @@
       width: 100%;
       object-fit: contain;
     }
+    .lightbox-plan-highlight {
+      display: none;
+      position: absolute;
+      left: 5.2%;
+      top: 10.6%;
+      width: 48%;
+      height: 60%;
+      box-sizing: border-box;
+      border: clamp(5px, .7vw, 9px) solid #76BF36;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .lightbox-stage.is-etapa-3-pa .lightbox-plan-highlight,
+    .lightbox-stage.is-etapa-4-pb-sur .lightbox-plan-highlight,
+    .lightbox-stage.is-etapa-4-pa-norte .lightbox-plan-highlight { display: block; }
+    .lightbox-stage.is-etapa-4-pb-sur .lightbox-plan-highlight {
+      /* Departamento izquierdo: mismo contorno que en la ficha */
+      left: 8.5%;
+      top: 1.5%;
+      width: 42.5%;
+      height: 96%;
+    }
+    .lightbox-stage.is-etapa-4-pa-norte .lightbox-plan-highlight {
+      /* Departamento derecho: mismo contorno que en la ficha */
+      left: 46%;
+      top: 1.2%;
+      width: 43.5%;
+      height: 96.9%;
+    }
 
     /* ================= MOTION (SUBTLE & RESPECTFUL) ================= */
     .reveal {
@@ -4255,6 +4338,179 @@
   .btn-share { padding-inline: 10px; }
 }
 
+
+
+/* Presentación general del proyecto Cervantes · Paso 1 */
+.cervantes-intro {
+  background: #f3eee6;
+  color: #292724;
+  padding: clamp(48px, 6vw, 88px) 0;
+}
+.cervantes-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+.cervantes-intro-copy { max-width: 610px; }
+.cervantes-intro-copy h2 {
+  margin: 12px 0 18px;
+  max-width: 570px;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(36px, 4.3vw, 58px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+.cervantes-intro-lead { margin: 0 0 13px; font-size: clamp(18px, 1.65vw, 21px); line-height: 1.5; }
+.cervantes-intro-text { margin: 0; max-width: 520px; color: #625e58; font-size: 15.5px; line-height: 1.7; }
+.cervantes-intro-cta {
+  display: inline-flex; align-items: center; gap: 16px; margin-top: 25px;
+  color: #292724; text-decoration: none; font-weight: 650;
+  border-bottom: 1px solid currentColor; padding: 0 0 8px;
+}
+.cervantes-intro-cta span { font-size: 20px; }
+.cervantes-intro-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 34px; padding-top: 20px; border-top: 1px solid rgba(41,39,36,.2); }
+.cervantes-intro-facts div { display: flex; flex-direction: column; gap: 4px; }
+.cervantes-intro-facts strong { font-size: 22px; line-height: 1.1; font-weight: 650; }
+.cervantes-intro-facts span { color: #68635d; font-size: 12px; line-height: 1.35; }
+.cervantes-intro-image { margin: 0; min-width: 0; }
+.cervantes-intro-image img { display: block; width: 100%; aspect-ratio: 1.35 / 1; object-fit: cover; object-position: center 48%; border-radius: 3px; }
+.cervantes-intro-image figcaption { margin-top: 9px; color: #777169; font-size: 11px; text-align: right; }
+@media (max-width: 767px) {
+  .cervantes-intro { padding: 42px 0 46px; }
+  .cervantes-intro-grid { grid-template-columns: 1fr; gap: 26px; }
+  .cervantes-intro-copy h2 { font-size: clamp(36px, 10vw, 46px); }
+  .cervantes-intro-image img { aspect-ratio: 1.18 / 1; }
+  .cervantes-intro-facts { margin-top: 26px; }
+}
+
+
+
+
+/* Paso 16 · Acercar presentación y unidades disponibles */
+.cervantes-intro {
+  padding-bottom: 34px;
+}
+#unidades.band {
+  padding-top: 30px;
+}
+@media (max-width: 767px) {
+  .cervantes-intro {
+    padding-bottom: 28px;
+  }
+  #unidades.band {
+    padding-top: 24px;
+  }
+}
+
+/* Paso 2 · Presentación comparativa de unidades disponibles */
+#unidades .units-intro {
+  margin: clamp(34px, 5vw, 58px) 0 22px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+#unidades .units-intro .eyebrow { margin-bottom: 9px; }
+#unidades .units-intro h3 {
+  margin: 0;
+  color: var(--graphite);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(30px, 3.6vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+#unidades .units-intro p {
+  max-width: 680px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+#unidades .units-grid { align-items: stretch; gap: clamp(18px, 2.4vw, 28px); }
+#unidades .unit-card { border-radius: 12px; box-shadow: 0 5px 22px rgba(35,31,26,.045); }
+#unidades .unit-card:hover { box-shadow: 0 12px 30px rgba(35,31,26,.10); }
+#unidades .unit-media { aspect-ratio: 16 / 9; background: var(--surface-warm); }
+/* Contornos blancos interactivos de las unidades disponibles */
+#unidades .unit-media .unit-availability-outline,
+#unidades .unit-media .unit-availability-svg polygon {
+  fill: rgba(255, 255, 255, .10);
+  stroke: rgba(255, 255, 255, .96);
+  stroke-width: 4;
+  vector-effect: non-scaling-stroke;
+  transition: fill 220ms var(--ease), stroke 220ms var(--ease), filter 220ms var(--ease), stroke-width 220ms var(--ease);
+}
+#unidades .unit-media .unit-availability-outline {
+  position: absolute;
+  z-index: 2;
+  left: 13.1%;
+  top: 23.3%;
+  width: 40.2%;
+  height: 31.0%;
+  border: 4px solid rgba(255,255,255,.96);
+  background: rgba(255,255,255,.10);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+#unidades .unit-media .unit-availability-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+#unidades .unit-media:hover .unit-availability-outline,
+#unidades .unit-media:focus-visible .unit-availability-outline,
+#unidades .unit-media:hover .unit-availability-svg polygon,
+#unidades .unit-media:focus-visible .unit-availability-svg polygon,
+#unidades .unit-media:active .unit-availability-outline,
+#unidades .unit-media:active .unit-availability-svg polygon {
+  fill: rgba(255,255,255,.20);
+  stroke: #FFFFFF;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.90)) drop-shadow(0 0 13px rgba(255,255,255,.48));
+}
+
+#unidades .unit-stage-badge { top: 14px; left: 14px; padding: 7px 12px; font-size: 11px; letter-spacing: .01em; }
+#unidades .unit-body { padding: 22px clamp(18px, 2.1vw, 27px) 24px; }
+#unidades .unit-title { font-size: clamp(23px, 2.4vw, 29px); }
+#unidades .unit-price-block { margin-top: 12px; padding-block: 13px; border-top: 0; border-bottom-color: var(--border); }
+#unidades .unit-price { font-size: clamp(32px, 3.5vw, 39px); }
+#unidades .unit-specs { gap: 9px; margin-top: 14px; }
+#unidades .spec-cell { padding: 11px 12px; }
+#unidades .spec-label { font-size: 11px; text-transform: uppercase; letter-spacing: .045em; }
+#unidades .spec-value { font-size: 14px; line-height: 1.35; }
+#unidades .unit-features { gap: 7px; margin-top: 15px; }
+#unidades .unit-features li { font-size: 12.5px; padding: 6px 9px; border-radius: 6px; }
+#unidades .unit-footer { padding-top: 20px; }
+#unidades .unit-footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+#unidades .unit-footer-grid .btn { min-height: 46px; font-size: 13px; }
+#unidades .btn-plan-open { background: transparent; }
+#unidades .units-footnote { margin-top: 24px; }
+@media (max-width: 479px) {
+  #unidades .unit-footer-grid { grid-template-columns: 1fr; }
+  #unidades .unit-body { padding: 19px 17px 21px; }
+  #unidades .unit-price { font-size: 34px; }
+}
+
+
+
+    /* Cervantes · tarjetas compactas para comparar unidades */
+    .units-grid { align-items: stretch; gap: 18px; }
+    .unit-card { border-radius: 12px; }
+    .unit-media { aspect-ratio: 16 / 8.5; }
+    .unit-body { padding: 16px 18px 18px; }
+    .unit-specs { margin-top: 10px; gap: 8px; }
+    .unit-features { margin-top: 11px; gap: 6px; }
+    .unit-features li { padding: 6px 9px; font-size: .82rem; }
+    .unit-price-block { margin-top: 5px; }
+    .unit-footer { margin-top: 14px; }
+    @media (min-width: 900px) {
+      .units-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    }
+    @media (max-width: 899px) {
+      .units-grid { grid-template-columns: 1fr; gap: 16px; }
+      .unit-media { aspect-ratio: 16 / 8; }
+    }
 </style>
 </head>
 <body>
@@ -4392,103 +4648,35 @@
     <!-- ================= PROYECTO 1: CERVANTES ================= -->
     <div id="proyecto-cervantes" class="project-panel" role="tabpanel" aria-labelledby="tab-cervantes">
 
+    <!-- ================= PRESENTACIÓN GENERAL CERVANTES ================= -->
+    <section class="cervantes-intro" aria-labelledby="cervantes-intro-title">
+      <div class="container cervantes-intro-grid">
+        <div class="cervantes-intro-copy reveal">
+          <p class="eyebrow">GODOY CRUZ · MENDOZA · CALLE CERVANTES</p>
+          <h2 id="cervantes-intro-title">Un proyecto para vivir y disfrutar.</h2>
+          <p class="cervantes-intro-lead">Cervantes reúne departamentos y dúplex de dos dormitorios, con cochera e ingreso privado en un desarrollo que crece por etapas.</p>
+          <p class="cervantes-intro-text">Las primeras etapas ya fueron construidas, entregadas y están habitadas. Hoy el proyecto continúa con nuevas unidades en desarrollo.</p>
+          <a class="cervantes-intro-cta" href="#unidades">Conocé el proyecto y sus unidades <span aria-hidden="true">↘</span></a>
+          <div class="cervantes-intro-facts" aria-label="Características del proyecto">
+            <div><strong>5</strong><span>departamentos</span></div>
+            <div><strong>1</strong><span>dúplex</span></div>
+            <div><strong>3</strong><span>etapas entregadas</span></div>
+          </div>
+        </div>
+        <figure class="cervantes-intro-image">
+          <img src="./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp" alt="Vista de la fachada de los departamentos de la Etapa 4 del Complejo Cervantes" width="1536" height="1024" loading="lazy" />
+          <figcaption>Complejo Cervantes · Imagen ilustrativa</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ================= 2. PROYECTO CERVANTES Y UNIDADES DISPONIBLES ================= -->
     <section id="unidades" class="band" aria-labelledby="units-title">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Godoy Cruz, Mendoza · Calle Cervantes</p>
-          <h2 id="units-title">Proyecto Cervantes</h2>
-          <ul class="section-points">
-            <li>Departamento 50 m²: 2 dormitorios y 1 baño con cochera (Etapa 3 con entrega <strong>Junio 2027</strong>)</li>
-            <li>Departamentos 65 m²: 2 dormitorios, 1 baño, terraza y cochera (Etapa 4 con entrega <strong>Diciembre 2027</strong>)</li>
-            <li>Dúplex 65 m²: 2 dormitorios, 1 baño y 1 toilette, terraza y cochera (Etapa 4 con entrega <strong>Diciembre 2027</strong>)</li>
-          </ul>
-        </div>
-
-        <!-- EXPLORADOR INTERACTIVO DE FACHADAS Y PLANOS -->
-        <div class="explorer-shell reveal" id="explorerShell">
-          <div class="explorer-stage" id="explorerStage">
-            <div class="explorer-topbar">
-              <div class="explorer-pill" aria-live="polite">
-                <span class="crumb-root">Proyecto Cervantes</span>
-                <span class="crumb-sep" aria-hidden="true">›</span>
-                <span class="crumb-cur" id="explorerCrumb">Etapa 3 · Finalizando obra</span>
-              </div>
-              <button class="explorer-fs-btn" type="button" id="explorerFsBtn" aria-label="Ver explorador en pantalla completa" title="Pantalla completa">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-              </button>
-            </div>
-
-            <!-- Escena 1: Etapa 3 Finalizando obra -->
-            <div class="explorer-scene is-active" data-scene="etapa-3">
-              <img class="explorer-img" src="./assets/proyectos/cervantes/etapa-3-fachada-frente.webp" alt="Vista interactiva de fachada Etapa 3 finalizando obra" width="1536" height="768" loading="lazy" />
-              <div class="explorer-scrim" aria-hidden="true"></div>
-              <svg class="explorer-svg" viewBox="0 0 1536 768" preserveAspectRatio="xMidYMid slice" aria-label="Zona interactiva Etapa 3 Planta Alta">
-                <polygon class="hotspot-zone" points="335,175 1280,175 1280,385 335,385" data-open-unit="etapa-3-pa" role="button" tabindex="0" aria-label="Abrir ficha Depto planta alta Etapa 3" />
-              </svg>
-              <button class="unit-pin" type="button" style="left: 48%; top: 38%;" data-open-unit="etapa-3-pa">
-                <span class="pin-dot" aria-hidden="true"></span>
-                <span>Planta Alta · Última</span>
-                <span class="pin-price">USD 70.000</span>
-              </button>
-              <span class="illust-tag">Imagen ilustrativa</span>
-            </div>
-
-            <!-- Escena 2: Etapa 4 Deptos (izquierda = Sur, derecha = Norte) -->
-            <div class="explorer-scene" data-scene="etapa-4-deptos">
-              <img class="explorer-img" src="./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp" alt="Vista interactiva de fachada de departamentos Etapa 4 al atardecer" width="1536" height="1024" loading="lazy" />
-              <div class="explorer-scrim" aria-hidden="true"></div>
-              <svg class="explorer-svg" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-label="Zonas interactivas Etapa 4 Departamentos">
-                <polygon class="hotspot-zone" points="180,468 715,468 715,728 180,762" data-open-unit="etapa-4-pb-sur" role="button" tabindex="0" aria-label="Abrir ficha Depto planta baja, lado sur" />
-                <polygon class="hotspot-zone" points="895,162 1225,222 1225,445 895,455" data-open-unit="etapa-4-pa-norte" role="button" tabindex="0" aria-label="Abrir ficha Depto planta alta, lado norte" />
-              </svg>
-              <button class="unit-pin" type="button" style="left: 30%; top: 61%;" data-open-unit="etapa-4-pb-sur">
-                <span class="pin-dot" aria-hidden="true"></span>
-                <span>PB Sur</span>
-                <span class="pin-price">USD 89.000</span>
-              </button>
-              <button class="unit-pin" type="button" style="left: 68%; top: 33%;" data-open-unit="etapa-4-pa-norte">
-                <span class="pin-dot" aria-hidden="true"></span>
-                <span>PA Norte</span>
-                <span class="pin-price">USD 83.000</span>
-              </button>
-              <span class="illust-tag">Imagen ilustrativa</span>
-            </div>
-
-            <!-- Escena 3: Etapa 4 Dúplex -->
-            <div class="explorer-scene" data-scene="etapa-4-duplex">
-              <img class="explorer-img" src="./assets/proyectos/cervantes/etapa-4-duplex-fachada.webp" alt="Vista interactiva de fachada de Dúplex individual Etapa 4" width="1536" height="1024" loading="lazy" />
-              <div class="explorer-scrim" aria-hidden="true"></div>
-              <svg class="explorer-svg" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-label="Zona interactiva Dúplex individual Etapa 4">
-                <polygon class="hotspot-zone" points="405,215 845,25 1210,165 1210,790 870,840 435,800" data-open-unit="etapa-4-duplex" role="button" tabindex="0" aria-label="Abrir ficha Dúplex individual Etapa 4" />
-              </svg>
-              <button class="unit-pin" type="button" style="left: 52%; top: 44%;" data-open-unit="etapa-4-duplex">
-                <span class="pin-dot" aria-hidden="true"></span>
-                <span>Dúplex individual</span>
-                <span class="pin-price">USD 98.000</span>
-              </button>
-              <span class="illust-tag">Imagen ilustrativa</span>
-            </div>
-
-            <div class="explorer-hint" id="explorerHint">
-              <span><strong>Tocá una unidad</strong> para abrir su plano 2D y ficha completa</span>
-            </div>
-          </div>
-
-          <div class="explorer-selector" role="tablist" aria-label="Elegir sector del complejo">
-            <button class="scene-tab" type="button" role="tab" aria-selected="true" data-scene-btn="etapa-3" data-crumb="Etapa 3 · Finalizando obra">
-              <span>Etapa 3</span>
-              <small>Finalizando · 1 disp.</small>
-            </button>
-            <button class="scene-tab" type="button" role="tab" aria-selected="false" data-scene-btn="etapa-4-deptos" data-crumb="Etapa 4 Deptos · En proceso">
-              <span>Etapa 4 Deptos</span>
-              <small>En proceso · 2 disp.</small>
-            </button>
-            <button class="scene-tab" type="button" role="tab" aria-selected="false" data-scene-btn="etapa-4-duplex" data-crumb="Etapa 4 Dúplex · En proceso">
-              <span>Etapa 4 Dúplex</span>
-              <small>En proceso · 1 disp.</small>
-            </button>
-          </div>
+        <div class="units-intro reveal">
+          <p class="eyebrow">UNIDADES DISPONIBLES</p>
+          <h3>Elegí la vivienda que mejor se adapta a vos.</h3>
+          <p>Compará las opciones de Cervantes: departamentos y dúplex con sus precios, superficies y fechas estimadas de entrega.</p>
         </div>
 
         <div class="units-grid">
@@ -4504,6 +4692,7 @@
                 height="768"
                 loading="lazy"
               />
+              <span class="unit-availability-outline" aria-hidden="true"></span>
               <span class="illust-tag">Imagen ilustrativa</span>
             </div>
             <div class="unit-body">
@@ -4537,7 +4726,7 @@
 
               <div class="unit-footer">
                 <div class="unit-footer-grid">
-                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-3-pa">Plano y ficha</button>
+                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-3-pa">Ver plano y ficha</button>
                   <a
                     class="btn btn-wa"
                     href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20Depto%20planta%20alta%20de%20Etapa%203%20(48%2C40%20m2%2C%20USD%2070.000)."
@@ -4557,12 +4746,13 @@
             <div class="media-frame unit-media" data-open-unit="etapa-4-pb-sur" role="button" tabindex="0" aria-label="Abrir ficha completa de esta unidad">
               <span class="unit-stage-badge">Etapa 4 · En proceso</span>
               <img
-                src="./assets/proyectos/cervantes/etapa-4-deptos-living.webp"
-                alt="Living comedor del departamento planta baja lado sur de la Etapa 4"
+                src="./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp"
+                alt="Fachada de Etapa 4 con el departamento de planta baja lado sur marcado"
                 width="1536"
                 height="1024"
                 loading="lazy"
               />
+              <svg class="unit-availability-svg" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon points="180,468 715,468 715,728 180,762" /></svg>
               <span class="illust-tag">Imagen ilustrativa</span>
             </div>
             <div class="unit-body">
@@ -4596,7 +4786,7 @@
 
               <div class="unit-footer">
                 <div class="unit-footer-grid">
-                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-4-pb-sur">Plano y ficha</button>
+                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-4-pb-sur">Ver plano y ficha</button>
                   <a
                     class="btn btn-wa"
                     href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20Depto%20planta%20baja%2C%20lado%20sur%20de%20Etapa%204%20(64%2C87%20m2%2C%20USD%2089.000)."
@@ -4622,6 +4812,7 @@
                 height="1024"
                 loading="lazy"
               />
+              <svg class="unit-availability-svg" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon points="895,162 1225,222 1225,445 895,455" /></svg>
               <span class="illust-tag">Imagen ilustrativa</span>
             </div>
             <div class="unit-body">
@@ -4655,7 +4846,7 @@
 
               <div class="unit-footer">
                 <div class="unit-footer-grid">
-                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-4-pa-norte">Plano y ficha</button>
+                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-4-pa-norte">Ver plano y ficha</button>
                   <a
                     class="btn btn-wa"
                     href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20Depto%20planta%20alta%2C%20lado%20norte%20de%20Etapa%204%20(64%2C87%20m2%2C%20USD%2083.000)."
@@ -4681,6 +4872,7 @@
                 height="1024"
                 loading="lazy"
               />
+              <svg class="unit-availability-svg" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon points="405,15 1085,15 1170,110 1375,210 1375,495 1105,495 1105,800 405,800 405,410" /></svg>
               <span class="illust-tag">Imagen ilustrativa</span>
             </div>
             <div class="unit-body">
@@ -4716,7 +4908,7 @@
 
               <div class="unit-footer">
                 <div class="unit-footer-grid">
-                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-4-duplex">Plano y ficha</button>
+                  <button class="btn btn-plan-open" type="button" data-open-unit="etapa-4-duplex">Ver plano y ficha</button>
                   <a
                     class="btn btn-wa"
                     href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20el%20D%C3%BAplex%20individual%20de%20Etapa%204%20(65%2C92%20m2%20cubiertos%2C%20USD%2098.000)."
@@ -4745,10 +4937,8 @@
     <section id="historial" class="band" aria-labelledby="history-title">
       <div class="container">
         <div class="section-head reveal">
-          <h2 id="history-title">Historial de etapas entregadas</h2>
-          <p>
-            El respaldo del complejo está construido en este mismo terreno: etapas ya terminadas y habitadas que muestran cómo trabajamos y cómo entregamos.
-          </p>
+          <h2 id="history-title">Obras entregadas</h2>
+          <p>Cada etapa terminada y habitada es una muestra concreta de nuestro compromiso, nuestra experiencia y la calidad de nuestro trabajo.</p>
         </div>
 
         <!-- Renderizado dinámicamente desde COMPLETED_STAGES para sumar nuevas etapas y fotos fácilmente -->
@@ -5422,6 +5612,7 @@
           <button class="drawer-plan-trigger" type="button" id="drawerPlanZoom">
             <div class="media-frame" style="background:#FFFFFF;">
               <img id="drawerPlanImg" src="" alt="" />
+              <span class="drawer-plan-highlight" aria-hidden="true"></span>
               <span class="illust-tag">Imagen ilustrativa</span>
             </div>
             <div class="drawer-plan-bar">
@@ -5468,6 +5659,7 @@
     <div class="lightbox-stage" id="lightboxStage">
       <button class="lightbox-nav lightbox-prev" type="button" id="lightboxPrev" aria-label="Render anterior">‹</button>
       <img id="lightboxImg" src="" alt="" draggable="false" />
+      <span class="lightbox-plan-highlight" aria-hidden="true"></span>
       <button class="lightbox-nav lightbox-next" type="button" id="lightboxNext" aria-label="Render siguiente">›</button>
       <span class="illust-tag">Imagen ilustrativa</span>
     </div>
@@ -5670,6 +5862,9 @@
           }, { passive: true });
         }
         lbClose.addEventListener("click", function () { dialog.close(); });
+        dialog.addEventListener("close", function () {
+          if (lbStage) lbStage.classList.remove("is-etapa-3-pa", "is-etapa-4-pb-sur", "is-etapa-4-pa-norte");
+        });
         dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
         dialog.addEventListener("keydown", function (e) {
           if (e.key === "ArrowLeft") { e.preventDefault(); showLightboxItem(lightboxIndex - 1); }
@@ -6485,9 +6680,9 @@
           plan: CERV_BASE + "plano-etapa-4-pa.webp",
           planCaption: "Planta alta · Etapa 4 (64,87 m² propios)",
           photos: [
-            { src: CERV_BASE + "etapa-4-deptos-fachada-atardecer.webp", alt: "Fachada departamentos Etapa 4 al atardecer" },
-            { src: CERV_BASE + "etapa-4-deptos-living.webp", alt: "Living comedor Etapa 4" },
-            { src: CERV_BASE + "etapa-4-deptos-cocina.webp", alt: "Cocina equipada Etapa 4" }
+            { src: CERV_BASE + "etapa-4-deptos-living.webp", alt: "Living comedor departamento Etapa 4" },
+            { src: CERV_BASE + "etapa-4-deptos-cocina.webp", alt: "Cocina equipada Etapa 4" },
+            { src: CERV_BASE + "etapa-4-deptos-dormitorio.webp", alt: "Dormitorio con placard Etapa 4" }
           ],
           features: [
             { text: "Balcón", hi: true },
@@ -6585,6 +6780,12 @@
 
         drawerPlanImg.src = u.plan;
         drawerPlanImg.alt = "Plano de arquitectura de " + u.title;
+        var drawerPlanBox = drawerPlanImg.closest(".drawer-plan-box");
+        if (drawerPlanBox) {
+          ["is-etapa-3-pa", "is-etapa-4-pb-sur", "is-etapa-4-pa-norte"].forEach(function (cls) {
+            drawerPlanBox.classList.toggle(cls, cls === "is-" + unitId);
+          });
+        }
         drawerPlanCaption.textContent = u.planCaption;
 
         drawerPhotosGrid.innerHTML = u.photos.map(function (p) {
@@ -6660,6 +6861,11 @@
         drawerPlanZoom.addEventListener("click", function () {
           if (!currentUnitId || !UNITS[currentUnitId]) return;
           var u = UNITS[currentUnitId];
+          if (lbStage) {
+            ["is-etapa-3-pa", "is-etapa-4-pb-sur", "is-etapa-4-pa-norte"].forEach(function (cls) {
+              lbStage.classList.toggle(cls, cls === "is-" + currentUnitId);
+            });
+          }
           openLightbox(u.plan, u.planCaption, "Plano de arquitectura de " + u.title);
         });
       }
