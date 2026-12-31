@@ -4511,6 +4511,786 @@
       .units-grid { grid-template-columns: 1fr; gap: 16px; }
       .unit-media { aspect-ratio: 16 / 8; }
     }
+
+
+/* Adaptación exclusiva para móviles · Portada inmersiva de Cervantes.
+   En escritorio se conserva íntegra la composición original. */
+@media (max-width: 767px) {
+  .cervantes-intro {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100svh - var(--header-h, 72px));
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    color: #fffdf9;
+    background: #292724;
+  }
+  .cervantes-intro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg,
+      rgba(20, 20, 20, .16) 0%,
+      rgba(20, 20, 20, .12) 34%,
+      rgba(20, 20, 20, .58) 68%,
+      rgba(20, 20, 20, .82) 100%);
+  }
+  .cervantes-intro-grid {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    height: calc(100svh - var(--header-h, 72px));
+    min-height: calc(100svh - var(--header-h, 72px));
+    gap: 0;
+    padding: clamp(30px, 5vh, 48px) 25px calc(24px + env(safe-area-inset-bottom));
+  }
+  .cervantes-intro-image {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .cervantes-intro-image {
+    overflow: hidden;
+    background-image: url("./assets/proyectos/cervantes/etapa-4-deptos-fachada-atardecer.webp");
+    background-size: cover;
+    background-position: center;
+  }
+  .cervantes-intro-image img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 0;
+  }
+  .cervantes-intro-image figcaption { display: none; }
+  .cervantes-intro-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+  }
+  .cervantes-intro-copy > .eyebrow,
+  .cervantes-intro-text { display: none; }
+  .cervantes-intro-copy h2,
+  .cervantes-intro-lead { flex: 0 0 auto; }
+  .cervantes-intro-cta {
+    margin-top: auto;
+    flex: 0 0 auto;
+  }
+  .cervantes-intro-facts {
+    flex: 0 0 auto;
+    margin-top: 18px;
+  }
+  .cervantes-intro-copy h2 {
+    max-width: 540px;
+    margin: 0 0 12px;
+    color: #fffdf9;
+    font-size: clamp(35px, 9.5vw, 46px);
+    line-height: 1;
+    letter-spacing: -.035em;
+    text-shadow: 0 2px 22px rgba(0,0,0,.35);
+  }
+  .cervantes-intro-lead {
+    display: block;
+    max-width: 520px;
+    margin: 0 0 18px;
+    color: rgba(255,253,249,.94);
+    font-size: clamp(13px, 3.7vw, 15px);
+    line-height: 1.42;
+    text-shadow: 0 1px 12px rgba(0,0,0,.55);
+  }
+  .cervantes-intro-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 58px;
+    /* Anclar el botón y las cifras al borde inferior de la portada móvil. */
+    margin: auto 0 0;
+    padding: 0 20px;
+    border: 1px solid rgba(255,253,249,.7);
+    border-radius: 999px;
+    color: #fffdf9;
+    background: rgba(255,255,255,.17);
+    box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: 16px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .cervantes-intro-cta span { font-size: 25px; line-height: 1; }
+  .cervantes-intro-facts {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,253,249,.48);
+  }
+  .cervantes-intro-facts div { gap: 5px; }
+  .cervantes-intro-facts strong {
+    color: #fffdf9;
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1;
+  }
+  .cervantes-intro-facts span {
+    color: rgba(255,253,249,.88);
+    font-size: 12px;
+    line-height: 1.25;
+  }
+}
+
+@media (max-width: 380px) {
+  .cervantes-intro-grid { padding-left: 21px; padding-right: 21px; }
+  .cervantes-intro-copy h2 { font-size: 39px; }
+  .cervantes-intro-facts span { font-size: 11px; }
+}
+
+
+
+/* Portada inmersiva Carrodilla · solo móvil; escritorio conserva su composición. */
+.carrodilla-intro { display: none; }
+@media (max-width: 767px) {
+  .carrodilla-intro {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: calc(100svh - var(--header-h, 72px));
+    padding: 0;
+    overflow: hidden;
+    color: #fffdf9;
+    background: #292724;
+  }
+  .carrodilla-intro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(20,20,20,.20) 0%, rgba(20,20,20,.10) 34%, rgba(20,20,20,.48) 68%, rgba(20,20,20,.82) 100%);
+  }
+  .carrodilla-intro-grid {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    height: calc(100svh - var(--header-h, 72px));
+    min-height: calc(100svh - var(--header-h, 72px));
+    gap: 0;
+    padding: clamp(30px, 5vh, 48px) 25px calc(24px + env(safe-area-inset-bottom));
+  }
+  .carrodilla-intro-image {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #292724;
+  }
+  .carrodilla-intro-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 0;
+  }
+  .carrodilla-intro-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+  }
+  .carrodilla-intro-lead-desktop,
+  .carrodilla-intro-text { display: none; }
+  .carrodilla-intro-lead-mobile { display: block; }
+  .carrodilla-intro-copy h2 {
+    max-width: 540px;
+    margin: 0 0 12px;
+    color: #fffdf9;
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(35px, 9.5vw, 46px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -.035em;
+    text-shadow: 0 2px 22px rgba(0,0,0,.35);
+  }
+  .carrodilla-intro-lead {
+    max-width: 520px;
+    margin: 0;
+    color: rgba(255,253,249,.94);
+    font-size: clamp(13px, 3.7vw, 15px);
+    line-height: 1.42;
+    text-shadow: 0 1px 12px rgba(0,0,0,.55);
+  }
+  .carrodilla-intro-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 58px;
+    margin: auto 0 0;
+    padding: 0 20px;
+    border: 1px solid rgba(255,253,249,.7);
+    border-radius: 999px;
+    color: #fffdf9;
+    background: rgba(255,255,255,.17);
+    box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: 16px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .carrodilla-intro-cta span { font-size: 25px; line-height: 1; }
+  .carrodilla-intro-facts {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,253,249,.48);
+  }
+  .carrodilla-intro-facts div { display: flex; flex-direction: column; gap: 5px; }
+  .carrodilla-intro-facts strong { color: #fffdf9; font-size: clamp(25px, 7vw, 32px); line-height: 1; }
+  .carrodilla-intro-facts span { color: rgba(255,253,249,.88); font-size: 12px; line-height: 1.25; }
+}
+@media (max-width: 380px) {
+  .carrodilla-intro-grid { padding-left: 21px; padding-right: 21px; }
+  .carrodilla-intro-copy h2 { font-size: 39px; }
+  .carrodilla-intro-facts span { font-size: 11px; }
+}
+
+
+
+/* Presentación general Carrodilla en escritorio: composición equivalente a Cervantes. */
+@media (min-width: 768px) {
+  .carrodilla-intro {
+    display: block;
+    background: #f3eee6;
+    color: #292724;
+    padding: clamp(48px, 6vw, 88px) 0;
+  }
+  .carrodilla-intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 72px);
+  }
+  .carrodilla-intro-copy { display: block; max-width: 610px; }
+  .carrodilla-intro-copy .eyebrow { margin-bottom: 0; }
+  .carrodilla-intro-copy h2 {
+    max-width: 570px;
+    margin: 12px 0 18px;
+    color: #292724;
+    font-family: var(--font-display, Georgia, serif);
+    font-size: clamp(36px, 4.3vw, 58px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -.035em;
+  }
+  .carrodilla-intro-lead-mobile { display: none; }
+  .carrodilla-intro-lead-desktop { display: block; }
+  .carrodilla-intro-lead {
+    max-width: 610px;
+    margin: 0 0 13px;
+    color: #292724;
+    font-size: clamp(18px, 1.65vw, 21px);
+    line-height: 1.5;
+  }
+  .carrodilla-intro-text {
+    max-width: 520px;
+    margin: 0;
+    color: #625e58;
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+  .carrodilla-intro-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    width: auto;
+    min-height: 0;
+    margin: 25px 0 0;
+    padding: 0 0 8px;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    color: #292724;
+    background: transparent;
+    box-shadow: none;
+    font-size: 16px;
+    font-weight: 650;
+    text-decoration: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .carrodilla-intro-cta span { font-size: 20px; }
+  .carrodilla-intro-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(41,39,36,.2);
+  }
+  .carrodilla-intro-facts div { display: flex; flex-direction: column; gap: 4px; }
+  .carrodilla-intro-facts strong { color: #292724; font-size: 22px; line-height: 1.1; font-weight: 650; }
+  .carrodilla-intro-facts span { color: #68635d; font-size: 12px; line-height: 1.35; }
+  .carrodilla-intro-image { display: block; margin: 0; min-width: 0; }
+  .carrodilla-intro-image img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.35 / 1;
+    object-fit: cover;
+    object-position: center 48%;
+    border-radius: 3px;
+  }
+  .carrodilla-intro-image figcaption { margin-top: 9px; color: #777169; font-size: 11px; text-align: right; }
+  #proyecto-carrodilla .carrodilla-units-intro-desktop { display: none; }
+}
+
+/* Unidades disponibles Carrodilla: misma jerarquía tipográfica que Cervantes. */
+#proyecto-carrodilla #carrodilla-comercial .carrodilla-units-intro {
+  margin: clamp(34px, 5vw, 58px) 0 22px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+#proyecto-carrodilla #carrodilla-comercial .carrodilla-units-intro .eyebrow { margin-bottom: 9px; }
+#proyecto-carrodilla #carrodilla-comercial .carrodilla-units-intro h3 {
+  max-width: 680px;
+  margin: 0;
+  color: var(--graphite);
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(30px, 3.6vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+#proyecto-carrodilla #carrodilla-comercial .carrodilla-units-intro p:last-child {
+  max-width: 680px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+
+
+/* Ajuste de verificación: Carrodilla replica literalmente la escala tipográfica de Cervantes */
+#proyecto-carrodilla #carrodilla-comercial .carrodilla-units-intro {
+  margin: clamp(34px, 5vw, 58px) 0 22px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+#proyecto-carrodilla #carrodilla-comercial .carrodilla-units-intro .eyebrow {
+  display: inline-block;
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+#proyecto-carrodilla #carrodilla-comercial .carrodilla-units-intro h3 {
+  max-width: 680px;
+  margin: 0;
+  color: var(--graphite);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.6vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: normal;
+}
+#proyecto-carrodilla #carrodilla-comercial .carrodilla-units-intro p:last-child {
+  max-width: 680px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: normal;
+}
+
+
+    /* Carrodilla: fichas construidas con el mismo componente y escala que Cervantes. */
+    .carrodilla-units-grid { align-items: stretch; }
+    .carrodilla-units-grid .unit-card { min-width: 0; }
+    .carr-card-renders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 14px; }
+    .carr-card-renders button { display: block; min-width: 0; padding: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-warm); cursor: pointer; }
+    .carr-card-renders img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    #carrodilla-comercial .unit-media img { object-fit: cover; }
+    #carrodilla-comercial .unit-card:nth-child(2) .unit-media img { object-fit: contain; background: #fff; }
+    @media (max-width: 819px) { .carrodilla-units-grid { grid-template-columns: 1fr; } }
+
+    /* Carrodilla: ajuste sutil de escala para una presencia más liviana. */
+    #proyecto-carrodilla .carrodilla-units-grid {
+      max-width: 1320px;
+      margin-left: auto;
+      margin-right: auto;
+      gap: 22px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-media {
+      aspect-ratio: 16 / 8.8;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-body {
+      padding: 20px 22px 22px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-title {
+      font-size: clamp(24px, 2.5vw, 29px);
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-price {
+      font-size: clamp(32px, 3.5vw, 38px);
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-price-block {
+      margin-top: 12px;
+      padding-block: 12px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-specs {
+      gap: 10px;
+      margin-top: 14px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .spec-cell {
+      padding: 9px 11px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-features {
+      margin-top: 14px;
+      gap: 7px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-features li {
+      font-size: 13px;
+      padding: 5px 9px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-footer {
+      padding-top: 18px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .carr-card-renders {
+      gap: 6px;
+      margin-top: 12px;
+    }
+    @media (max-width: 819px) {
+      #proyecto-carrodilla .carrodilla-units-grid {
+        max-width: 680px;
+        gap: 18px;
+      }
+      #proyecto-carrodilla .carrodilla-units-grid .unit-body {
+        padding: 18px 18px 20px;
+      }
+    }
+
+
+    /* Carrodilla v5: reducir un paso más la escala sin alterar el modelo. */
+    #proyecto-carrodilla .carrodilla-units-grid {
+      max-width: 1160px;
+      gap: 18px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-media {
+      aspect-ratio: 16 / 8.4;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-body {
+      padding: 16px 18px 18px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-title {
+      font-size: clamp(22px, 2.2vw, 26px);
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-price {
+      font-size: clamp(29px, 3.1vw, 34px);
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-price-block {
+      margin-top: 9px;
+      padding-block: 9px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-specs {
+      gap: 8px;
+      margin-top: 11px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .spec-cell {
+      padding: 8px 10px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-features {
+      margin-top: 11px;
+      gap: 6px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-features li {
+      font-size: 12.5px;
+      padding: 5px 8px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .unit-footer {
+      padding-top: 14px;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid .carr-card-renders {
+      gap: 5px;
+      margin-top: 10px;
+    }
+    @media (max-width: 819px) {
+      #proyecto-carrodilla .carrodilla-units-grid {
+        max-width: 620px;
+        gap: 16px;
+      }
+      #proyecto-carrodilla .carrodilla-units-grid .unit-body {
+        padding: 15px 16px 17px;
+      }
+      #proyecto-carrodilla .carrodilla-units-grid .unit-title {
+        font-size: 24px;
+      }
+      #proyecto-carrodilla .carrodilla-units-grid .unit-price {
+        font-size: 32px;
+      }
+    }
+\n
+    /* La ficha de locales conserva solo el botón de consulta. */
+    #proyecto-carrodilla #carrodilla-comercial .carrodilla-units-grid > .unit-card:first-child .unit-footer-grid {
+      grid-template-columns: 1fr;
+    }
+\n
+    /* La galería de renders se abre desde el botón "Ver fotos". */
+    #proyecto-carrodilla .carr-gallery-hidden {
+      display: none !important;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid > .unit-card:nth-child(2) .unit-footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+
+    #proyecto-carrodilla .carr-gallery-lightbox-items {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      overflow: hidden !important;
+    }
+\n
+    /* Botón "Ver fotos": estilo delicado en tono beige topo, como el modelo aprobado. */
+    #proyecto-carrodilla .carrodilla-units-grid > .unit-card:nth-child(2) .unit-footer-grid .btn-plan-open {
+      border: 2px solid #BFB19F !important;
+      background: var(--surface, #FFFDF9) !important;
+      color: var(--graphite, #303038) !important;
+      box-shadow: none !important;
+    }
+    #proyecto-carrodilla .carrodilla-units-grid > .unit-card:nth-child(2) .unit-footer-grid .btn-plan-open:hover {
+      background: var(--surface-warm, #F2ECE2) !important;
+      border-color: #BFB19F !important;
+    }
+\n
+    /* Carrodilla · ficha de lotes presentada como plano completo con leyenda */
+    #proyecto-carrodilla .carrodilla-plan-card {
+      grid-column: 1 / -1;
+      background: var(--surface, #fffdf9);
+      overflow: hidden;
+    }
+    #proyecto-carrodilla .carrodilla-plan-image {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      background: #fff;
+      cursor: zoom-in;
+      line-height: 0;
+    }
+    #proyecto-carrodilla .carrodilla-plan-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: contain;
+    }
+    #proyecto-carrodilla .carrodilla-plan-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 26px;
+      padding: 18px 22px 10px;
+      border-top: 1px solid var(--border, #e5dbce);
+      color: var(--graphite, #303038);
+      font-size: clamp(13px, 1.55vw, 17px);
+      line-height: 1.45;
+    }
+    #proyecto-carrodilla .carrodilla-plan-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    #proyecto-carrodilla .carrodilla-plan-legend-item strong {
+      font-weight: 600;
+    }
+    #proyecto-carrodilla .carrodilla-plan-swatch {
+      display: inline-block;
+      flex: 0 0 17px;
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      border: 2px solid;
+    }
+    #proyecto-carrodilla .carrodilla-plan-swatch.is-available {
+      background: #d7eadc;
+      border-color: #16834b;
+    }
+    #proyecto-carrodilla .carrodilla-plan-swatch.is-commercial {
+      background: #f0e2c9;
+      border-color: #a87532;
+    }
+    #proyecto-carrodilla .carrodilla-plan-swatch.is-sold {
+      background: #dedee2;
+      border-color: #777780;
+      border-style: dashed;
+    }
+    #proyecto-carrodilla .carrodilla-plan-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      padding: 12px 16px 14px;
+      border-top: 1px solid var(--border, #e5dbce);
+    }
+    #proyecto-carrodilla .carrodilla-plan-info-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      padding: 9px 10px;
+      border: 1px solid #dfd3c5;
+      border-radius: 10px;
+      background: #fbf9f5;
+      color: var(--graphite, #303038);
+    }
+    #proyecto-carrodilla .carrodilla-plan-info-label {
+      color: #817b82;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.035em;
+    }
+    #proyecto-carrodilla .carrodilla-plan-info-value {
+      color: var(--graphite, #303038);
+      font-size: clamp(0.82rem, 1.15vw, 0.98rem);
+      font-weight: 550;
+      line-height: 1.24;
+    }
+    #proyecto-carrodilla .carrodilla-plan-info-detail {
+      color: #817b82;
+      font-size: 0.74rem;
+      line-height: 1.2;
+    }
+    #proyecto-carrodilla .carrodilla-financing-note {
+      margin: 14px auto 0;
+      max-width: 860px;
+      padding: 13px 18px;
+      border: 1px solid #dfd3c5;
+      border-radius: 12px;
+      background: #fbf9f5;
+      text-align: center;
+    }
+    #proyecto-carrodilla .carrodilla-financing-title {
+      display: block;
+      margin: 0 0 3px;
+      color: var(--graphite, #303038);
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    #proyecto-carrodilla .carrodilla-financing-text {
+      margin: 0;
+      color: #817b82;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    @media (max-width: 760px) {
+      #proyecto-carrodilla .carrodilla-financing-note {
+        margin: 10px 13px 0;
+        padding: 10px 12px;
+        border-radius: 10px;
+      }
+      #proyecto-carrodilla .carrodilla-financing-title {
+        font-size: 0.78rem;
+      }
+      #proyecto-carrodilla .carrodilla-financing-text {
+        font-size: 0.72rem;
+      }
+    }
+    @media (max-width: 760px) {
+      #proyecto-carrodilla .carrodilla-plan-info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        padding: 12px 13px 15px;
+      }
+      #proyecto-carrodilla .carrodilla-plan-info-card {
+        padding: 9px 10px;
+        border-radius: 10px;
+      }
+      #proyecto-carrodilla .carrodilla-plan-info-label {
+        font-size: 0.62rem;
+      }
+      #proyecto-carrodilla .carrodilla-plan-info-value {
+        font-size: 0.88rem;
+      }
+      #proyecto-carrodilla .carrodilla-plan-info-detail {
+        font-size: 0.76rem;
+      }
+    }
+    @media (max-width: 420px) {
+      #proyecto-carrodilla .carrodilla-plan-info-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        padding: 10px 9px 12px;
+      }
+      #proyecto-carrodilla .carrodilla-plan-info-card {
+        min-width: 0;
+        padding: 8px 7px;
+        border-radius: 9px;
+        gap: 3px;
+      }
+      #proyecto-carrodilla .carrodilla-plan-info-label {
+        font-size: 0.55rem;
+        letter-spacing: 0.025em;
+      }
+      #proyecto-carrodilla .carrodilla-plan-info-value {
+        font-size: 0.72rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+      #proyecto-carrodilla .carrodilla-plan-info-detail {
+        font-size: 0.65rem;
+      }
+    }
+    @media (max-width: 640px) {
+      #proyecto-carrodilla .carrodilla-plan-legend {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+        padding: 15px 16px 10px;
+      }
+    }
+
 </style>
 </head>
 <body>
@@ -4656,9 +5436,9 @@
           <h2 id="cervantes-intro-title">Un proyecto para vivir y disfrutar.</h2>
           <p class="cervantes-intro-lead">Cervantes reúne departamentos y dúplex de dos dormitorios, con cochera e ingreso privado en un desarrollo que crece por etapas.</p>
           <p class="cervantes-intro-text">Las primeras etapas ya fueron construidas, entregadas y están habitadas. Hoy el proyecto continúa con nuevas unidades en desarrollo.</p>
-          <a class="cervantes-intro-cta" href="#unidades">Conocé el proyecto y sus unidades <span aria-hidden="true">↘</span></a>
+          <a class="cervantes-intro-cta" href="#unidades">Unidades disponibles <span aria-hidden="true">→</span></a>
           <div class="cervantes-intro-facts" aria-label="Características del proyecto">
-            <div><strong>5</strong><span>departamentos</span></div>
+            <div><strong>3</strong><span>departamentos</span></div>
             <div><strong>1</strong><span>dúplex</span></div>
             <div><strong>3</strong><span>etapas entregadas</span></div>
           </div>
@@ -5001,182 +5781,115 @@
     <!-- ================= PROYECTO 2: CARRODILLA ================= -->
     <div id="proyecto-carrodilla" class="project-panel" role="tabpanel" aria-labelledby="tab-carrodilla" hidden>
 
-      <!-- PARTE 1: FRENTE COMERCIAL A LA CALLE (LOTES 1 Y 11) -->
-      <section class="band" id="carrodilla-comercial" aria-labelledby="carrodilla-title">
-        <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">Las Tortugas, Godoy Cruz · Calle Carrodilla</p>
-            <h2 id="carrodilla-title">Proyecto Carrodilla</h2>
-            <p>
-              Desarrollo inmobiliario sobre calle La Carrodilla (entre Javier Morales y Julio A. Roca), Godoy Cruz.
-            </p>
-            <ul class="section-points">
-              <li>6 locales comerciales de <strong>80 m²</strong> al frente hacia calle La Carrodilla.</li>
-              <li>Callejón con acceso privado: terrenos desde <strong>200 m²</strong> hasta <strong>620 m²</strong>, aptos para PH con todos los servicios incluidos (agua, luz, cloaca, gas en red).</li>
-            </ul>
-            <p><strong>FINANCIACIÓN PROPIA, FORMAS DE PAGO A CONVENIR</strong></p>
-          </div>
-
-          <article class="carr-commercial-card">
-            <button
-              class="carr-commercial-trigger gallery-trigger"
-              type="button"
-              data-lightbox-src="./assets/proyectos/carrodilla/frente-locales-comerciales.webp"
-              data-lightbox-title="Frente de locales comerciales hacia calle Carrodilla (Lotes 1 y 11)"
-            >
-              <div class="media-frame carr-commercial-media">
-                <img
-                  src="./assets/proyectos/carrodilla/frente-locales-comerciales.webp"
-                  alt="Render del frente de locales comerciales sobre calle Carrodilla ocupando los lotes 1 y 11 con estacionamiento frontal y portón central de acceso"
-                  width="1536"
-                  height="726"
-                  loading="lazy"
-                />
-                <span class="illust-tag">Imagen ilustrativa</span>
-              </div>
-            </button>
-
-            <div class="carr-commercial-body">
-              <div class="carr-commercial-copy">
-                <span class="carr-sector-tag">Parte 01 · Frente hacia calle Carrodilla</span>
-                <h3>Locales comerciales</h3>
-                <p>
-                  En el frente del complejo se ubican 6 locales de <strong>80 m²</strong>, divididos cada uno en dos plantas por una escalera interna. Cada local cuenta con baño, cocina, vidrieras en doble altura, excelente visibilidad y estacionamiento para clientes.
-                </p>
-              </div>
-
-              <div class="carr-consult-box">
-                <p class="carr-consult-legend">
-                  <strong>Sector comercial frontal.</strong> Consultanos por valores y disponibilidad.
-                </p>
-                <a
-                  class="btn btn-wa btn-wa-consult"
-                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20los%20locales%20comerciales%20(Lotes%201%20y%2011)%20en%20Carrodilla."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-                  Consultar por los locales
-                </a>
-              </div>
+      <!-- Presentación general de Carrodilla: escritorio con la misma composición editorial de Cervantes; móvil conserva su portada inmersiva. -->
+      <section class="carrodilla-intro" aria-labelledby="carrodilla-intro-title">
+        <div class="container carrodilla-intro-grid">
+          <div class="carrodilla-intro-copy">
+            <p class="eyebrow">GODOY CRUZ · MENDOZA · CALLE CARRODILLA</p>
+            <h2 id="carrodilla-intro-title">Un proyecto comercial y de viviendas</h2>
+            <p class="carrodilla-intro-lead carrodilla-intro-lead-mobile">Desarrollo inmobiliario con locales comerciales y terrenos de 200 m² a 600 m² disponibles.</p>
+            <p class="carrodilla-intro-lead carrodilla-intro-lead-desktop">Locales comerciales para tu negocio y terrenos listos para construir.</p>
+            <p class="carrodilla-intro-text">Compará las opciones de Carrodilla, con locales comerciales de 80 m² al frente del proyecto, y que a través de un portón privado ingresás a la zona residencial.</p>
+            <a class="carrodilla-intro-cta" href="#carrodilla-comercial">Unidades disponibles <span aria-hidden="true">→</span></a>
+            <div class="carrodilla-intro-facts" aria-label="Unidades disponibles en Carrodilla">
+              <div><strong>6</strong><span>locales comerciales</span></div>
+              <div><strong>8</strong><span>terrenos</span></div>
             </div>
-          </article>
+          </div>
+          <figure class="carrodilla-intro-image">
+            <img src="./assets/proyectos/carrodilla/conjunto-render-03.webp" alt="Vista del desarrollo comercial y residencial proyectado en Carrodilla" width="1536" height="890" loading="lazy" />
+            <figcaption>Proyecto Carrodilla · Imagen ilustrativa</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- PARTE 2: LOTES HABITACIONALES A LA VENTA (LOTES 3 AL 10) + RENDERS + PLANO -->
-      <section class="band band-warm" id="carrodilla-lotes" aria-labelledby="carr-lots-title">
+      <!-- PARTE 1: FRENTE COMERCIAL A LA CALLE (LOTES 1 Y 11) -->
+      <section class="band" id="carrodilla-comercial" aria-labelledby="carrodilla-title">
         <div class="container">
-          <div class="section-head">
-            <span class="carr-sector-tag">Parte 02 · Interior del conjunto habitacional</span>
-            <h2 id="carr-lots-title">Lotes en Venta</h2>
-            <p>
-              Hacia el interior del complejo, con entrada privada por portón eléctrico, se encuentran los lotes aptos para PH con todos los servicios incluidos (agua, luz, cloaca y gas en red).
-            </p>
-            <p><strong>FINANCIACIÓN PROPIA, FORMAS DE PAGO A CONVENIR</strong></p>
+          <div class="units-intro reveal carrodilla-units-intro">
+            <p class="eyebrow">UNIDADES DISPONIBLES</p>
+            <h3 id="carrodilla-title">Elegí las opciones que tenemos para vos.</h3>
+            <p>Compará las opciones de locales comerciales y terrenos disponibles en Carrodilla.</p>
           </div>
 
-          <!-- Renders del conjunto interior -->
-          <div class="carr-renders-grid">
-            <figure class="gallery-item">
-              <button class="gallery-trigger" type="button" data-lightbox-group="carrodilla-conjunto" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-01.webp" data-lightbox-title="Callejón interno arbolado e ingreso · Proyecto Carrodilla">
-                <div class="media-frame">
-                  <img src="./assets/proyectos/carrodilla/conjunto-render-01.webp" alt="Render del callejón comunero arbolado y portón de acceso interno del proyecto Carrodilla" width="1536" height="892" loading="lazy" />
-                  <span class="illust-tag">Imagen ilustrativa</span>
-                </div>
-                <figcaption class="gallery-caption">
-                  <strong>Callejón interno e ingreso</strong>
-                  <span class="gallery-stage">Carrodilla · Conjunto</span>
-                </figcaption>
-              </button>
-            </figure>
-
-            <figure class="gallery-item">
-              <button class="gallery-trigger" type="button" data-lightbox-group="carrodilla-conjunto" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-02.webp" data-lightbox-title="Perspectiva de veredas y arquitectura proyectada · Carrodilla">
-                <div class="media-frame">
-                  <img src="./assets/proyectos/carrodilla/conjunto-render-02.webp" alt="Render de la circulación interna, veredas y fachadas en piedra del conjunto habitacional Carrodilla" width="1536" height="892" loading="lazy" />
-                  <span class="illust-tag">Imagen ilustrativa</span>
-                </div>
-                <figcaption class="gallery-caption">
-                  <strong>Perspectiva del conjunto</strong>
-                  <span class="gallery-stage">Carrodilla · Conjunto</span>
-                </figcaption>
-              </button>
-            </figure>
-
-            <figure class="gallery-item">
-              <button class="gallery-trigger" type="button" data-lightbox-group="carrodilla-conjunto" data-lightbox-src="./assets/proyectos/carrodilla/conjunto-render-03.webp" data-lightbox-title="Entorno residencial interno · Proyecto Carrodilla">
-                <div class="media-frame">
-                  <img src="./assets/proyectos/carrodilla/conjunto-render-03.webp" alt="Render del entorno tranquilo y arbolado en el interior del complejo Carrodilla" width="1536" height="890" loading="lazy" />
-                  <span class="illust-tag">Imagen ilustrativa</span>
-                </div>
-                <figcaption class="gallery-caption">
-                  <strong>Entorno tranquilo y arbolado</strong>
-                  <span class="gallery-stage">Carrodilla · Conjunto</span>
-                </figcaption>
-              </button>
-            </figure>
-          </div>
-
-          <div class="carr-lots-layout carr-lots-layout-simple">
-            <!-- Plano de lotes -->
-            <div class="carr-plan-card">
-              <div class="carr-plan-stage">
-                <img
-                  src="./assets/proyectos/carrodilla/plano-lotes.webp"
-                  alt="Plano general de subdivisión de lotes del Conjunto Habitacional Carrodilla en Las Tortugas, Godoy Cruz"
-                  width="1400"
-                  height="1691"
-                  loading="lazy"
-                />
+          <div class="units-grid carrodilla-units-grid">
+            <!-- Ficha técnica · Locales comerciales: estructura tomada de las fichas de Cervantes -->
+            <article class="unit-card reveal">
+              <button class="media-frame unit-media gallery-trigger" type="button"
+                data-lightbox-src="./assets/proyectos/carrodilla/frente-locales-comerciales.webp"
+                data-lightbox-title="Locales comerciales · Proyecto Carrodilla"
+                aria-label="Ampliar render de los locales comerciales">
+                <span class="unit-stage-badge is-urgent">Locales comerciales · Disponibles</span>
+                <img src="./assets/proyectos/carrodilla/frente-locales-comerciales.webp"
+                  alt="Render frontal de los locales comerciales de Carrodilla con estacionamiento para clientes"
+                  width="1536" height="726" loading="lazy" />
                 <span class="illust-tag">Imagen ilustrativa</span>
-
-                <svg class="carr-plan-svg" viewBox="0 0 1400 1691" aria-label="Plano de lotes de Carrodilla con sectores vendidos, disponibles y comerciales">
-                  <!-- Frente comercial: Lotes 1 y 11 -->
-                  <polygon class="lot-poly-comm" points="437,1257 628,1274 613,1436 422,1428" aria-label="Lote 1: sector de locales comerciales al frente" />
-                  <polygon class="lot-poly-comm" points="715,1282 816,1291 802,1445 701,1440" aria-label="Lote 11: sector de locales comerciales al frente" />
-
-                  <!-- Vendido: Lote 2 -->
-                  <polygon class="lot-poly-closed" points="456,1055 647,1072 628,1274 437,1257" aria-label="Lote 2: vendido" />
-
-                  <!-- Lotes a la venta: Lotes 3 al 10 -->
-                  <polygon class="lot-poly-avail" points="469,911 660,928 647,1072 456,1055" data-carr-lot="3" role="button" tabindex="0" aria-label="Seleccionar Lote 3 disponible" />
-                  <polygon class="lot-poly-avail" points="482,768 673,785 660,928 469,911" data-carr-lot="4" role="button" tabindex="0" aria-label="Seleccionar Lote 4 disponible" />
-                  <polygon class="lot-poly-avail" points="496,625 686,642 673,785 482,768" data-carr-lot="5" role="button" tabindex="0" aria-label="Seleccionar Lote 5 disponible" />
-                  <polygon class="lot-poly-avail" points="512,477 657,493 662,520 692,568 686,642 496,625" data-carr-lot="6" role="button" tabindex="0" aria-label="Seleccionar Lote 6 disponible" />
-                  <polygon class="lot-poly-avail" points="542,167 673,183 652,403 520,388" data-carr-lot="7" role="button" tabindex="0" aria-label="Seleccionar Lote 7 disponible" />
-                  <polygon class="lot-poly-avail" points="673,183 796,198 775,418 652,403" data-carr-lot="8" role="button" tabindex="0" aria-label="Seleccionar Lote 8 disponible" />
-                  <polygon class="lot-poly-avail" points="796,198 918,213 897,433 775,418" data-carr-lot="9" role="button" tabindex="0" aria-label="Seleccionar Lote 9 disponible" />
-                  <polygon class="lot-poly-avail" points="832,511 888,518 816,1291 715,1282 781,583 824,548" data-carr-lot="10" role="button" tabindex="0" aria-label="Seleccionar Lote 10 disponible" />
-                </svg>
-              </div>
-
-              <div class="carr-plan-footer">
-                <div class="carr-legend-row">
-                  <span class="legend-item"><span class="legend-swatch is-avail"></span>A la venta (Lotes 3 al 10)</span>
-                  <span class="legend-item"><span class="legend-swatch is-comm"></span>Locales comerciales (Lotes 1 y 11)</span>
-                  <span class="legend-item"><span class="legend-swatch is-closed"></span>Vendido (Lote 2)</span>
+              </button>
+              <div class="unit-body">
+                <div class="unit-meta-top"><h3 class="unit-title">Local comercial</h3></div>
+                <div class="unit-price-block"><span class="unit-price">80 m²</span><span class="unit-price-note">por local</span></div>
+                <div class="unit-specs">
+                  <div class="spec-cell"><span class="spec-label">DISPONIBILIDAD</span><span class="spec-value">6 locales</span></div>
                 </div>
-                <button class="carr-plan-zoom-btn" type="button" id="carrPlanZoomBtn">
-                  Ampliar plano completo
-                </button>
+                <ul class="unit-features">
+                  <li class="feature-highlight">Escalera interna</li>
+                  <li class="feature-highlight">Baño</li>
+                  <li>Estacionamiento al frente para clientes</li>
+                </ul>
+                <div class="unit-footer">
+                  <div class="unit-footer-grid">
+                    <a class="btn btn-wa" href="https://wa.me/5492617735418?text=Hola%2C%20quiero%20consultar%20por%20los%20locales%20comerciales%20de%20Carrodilla." target="_blank" rel="noopener noreferrer">Consultar</a>
+                  </div>
+                </div>
               </div>
-            </div>
+            </article>
 
-            <aside class="carr-info-card" id="carrInfoCard" aria-label="Precio y características de los lotes disponibles">
-              <p class="carr-info-price">USD 150 <span>por m²</span></p>
-              <h2>Aptos para PH</h2>
-              <ul>
-                <li>Financiación propia</li>
-                <li>Formas de pago a convenir</li>
-                <li>Todos los servicios incluidos</li>
-              </ul>
-              <a class="btn btn-wa carr-info-wa" id="carrMainWaBtn" href="https://wa.me/5492617735418?text=Hola%2C%20quiero%20consultar%20medidas%20y%20valores%20disponibles%20de%20los%20lotes%20de%20Carrodilla." target="_blank" rel="noopener noreferrer">
-                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.1.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-                Consultar medidas y valores disponibles
-              </a>
-            </aside>
+            <!-- Ficha visual · Plano completo de lotes Carrodilla con leyenda de disponibilidad -->
+            <article class="unit-card reveal carrodilla-plan-card">
+              <button class="carrodilla-plan-image gallery-trigger" type="button"
+                data-lightbox-src="./assets/proyectos/carrodilla/plano-lotes.webp"
+                data-lightbox-title="Plano completo de lotes · Proyecto Carrodilla"
+                aria-label="Ampliar plano completo de lotes de Carrodilla">
+                <img src="./assets/proyectos/carrodilla/plano-lotes.webp"
+                  alt="Plano completo del conjunto Carrodilla: lotes 3 al 10 disponibles en verde, lotes 1 y 11 para locales comerciales en naranja, y lote 2 vendido en gris"
+                  width="1168" height="1372" loading="lazy" />
+              </button>
+              <div class="carrodilla-plan-legend" aria-label="Referencias de disponibilidad de los lotes">
+                <div class="carrodilla-plan-legend-item">
+                  <span class="carrodilla-plan-swatch is-available" aria-hidden="true"></span>
+                  <span><strong>A la venta</strong> (Lotes 3 al 10)</span>
+                </div>
+                <div class="carrodilla-plan-legend-item">
+                  <span class="carrodilla-plan-swatch is-commercial" aria-hidden="true"></span>
+                  <span><strong>Locales comerciales</strong> (Lotes 1 y 11)</span>
+                </div>
+                <div class="carrodilla-plan-legend-item">
+                  <span class="carrodilla-plan-swatch is-sold" aria-hidden="true"></span>
+                  <span><strong>Vendido</strong> (Lote 2)</span>
+                </div>
+              </div>
+              <div class="carrodilla-plan-info-grid" aria-label="Información de los lotes de Carrodilla">
+                <div class="carrodilla-plan-info-card">
+                  <span class="carrodilla-plan-info-label">PRECIO</span>
+                  <strong class="carrodilla-plan-info-value">USD 150</strong>
+                  <span class="carrodilla-plan-info-detail">por m²</span>
+                </div>
+                <div class="carrodilla-plan-info-card">
+                  <span class="carrodilla-plan-info-label">CONDICIÓN</span>
+                  <strong class="carrodilla-plan-info-value">Aptos para PH</strong>
+                </div>
+                <div class="carrodilla-plan-info-card">
+                  <span class="carrodilla-plan-info-label">SERVICIOS</span>
+                  <strong class="carrodilla-plan-info-value">Agua · Luz · Cloaca · Gas en red</strong>
+                </div>
+              </div>
+            </article>
           </div>
+
+          <aside class="carrodilla-financing-note" aria-label="Información sobre financiación y unión de terrenos">
+            <strong class="carrodilla-financing-title">Financiación propia</strong>
+            <p class="carrodilla-financing-text">Posibilidad de adquirir y unir más de un terreno para desarrollar un proyecto inmobiliario.</p>
+          </aside>
         </div>
       </section>
 
