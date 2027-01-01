@@ -3811,6 +3811,14 @@
       width: 100%;
       object-fit: contain;
     }
+    .lightbox-stage video {
+      display: block;
+      max-height: 74dvh;
+      width: 100%;
+      object-fit: contain;
+      background: #17171C;
+    }
+    .lightbox-stage img[hidden], .lightbox-stage video[hidden] { display: none !important; }
     .lightbox-plan-highlight {
       display: none;
       position: absolute;
@@ -4378,7 +4386,25 @@
 .cervantes-intro-image img { display: block; width: 100%; aspect-ratio: 1.35 / 1; object-fit: cover; object-position: center 48%; border-radius: 3px; }
 .cervantes-intro-image figcaption { margin-top: 9px; color: #777169; font-size: 11px; text-align: right; }
 @media (max-width: 767px) {
-  .cervantes-intro { padding: 42px 0 46px; }
+  .cervantes-intro {
+    position: relative;
+    padding: 42px 0 46px;
+    border-top: 1px solid rgba(190, 169, 144, .58);
+  }
+  .cervantes-intro::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    z-index: 2;
+    width: 54px;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #b58a54;
+    box-shadow: 0 0 0 4px rgba(243, 238, 230, .92);
+    pointer-events: none;
+  }
   .cervantes-intro-grid { grid-template-columns: 1fr; gap: 26px; }
   .cervantes-intro-copy h2 { font-size: clamp(36px, 10vw, 46px); }
   .cervantes-intro-image img { aspect-ratio: 1.18 / 1; }
@@ -4527,18 +4553,7 @@
     color: #fffdf9;
     background: #292724;
   }
-  .cervantes-intro::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(180deg,
-      rgba(20, 20, 20, .16) 0%,
-      rgba(20, 20, 20, .12) 34%,
-      rgba(20, 20, 20, .58) 68%,
-      rgba(20, 20, 20, .82) 100%);
-  }
+  
   .cervantes-intro-grid {
     position: relative;
     z-index: 1;
@@ -4565,8 +4580,25 @@
     background-size: cover;
     background-position: center;
   }
+  .cervantes-intro-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 13, 17, .78) 0%,
+      rgba(10, 13, 17, .68) 22%,
+      rgba(10, 13, 17, .42) 43%,
+      rgba(10, 13, 17, .16) 62%,
+      rgba(10, 13, 17, .02) 82%,
+      rgba(10, 13, 17, 0) 100%
+    );
+  }
   .cervantes-intro-image img {
     position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     height: 100%;
@@ -4679,14 +4711,7 @@
     color: #fffdf9;
     background: #292724;
   }
-  .carrodilla-intro::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(20,20,20,.20) 0%, rgba(20,20,20,.10) 34%, rgba(20,20,20,.48) 68%, rgba(20,20,20,.82) 100%);
-  }
+  
   .carrodilla-intro-grid {
     position: relative;
     z-index: 1;
@@ -4709,7 +4734,25 @@
     overflow: hidden;
     background: #292724;
   }
+  .carrodilla-intro-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 13, 17, .78) 0%,
+      rgba(10, 13, 17, .68) 22%,
+      rgba(10, 13, 17, .42) 43%,
+      rgba(10, 13, 17, .16) 62%,
+      rgba(10, 13, 17, .02) 82%,
+      rgba(10, 13, 17, 0) 100%
+    );
+  }
   .carrodilla-intro-image img {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     height: 100%;
@@ -5291,6 +5334,720 @@
       }
     }
 
+
+
+/* Separador premium móvil · inicio de la presentación Carrodilla */
+@media (max-width: 767px) {
+  #proyecto-carrodilla .carrodilla-intro {
+    border-top: 1px solid rgba(190, 169, 144, .58);
+  }
+  #proyecto-carrodilla .carrodilla-intro::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    z-index: 3;
+    width: 54px;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #b58a54;
+    box-shadow: 0 0 0 4px rgba(243, 238, 230, .92);
+    pointer-events: none;
+  }
+}
+
+
+/* Fichas informativas de proyectos · recuadros translúcidos premium */
+.cervantes-intro-facts,
+#proyecto-carrodilla .carrodilla-intro-facts {
+  border-top: 0;
+  padding-top: 0;
+}
+.cervantes-intro-facts div,
+#proyecto-carrodilla .carrodilla-intro-facts div {
+  align-items: center;
+  text-align: center;
+}
+.cervantes-intro-facts div,
+#proyecto-carrodilla .carrodilla-intro-facts div {
+  min-width: 0;
+  padding: 17px 18px 16px;
+  border: 1px solid rgba(176, 154, 127, .34);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .34);
+  box-shadow: 0 5px 18px rgba(48, 39, 29, .045), inset 0 1px 0 rgba(255,255,255,.48);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.cervantes-intro-facts strong,
+#proyecto-carrodilla .carrodilla-intro-facts strong {
+  color: #292724;
+}
+.cervantes-intro-facts span,
+#proyecto-carrodilla .carrodilla-intro-facts span {
+  color: #68635d;
+}
+@media (max-width: 767px) {
+  .cervantes-intro-facts,
+  #proyecto-carrodilla .carrodilla-intro-facts {
+    border-top: 0;
+    padding-top: 0;
+    gap: 8px;
+  }
+  .cervantes-intro-facts div,
+  #proyecto-carrodilla .carrodilla-intro-facts div {
+    padding: 12px 9px 11px;
+    border-color: rgba(255, 253, 249, .38);
+    border-radius: 10px;
+    background: rgba(32, 29, 27, .38);
+    box-shadow: 0 5px 18px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.14);
+    -webkit-backdrop-filter: blur(13px);
+    backdrop-filter: blur(13px);
+  }
+  .cervantes-intro-facts strong,
+  #proyecto-carrodilla .carrodilla-intro-facts strong {
+    color: #fffdf9;
+  }
+  .cervantes-intro-facts span,
+  #proyecto-carrodilla .carrodilla-intro-facts span {
+    color: rgba(255,253,249,.9);
+  }
+}
+
+
+/* Presentación editorial de Tunuyán · misma identidad visual que Cervantes y Carrodilla */
+.tunuyan-intro {
+  display: block;
+  background: #f3eee6;
+  color: #292724;
+  padding: clamp(48px, 6vw, 88px) 0;
+}
+.tunuyan-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+.tunuyan-intro-copy { display: block; max-width: 610px; }
+.tunuyan-intro-copy .eyebrow { margin-bottom: 0; }
+.tunuyan-intro-copy h2 {
+  max-width: 570px;
+  margin: 12px 0 18px;
+  color: #292724;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(36px, 4.3vw, 58px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+.tunuyan-intro-lead {
+  max-width: 610px;
+  margin: 0 0 13px;
+  color: #292724;
+  font-size: clamp(18px, 1.65vw, 21px);
+  line-height: 1.5;
+}
+.tunuyan-intro-text {
+  max-width: 520px;
+  margin: 0;
+  color: #625e58;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.tunuyan-intro-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin: 25px 0 0;
+  padding: 0 0 8px;
+  border-bottom: 1px solid currentColor;
+  color: #292724;
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.tunuyan-intro-cta span { font-size: 20px; }
+.tunuyan-intro-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-top: 34px;
+}
+.tunuyan-intro-facts div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 17px 18px 16px;
+  border: 1px solid rgba(176, 154, 127, .34);
+  border-radius: 12px;
+  background: rgba(255,255,255,.34);
+  box-shadow: 0 5px 18px rgba(48,39,29,.045), inset 0 1px 0 rgba(255,255,255,.48);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  text-align: center;
+}
+.tunuyan-intro-facts strong {
+  color: #292724;
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+.tunuyan-intro-facts span {
+  color: #68635d;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.tunuyan-intro-image { display: block; margin: 0; min-width: 0; }
+.tunuyan-intro-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.35 / 1;
+  object-fit: cover;
+  object-position: center 52%;
+  border-radius: 3px;
+}
+.tunuyan-intro-image figcaption {
+  margin-top: 9px;
+  color: #777169;
+  font-size: 11px;
+  text-align: right;
+}
+@media (max-width: 767px) {
+  .tunuyan-intro {
+    position: relative;
+    isolation: isolate;
+    border-top: 1px solid rgba(190, 169, 144, .58);
+  }
+  .tunuyan-intro::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    z-index: 3;
+    width: 54px;
+    height: 3px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #b58a54;
+    box-shadow: 0 0 0 4px rgba(243, 238, 230, .92);
+    pointer-events: none;
+  }
+  .tunuyan-intro {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    min-height: calc(100svh - var(--header-h, 72px));
+    padding: 0;
+    overflow: hidden;
+    color: #fffdf9;
+    background: #292724;
+  }
+  .tunuyan-intro-grid {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    height: calc(100svh - var(--header-h, 72px));
+    min-height: calc(100svh - var(--header-h, 72px));
+    gap: 0;
+    padding: clamp(30px, 5vh, 48px) 25px calc(24px + env(safe-area-inset-bottom));
+  }
+  .tunuyan-intro-image {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #292724;
+  }
+  /* Degradado superpuesto directamente a la foto para asegurar contraste del texto */
+  .tunuyan-intro-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 13, 17, .78) 0%,
+      rgba(10, 13, 17, .68) 22%,
+      rgba(10, 13, 17, .42) 43%,
+      rgba(10, 13, 17, .16) 62%,
+      rgba(10, 13, 17, .02) 82%,
+      rgba(10, 13, 17, 0) 100%
+    );
+  }
+  .tunuyan-intro-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center center;
+    border-radius: 0;
+  }
+  .tunuyan-intro-image figcaption { display: none; }
+  .tunuyan-intro-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+  }
+  .tunuyan-intro-copy .eyebrow {
+    color: #f0d7b0;
+    text-shadow: 0 1px 12px rgba(0,0,0,.5);
+  }
+  .tunuyan-intro-copy h2 {
+    max-width: 540px;
+    margin: 12px 0 12px;
+    color: #fffdf9;
+    font-size: clamp(35px, 9.5vw, 46px);
+    line-height: 1;
+    text-shadow: 0 2px 22px rgba(0,0,0,.35);
+  }
+  .tunuyan-intro-lead {
+    max-width: 520px;
+    margin: 0;
+    color: rgba(255,253,249,.96);
+    font-size: clamp(13px, 3.7vw, 15px);
+    line-height: 1.42;
+    text-shadow: 0 1px 12px rgba(0,0,0,.55);
+  }
+  .tunuyan-intro-text {
+    max-width: 520px;
+    margin: 12px 0 0;
+    color: rgba(255,253,249,.9);
+    font-size: 13px;
+    line-height: 1.48;
+    text-shadow: 0 1px 12px rgba(0,0,0,.55);
+  }
+  .tunuyan-intro-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 58px;
+    margin: auto 0 0;
+    padding: 0 20px;
+    border: 1px solid rgba(255,253,249,.7);
+    border-radius: 999px;
+    color: #fffdf9;
+    background: rgba(255,255,255,.17);
+    box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: 16px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .tunuyan-intro-cta span { font-size: 25px; line-height: 1; }
+  .tunuyan-intro-facts {
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,253,249,.48);
+  }
+  .tunuyan-intro-facts div {
+    padding: 12px 9px 11px;
+    border-color: rgba(255,253,249,.38);
+    border-radius: 10px;
+    background: rgba(32,29,27,.38);
+    box-shadow: 0 5px 18px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.14);
+    -webkit-backdrop-filter: blur(13px);
+    backdrop-filter: blur(13px);
+  }
+  .tunuyan-intro-facts strong {
+    color: #fffdf9;
+    font-size: clamp(25px, 7vw, 32px);
+  }
+  .tunuyan-intro-facts span {
+    color: rgba(255,253,249,.9);
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .tunuyan-intro-grid { padding-left: 21px; padding-right: 21px; }
+  .tunuyan-intro-copy h2 { font-size: 39px; }
+  .tunuyan-intro-facts span { font-size: 11px; }
+}
+
+
+/* Tunuyán · encabezado de unidades con la misma línea editorial de Cervantes y Carrodilla */
+#tunuyan-fracciones .tunuyan-units-intro {
+  margin: clamp(34px, 5vw, 58px) 0 22px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+#tunuyan-fracciones .tunuyan-units-intro .eyebrow {
+  display: inline-block;
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+#tunuyan-fracciones .tunuyan-units-intro h3 {
+  max-width: 680px;
+  margin: 0;
+  color: var(--graphite);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.6vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+#tunuyan-fracciones .tunuyan-units-intro p:last-child {
+  max-width: 680px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+@media (max-width: 767px) {
+  #tunuyan-fracciones .tunuyan-units-intro {
+    margin-top: 26px;
+    padding-top: 20px;
+  }
+  #tunuyan-fracciones .tunuyan-units-intro .eyebrow {
+    font-size: 12px;
+    margin-bottom: 7px;
+  }
+  #tunuyan-fracciones .tunuyan-units-intro h3 {
+    font-size: clamp(28px, 7.8vw, 36px);
+    line-height: 1.12;
+  }
+  #tunuyan-fracciones .tunuyan-units-intro p:last-child {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+}
+
+
+/* Tunuyán · ficha técnica compacta bajo el plano satelital */
+#tunuyan-fracciones .tun-plan-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border, #e5dbce);
+}
+#tunuyan-fracciones .tun-plan-info-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid #dfd3c5;
+  border-radius: 11px;
+  background: #fbf9f5;
+  color: var(--graphite, #303038);
+}
+#tunuyan-fracciones .tun-plan-info-label {
+  color: #817b82;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.035em;
+}
+#tunuyan-fracciones .tun-plan-info-value {
+  color: var(--graphite, #303038);
+  font-size: clamp(0.88rem, 1.15vw, 1rem);
+  font-weight: 550;
+  line-height: 1.25;
+}
+@media (max-width: 760px) {
+  #tunuyan-fracciones .tun-plan-info-grid {
+    gap: 8px;
+    margin-top: 11px;
+    padding-top: 10px;
+  }
+  #tunuyan-fracciones .tun-plan-info-card {
+    padding: 9px 10px;
+    border-radius: 10px;
+  }
+  #tunuyan-fracciones .tun-plan-info-label {
+    font-size: 0.62rem;
+  }
+  #tunuyan-fracciones .tun-plan-info-value {
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+}
+
+
+/* Tunuyán · plano de fracciones y casa de campo en paralelo en escritorio */
+#tunuyan-fracciones .carr-lots-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  align-items: stretch;
+}
+#tunuyan-fracciones .carr-lots-layout > .carr-plan-card,
+#tunuyan-fracciones .carr-lots-layout > #tunuyan-casa {
+  min-width: 0;
+  width: 100%;
+}
+#tunuyan-fracciones #tunuyan-casa.tun-house-showcase {
+  margin-top: 0;
+  height: 100%;
+}
+#tunuyan-fracciones #tunuyan-casa .tun-house-feature-image {
+  height: clamp(230px, 23vw, 360px);
+}
+#tunuyan-fracciones #tunuyan-casa .tun-house-top {
+  padding: clamp(18px, 2vw, 28px);
+}
+#tunuyan-fracciones #tunuyan-casa .tun-house-feature-actions {
+  grid-template-columns: 1fr;
+  max-width: none;
+  gap: 9px;
+  margin-top: 18px;
+}
+#tunuyan-fracciones #tunuyan-casa .tun-house-feature-actions .btn {
+  min-height: 48px;
+}
+@media (max-width: 959px) {
+  #tunuyan-fracciones .carr-lots-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  #tunuyan-fracciones #tunuyan-casa.tun-house-showcase {
+    margin-top: 0;
+  }
+  #tunuyan-fracciones #tunuyan-casa .tun-house-feature-image {
+    height: clamp(260px, 62vw, 420px);
+  }
+  #tunuyan-fracciones #tunuyan-casa .tun-house-feature-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Tunuyán · ficha de casa de campo alineada al sistema visual de los proyectos */
+#tunuyan-casa.tun-house-showcase {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+#tunuyan-casa .tun-house-feature-image {
+  position: relative;
+  width: 100%;
+  height: clamp(230px, 42vw, 470px);
+  overflow: hidden;
+  background: #d9d2c8;
+}
+#tunuyan-casa .tun-house-feature-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+#tunuyan-casa .tun-house-feature-tag {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  max-width: calc(100% - 48px);
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 999px;
+  background: rgba(250,247,242,.9);
+  color: var(--graphite, #303038);
+  font-size: 14px;
+  font-weight: 550;
+  backdrop-filter: blur(12px);
+}
+#tunuyan-casa .tun-house-feature-image .illust-tag {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  top: auto;
+}
+#tunuyan-casa .tun-house-top {
+  display: block;
+  padding: 28px 30px 30px;
+  border-bottom: 1px solid var(--border, #e5dbce);
+}
+#tunuyan-casa .tun-house-copy h3 {
+  margin: 0;
+  font-size: clamp(32px, 3.6vw, 42px);
+}
+#tunuyan-casa .tun-house-feature-price {
+  margin-top: 16px;
+  color: var(--graphite, #303038);
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5vw, 58px);
+  font-weight: 650;
+  line-height: 1.08;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#tunuyan-casa .tun-house-feature-divider {
+  height: 1px;
+  margin: 22px 0 18px;
+  background: var(--border, #e5dbce);
+}
+#tunuyan-casa .tun-house-feature-kpis {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 860px;
+  margin-top: 0;
+  gap: 12px;
+}
+#tunuyan-casa .tun-house-feature-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+  max-width: 1100px;
+}
+#tunuyan-casa .tun-house-feature-actions .btn {
+  min-height: 58px;
+  justify-content: center;
+}
+#tunuyan-casa .tun-house-media-split {
+  padding: 26px 30px 30px;
+}
+@media (max-width: 640px) {
+  #tunuyan-casa .tun-house-feature-image {
+    height: 300px;
+  }
+  #tunuyan-casa .tun-house-feature-image > img {
+    object-position: center 55%;
+  }
+  #tunuyan-casa .tun-house-feature-tag {
+    top: 14px;
+    left: 14px;
+    max-width: calc(100% - 28px);
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  #tunuyan-casa .tun-house-feature-image .illust-tag {
+    right: 12px;
+    bottom: 12px;
+  }
+  #tunuyan-casa .tun-house-top {
+    padding: 22px 16px 22px;
+  }
+  #tunuyan-casa .tun-house-feature-price {
+    margin-top: 12px;
+    font-size: clamp(38px, 10vw, 48px);
+  }
+  #tunuyan-casa .tun-house-feature-divider {
+    margin: 17px 0 14px;
+  }
+  #tunuyan-casa .tun-house-feature-kpis {
+    gap: 8px;
+  }
+  #tunuyan-casa .tun-house-feature-kpis .spec-cell {
+    padding: 12px 11px;
+  }
+  #tunuyan-casa .tun-house-feature-kpis .spec-value {
+    font-size: 14px;
+  }
+  #tunuyan-casa .tun-house-feature-actions {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  #tunuyan-casa .tun-house-feature-actions .btn {
+    min-height: 52px;
+  }
+  #tunuyan-casa .tun-house-media-split {
+    padding: 20px 16px 22px;
+  }
+}
+
+
+/* Tunuyán · características de la casa en etiquetas, igual al sistema de fichas */
+#tunuyan-casa .tun-house-feature-list {
+  margin: 18px 0 0;
+  gap: 8px;
+}
+#tunuyan-casa .tun-house-feature-list li {
+  font-size: 13.5px;
+  color: var(--ink-2, #5d5b63);
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--surface-warm, #f3ecdf);
+  line-height: 1.3;
+}
+#tunuyan-casa .tun-house-feature-list li.feature-highlight {
+  background: var(--gold-tint, #f3ecdf);
+  color: var(--graphite, #303038);
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  #tunuyan-casa .tun-house-feature-list {
+    margin-top: 14px;
+    gap: 7px;
+  }
+  #tunuyan-casa .tun-house-feature-list li {
+    font-size: 13.5px;
+    padding: 6px 10px;
+  }
+}
+
+
+
+/* V48 · Tunuyán: el plano acompaña la altura de la ficha de la casa en escritorio */
+@media (min-width: 960px) {
+  #tunuyan-fracciones .carr-lots-layout {
+    align-items: stretch;
+  }
+  #tunuyan-fracciones .carr-lots-layout > .carr-plan-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  #tunuyan-fracciones .carr-lots-layout > .carr-plan-card > .carr-plan-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+  }
+  #tunuyan-fracciones .carr-lots-layout > .carr-plan-card > .carr-plan-stage > img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: center center;
+  }
+  #tunuyan-fracciones .carr-lots-layout > .carr-plan-card > .carr-plan-footer {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+}
+
+
+
+/* V49 · Tres superficies de la casa de campo de Tunuyán */
+#tunuyan-casa .tun-house-feature-kpis-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1100px;
+}
+@media (max-width: 640px) {
+  #tunuyan-casa .tun-house-feature-kpis-three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #tunuyan-casa .tun-house-feature-kpis-three .spec-cell:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -5826,7 +6583,7 @@
                 <span class="illust-tag">Imagen ilustrativa</span>
               </button>
               <div class="unit-body">
-                <div class="unit-meta-top"><h3 class="unit-title">Local comercial</h3></div>
+                <div class="unit-meta-top"><h3 class="unit-title">Locales comerciales</h3></div>
                 <div class="unit-price-block"><span class="unit-price">80 m²</span><span class="unit-price-note">por local</span></div>
                 <div class="unit-specs">
                   <div class="spec-cell"><span class="spec-label">DISPONIBILIDAD</span><span class="spec-value">6 locales</span></div>
@@ -5939,18 +6696,33 @@
 
     <!-- ================= PROYECTO 3: TUNUYÁN (LAS PINTADAS) ================= -->
     <div id="proyecto-tunuyan" class="project-panel" role="tabpanel" aria-labelledby="tab-tunuyan" hidden>
+      <!-- Presentación general de Tunuyán: composición editorial alineada con Cervantes y Carrodilla -->
+      <section class="tunuyan-intro" aria-labelledby="tunuyan-intro-title">
+        <div class="container tunuyan-intro-grid">
+          <div class="tunuyan-intro-copy">
+            <p class="eyebrow">VALLE DE UCO · LAS PINTADAS, TUNUYÁN</p>
+            <h2 id="tunuyan-intro-title">Tu casa fuera de la ciudad</h2>
+            <p class="tunuyan-intro-lead">Fracciones de 5.000 m² listas para hacer tu próxima casa en el Valle de Uco, con hermosa vista a la cordillera.</p>
+            <p class="tunuyan-intro-text">Con frente a calle Miguel Silva, las fracciones cuentan con luz y agua de pozo. En el frente del predio vive un casero encargado de la seguridad del loteo y del mantenimiento general.</p>
+            <a class="tunuyan-intro-cta" href="#tunuyan-fracciones">Unidades disponibles <span aria-hidden="true">→</span></a>
+            <div class="tunuyan-intro-facts" aria-label="Unidades disponibles en Tunuyán">
+              <div><strong>7</strong><span>fracciones</span></div>
+              <div><strong>1</strong><span>casa con pileta y quincho</span></div>
+            </div>
+          </div>
+          <figure class="tunuyan-intro-image">
+            <img src="./assets/proyectos/tunuyan/galeria/casa-02-pileta-y-parque.webp" alt="Parque y pileta de la casa de campo en Las Pintadas, Tunuyán, con vista a la cordillera" width="1024" height="1536" loading="lazy" />
+            <figcaption>Las Pintadas · Valle de Uco · Imagen del predio</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section id="tunuyan-fracciones" class="band band-warm" aria-labelledby="tunuyan-title">
         <div class="container">
-          <div class="section-head">
-            <p class="eyebrow">VALLE DE UCO · LAS PINTADAS, TUNUYÁN</p>
-            <h2 id="tunuyan-title">Proyecto Tunuyán</h2>
-            <ul class="section-points">
-              <li>Fracciones en venta de <strong>5.000 m²</strong>.</li>
-              <li>Casa de campo construida en <strong>2025</strong>, de 3 habitaciones, dos baños, cocina, living-comedor, pileta con quincho y horno de barro (Fracción 7).</li>
-            </ul>
-            <p>
-              Con frente a calle Miguel Silva. Las fracciones cuentan con <strong>luz eléctrica</strong> y <strong>agua de pozo</strong>. En el predio vive un casero encargado de la seguridad del loteo, mantenimientos generales y disponible para tareas particulares.
-            </p>
+          <div class="units-intro reveal tunuyan-units-intro">
+            <p class="eyebrow">UNIDADES DISPONIBLES</p>
+            <h3 id="tunuyan-title">Elegí la fracción que mejor se adapte a vos.</h3>
+            <p>Compará las distintas fracciones según la ubicación, el acceso o la vista que más te guste.</p>
           </div>
 
           <div class="carr-lots-layout">
@@ -5998,181 +6770,77 @@
                 <button class="carr-plan-zoom-btn" type="button" id="tunPlanZoomBtn">
                   Ampliar plano satelital
                 </button>
+                <div class="tun-plan-info-grid" aria-label="Información de las fracciones de Tunuyán">
+                  <div class="tun-plan-info-card">
+                    <span class="tun-plan-info-label">PRECIO</span>
+                    <strong class="tun-plan-info-value">USD 35.000</strong>
+                  </div>
+                  <div class="tun-plan-info-card">
+                    <span class="tun-plan-info-label">SERVICIOS</span>
+                    <strong class="tun-plan-info-value">Luz y agua de pozo</strong>
+                  </div>
+                </div>
               </div>
             </div>
-
-            <!-- Panel derecho: precio USD 35.000 + las 7 fracciones disponibles -->
-            <div class="carr-lots-panel">
-              <div class="carr-lots-grid" id="tunFracsGrid">
-                <article class="carr-lot-card" data-tun-card="1">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Fracción 1</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.207,00 m² · Frente norte sobre Calle Miguel Silva</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%201%20(5.207%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 1 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-tun-card="2">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Fracción 2</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.000,00 m² · Sector oeste con ingreso por callejón interno</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%202%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 2 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-tun-card="6">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Fracción 6</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.000,00 m² · Sector central sobre callejón interno de 16 m</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%206%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 6 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-tun-card="8">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Fracción 8</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">4.936,03 m² · Frente norte sobre Calle Miguel Silva</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%208%20(4.936%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 8 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-tun-card="9">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Fracción 9</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.297,86 m² (4.926,32 m² libres) · Esquina norte sobre Miguel Silva</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%209%20(5.297%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 9 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-tun-card="11">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Fracción 11</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.000,00 m² (4.556,67 m² libres) · Sector este sobre callejón de 16 m</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%2011%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 11 &rarr;</a>
-                </article>
-
-                <article class="carr-lot-card" data-tun-card="12">
-                  <div class="carr-lot-top">
-                    <h3 class="carr-lot-name">Fracción 12</h3>
-                    <span class="status-pill">Disponible</span>
-                  </div>
-                  <span class="tun-frac-price">USD 35.000</span>
-                  <span class="carr-lot-pos">5.000,00 m² (4.586,82 m² libres) · Sector sur este del loteo</span>
-                  <a class="carr-lot-wa" href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20Fracci%C3%B3n%2012%20(5.000%20m2%2C%20USD%2035.000)%20en%20Tunuy%C3%A1n." target="_blank" rel="noopener noreferrer">Consultar por Fracción 12 &rarr;</a>
-                </article>
-              </div>
-
-              <div class="carr-notice-note">
-                Consultá por formas de pago y disponibilidad actualizada.
-              </div>
-            </div>
-
-          </div>
 
           <!-- CASA DE CAMPO CONSTRUIDA EN VENTA: FICHA + VIDEO + PLANO + FOTOS REALES -->
           <article id="tunuyan-casa" class="tun-house-showcase" aria-labelledby="tun-house-title">
+            <div class="tun-house-feature-image">
+              <img
+                src="./assets/proyectos/tunuyan/galeria/casa-14-contrafrente-galeria.jpg"
+                alt="Vista exterior de la casa de campo en Tunuyán, con amplia galería techada y parque"
+                width="1200"
+                height="1600"
+                loading="lazy"
+              />
+              <span class="tun-house-feature-tag">Fracción 7 · Casa de campo en venta</span>
+              <span class="illust-tag">Foto real</span>
+            </div>
+
             <div class="tun-house-top">
               <div class="tun-house-copy">
-                <span class="carr-sector-tag">Fracción 7 · Propiedad construida en el predio · En venta</span>
                 <h3 id="tun-house-title">Casa de campo</h3>
-                <p>
-                  Construcción del 2025 desarrollada sobre una planta (Fracción 7: 5.000 m² parquizados). La casa cuenta con estar-comedor integrado con hogar a leña, cocina con barra y muebles de madera, tres dormitorios, 2 baños (uno en suite), amplia galería con pérgola, pileta, quincho techado con parrilla y horno de barro.
-                </p>
-
-                <div class="tun-house-kpis">
+                <div class="tun-house-feature-price">USD 189.000</div>
+                <div class="tun-house-feature-divider"></div>
+                <div class="tun-house-kpis tun-house-feature-kpis tun-house-feature-kpis-three">
                   <div class="spec-cell">
-                    <span class="spec-label">Terreno (Fracción 7)</span>
+                    <span class="spec-label">Terreno</span>
                     <span class="spec-value">5.053,24 m²</span>
                   </div>
                   <div class="spec-cell">
-                    <span class="spec-label">Dormitorios</span>
-                    <span class="spec-value">3 (1 en suite)</span>
+                    <span class="spec-label">Casa</span>
+                    <span class="spec-value">120 m² cubiertos</span>
                   </div>
                   <div class="spec-cell">
-                    <span class="spec-label">Baños</span>
-                    <span class="spec-value">2 baños</span>
-                  </div>
-                  <div class="spec-cell">
-                    <span class="spec-label">Exterior</span>
-                    <span class="spec-value">Pileta y quincho</span>
+                    <span class="spec-label">Galería / Quincho</span>
+                    <span class="spec-value">100 m² / 50 m²</span>
                   </div>
                 </div>
-
-                
-              </div>
-
-              <div class="tun-house-price-card">
-                <div class="tun-house-price-head">
-                  <span class="tun-house-price-label">Valor de la propiedad</span>
-                  <span class="status-pill">Disponible</span>
-                </div>
-                <div class="tun-house-price-val">USD 189.000</div>
-                <a
-                  class="btn btn-wa"
-                  href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20casa%20de%20campo%20en%20venta%20en%20Tunuy%C3%A1n%20(Las%20Pintadas%2C%20USD%20189.000)."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.81 2.02.96.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/></svg>
-                  Consultar por la casa
-                </a>
-              </div>
-            </div>
-
-            <div class="tun-house-media-split">
-              <div class="tun-house-block">
-                <div class="chapter-head">
-                  <div class="chapter-title-wrap"><span class="chapter-num">01</span><h4>Recorrido en video</h4></div>
-                  <span class="chapter-sub">Interior, galería, quincho y parque</span>
-                </div>
-                <div class="tun-video-box">
-                  <div class="tun-video-stage">
-                    <video controls playsinline preload="none" poster="./assets/proyectos/tunuyan/recorrido-casa-poster.webp">
-                      <source src="./assets/proyectos/tunuyan/recorrido-casa.mp4" type="video/mp4" />
-                    </video>
-                  </div>
-                  <div class="video-caption">
-                    <strong>Video real de la propiedad</strong>
-                    Recorrido por el comedor y living con hogar a leña, cocina, dormitorios, galería con pérgola, quincho con horno de barro y pileta sobre 5.000 m².
-                  </div>
-                </div>
-              </div>
-
-              <div class="tun-house-block">
-                <div class="chapter-head">
-                  <div class="chapter-title-wrap"><span class="chapter-num">02</span><h4>Plano de arquitectura</h4></div>
-                  <span class="chapter-sub">Tocá para ampliar</span>
-                </div>
-                <div class="history-plan-card tun-plan-card">
-                  <button class="history-plan-btn" type="button" id="tunHousePlanZoomBtn">
-                    <div class="media-frame">
-                      <img
-                        src="./assets/proyectos/tunuyan/plano-casa.webp"
-                        alt="Plano de planta general de la casa de campo en Tunuyán: estar-comedor, cocina, 3 dormitorios y galería perimetral con pérgola"
-                        width="1912"
-                        height="1754"
-                        loading="lazy"
-                      />
-                      <span class="illust-tag">Imagen ilustrativa</span>
-                    </div>
-                    <div class="history-plan-bar">
-                      <span>Planta general: estar-comedor, cocina, 3 dormitorios y galería con pérgola</span>
-                      <strong>Ampliar plano</strong>
-                    </div>
+                <ul class="unit-features tun-house-feature-list" aria-label="Características de la casa">
+                  <li class="feature-highlight">3 dormitorios</li>
+                  <li>2 baños</li>
+                  <li>Hogar a leña</li>
+                  <li>Galería con pérgola</li>
+                  <li>Pileta</li>
+                  <li>Quincho</li>
+                  <li>Parrilla y horno de barro</li>
+                </ul>
+                <div class="tun-house-feature-actions">
+                  <button class="btn btn-outline-dark" type="button" id="tunHousePlanCta">
+                    Ver plano y fotos
                   </button>
+                  <button class="btn btn-outline-dark" type="button" id="tunHouseVideosCta">
+                    Videos
+                  </button>
+                  <a
+                    class="btn btn-wa"
+                    href="https://wa.me/5492617735418?text=Hola%2C%20vi%20la%20web%20de%20Perez%20Caffe%20Desarrollos%20y%20quiero%20consultar%20por%20la%20casa%20de%20campo%20en%20venta%20en%20Tunuy%C3%A1n%20(Las%20Pintadas%2C%20USD%20189.000)."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.68-.62-2.95-1.27-4.88-4.24-5.03-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.25.59.84 2.04.91 2.19.07.15.1.32-.02.52-.1.2-.15.32-.3.49-.1.12-.31.38-.44.51-.15.15-.3.25-.13.61.3.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.17.64-.07.2-.2.74-.86.94-1.16.2-.25.4-.25.67-.15.27.1 1.73.81 2.02.96.27.12.49.22.57.35.08.12.08.72-.17 1.4z"/></svg>
+                    Consultar
+                  </a>
                 </div>
               </div>
             </div>
@@ -6372,6 +7040,7 @@
     <div class="lightbox-stage" id="lightboxStage">
       <button class="lightbox-nav lightbox-prev" type="button" id="lightboxPrev" aria-label="Render anterior">‹</button>
       <img id="lightboxImg" src="" alt="" draggable="false" />
+      <video id="lightboxVideo" controls playsinline preload="metadata" hidden></video>
       <span class="lightbox-plan-highlight" aria-hidden="true"></span>
       <button class="lightbox-nav lightbox-next" type="button" id="lightboxNext" aria-label="Render siguiente">›</button>
       <span class="illust-tag">Imagen ilustrativa</span>
@@ -6508,10 +7177,31 @@
         if (!lightboxItems.length) return;
         lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
         var item = lightboxItems[lightboxIndex];
-        lbImg.src = item.src;
-        lbImg.alt = item.alt || item.title || "";
+        var lbVideo = document.getElementById("lightboxVideo");
+        if (lbVideo && !lbVideo.paused) lbVideo.pause();
+        if (item.type === "video" && lbVideo) {
+          lbImg.hidden = true;
+          lbVideo.hidden = false;
+          if (lbVideo.getAttribute("src") !== item.src) {
+            lbVideo.setAttribute("src", item.src);
+            if (item.poster) lbVideo.setAttribute("poster", item.poster);
+            else lbVideo.removeAttribute("poster");
+            lbVideo.load();
+          }
+          lbVideo.setAttribute("aria-label", item.alt || item.title || "Video de la propiedad");
+        } else {
+          if (lbVideo) {
+            lbVideo.hidden = true;
+            lbVideo.removeAttribute("src");
+            lbVideo.removeAttribute("poster");
+            lbVideo.load();
+          }
+          lbImg.hidden = false;
+          lbImg.src = item.src;
+          lbImg.alt = item.alt || item.title || "";
+        }
         lbTitle.textContent = item.title || "";
-        if (lbTag) lbTag.textContent = item.tag || "Imagen ilustrativa";
+        if (lbTag) lbTag.textContent = item.tag || (item.type === "video" ? "Video real" : "Imagen ilustrativa");
         if (lbCounter) lbCounter.textContent = (lightboxIndex + 1) + " / " + lightboxItems.length;
         var multiple = lightboxItems.length > 1;
         if (lbPrev) lbPrev.hidden = !multiple;
@@ -6576,6 +7266,15 @@
         }
         lbClose.addEventListener("click", function () { dialog.close(); });
         dialog.addEventListener("close", function () {
+          var lbVideo = document.getElementById("lightboxVideo");
+          if (lbVideo) {
+            lbVideo.pause();
+            lbVideo.removeAttribute("src");
+            lbVideo.removeAttribute("poster");
+            lbVideo.load();
+            lbVideo.hidden = true;
+          }
+          lbImg.hidden = false;
           if (lbStage) lbStage.classList.remove("is-etapa-3-pa", "is-etapa-4-pb-sur", "is-etapa-4-pa-norte");
         });
         dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
@@ -6867,6 +7566,58 @@
         });
       }
 
+      var tunHousePlanCta = document.getElementById("tunHousePlanCta");
+      if (tunHousePlanCta) {
+        tunHousePlanCta.addEventListener("click", function () {
+          var houseGalleryItems = [
+            {
+              src: "./assets/proyectos/tunuyan/plano-casa.webp",
+              title: "Tunuyán · Plano de arquitectura",
+              alt: "Plano de planta general de la casa de campo en Las Pintadas, Tunuyán: estar-comedor, cocina, 3 dormitorios y galería con pérgola",
+              tag: "Plano de la propiedad"
+            }
+          ].concat(TUNUYAN_PHOTOS.map(function (photo) {
+            return {
+              src: photo.src,
+              title: "Tunuyán · " + photo.label,
+              alt: photo.alt,
+              tag: "Foto real"
+            };
+          }));
+          var firstItem = houseGalleryItems[0];
+          openLightbox(firstItem.src, firstItem.title, firstItem.alt, firstItem.tag, houseGalleryItems);
+        });
+      }
+
+      var tunHouseVideosCta = document.getElementById("tunHouseVideosCta");
+      if (tunHouseVideosCta) {
+        tunHouseVideosCta.addEventListener("click", function () {
+          var houseVideos = [
+            {
+              type: "video",
+              src: "./assets/proyectos/tunuyan/videos/casa-campo-recorrido-01.mp4",
+              title: "Tunuyán · Video de la casa de campo 1",
+              alt: "Video de la casa de campo en Las Pintadas, Tunuyán",
+              tag: "Video 1 de 2"
+            },
+            {
+              type: "video",
+              src: "./assets/proyectos/tunuyan/videos/casa-campo-recorrido-02.mp4",
+              title: "Tunuyán · Video de la casa de campo 2",
+              alt: "Segundo video de la casa de campo en Las Pintadas, Tunuyán",
+              tag: "Video 2 de 2"
+            }
+          ];
+          openLightbox(
+            houseVideos[0].src,
+            houseVideos[0].title,
+            houseVideos[0].alt,
+            houseVideos[0].tag,
+            houseVideos
+          );
+        });
+      }
+
       var tunHousePlanZoomBtn = document.getElementById("tunHousePlanZoomBtn");
       if (tunHousePlanZoomBtn) {
         tunHousePlanZoomBtn.addEventListener("click", function () {
@@ -6905,39 +7656,54 @@
           src: "./assets/proyectos/tunuyan/galeria/casa-05-dormitorio.webp",
           label: "Dormitorio con vista",
           alt: "Foto real de uno de los dormitorios de la casa en Tunuyán con techos altos inclinados de madera blanca y ventana al parque"
+        },
+        {
+          src: "./assets/proyectos/tunuyan/galeria/casa-06-quincho-galeria.webp",
+          label: "Quincho y galería de madera",
+          alt: "Foto real del quincho y la galería techada con estructura de madera, mesa exterior y vista al parque de la casa de campo en Tunuyán"
+        },
+        {
+          src: "./assets/proyectos/tunuyan/galeria/casa-07-living-hogar.webp",
+          label: "Living con hogar a leña",
+          alt: "Foto real del living de la casa de campo en Tunuyán, con hogar a leña, sillones y mesa ratona de madera"
+        },
+        {
+          src: "./assets/proyectos/tunuyan/galeria/casa-08-cocina.webp",
+          label: "Cocina",
+          alt: "Foto real de la cocina de la casa de campo en Tunuyán, con muebles de madera, isla y amplias ventanas."
+        },
+        {
+          src: "./assets/proyectos/tunuyan/galeria/casa-09-bano.webp",
+          label: "Baño",
+          alt: "Foto real del baño de la casa de campo en Tunuyán, con vanitory de madera, bacha y ventana al parque."
+        },
+        {
+          src: "./assets/proyectos/tunuyan/galeria/casa-10-dormitorio.webp",
+          label: "Dormitorio",
+          alt: "Foto real de un dormitorio de la casa de campo en Tunuyán, con placard de madera y ventana al jardín."
+        },
+        {
+          src: "./assets/proyectos/tunuyan/galeria/casa-11-dormitorio-cucheta.webp",
+          label: "Dormitorio con cucheta",
+          alt: "Foto real del dormitorio con camas de madera tipo cucheta en la casa de campo en Tunuyán."
+        },
+        {
+          src: "./assets/proyectos/tunuyan/galeria/casa-12-dormitorio-principal.webp",
+          label: "Dormitorio principal",
+          alt: "Foto real del dormitorio principal de la casa de campo en Tunuyán, con respaldo de madera y ropa de cama clara."
+        },
+        {
+          src: "./assets/proyectos/tunuyan/galeria/casa-13-frente-exterior.jpg",
+          label: "Frente de la casa",
+          alt: "Foto real del frente de la casa de campo en Tunuyán, con fachada, entrada principal, galería cubierta y parque arbolado."
+        },
+        {
+          src: "./assets/proyectos/tunuyan/galeria/casa-14-contrafrente-galeria.jpg",
+          label: "Contrafrente y galería",
+          alt: "Foto real del contrafrente de la casa de campo en Tunuyán, con amplia galería techada, espacio de quincho y parque."
         }
       ];
-      var tunPhotosMount = document.getElementById("tunuyanPhotosMount");
-      if (tunPhotosMount && TUNUYAN_PHOTOS.length > 0) {
-        tunPhotosMount.hidden = false;
-        tunPhotosMount.innerHTML =
-          '<div class="chapter-head">' +
-            '<div class="chapter-title-wrap"><span class="chapter-num">03</span><h4>Fotos reales de la casa y el parque</h4></div>' +
-            '<span class="chapter-sub">Tocá cualquier foto para ampliarla</span>' +
-          '</div>' +
-          '<div class="tun-photos-grid">' +
-            TUNUYAN_PHOTOS.map(function (p, i) {
-              return (
-                '<button class="history-photo-btn" type="button" data-tun-photo="' + i + '">' +
-                  '<div class="media-frame"><img src="' + p.src + '" alt="' + p.alt + '" width="1200" height="1600" loading="lazy" /><span class="illust-tag is-real">Foto real</span></div>' +
-                  '<span class="history-thumb-label">' + p.label + '</span>' +
-                '</button>'
-              );
-            }).join("") +
-          '</div>';
-        tunPhotosMount.querySelectorAll("[data-tun-photo]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var idx = parseInt(btn.getAttribute("data-tun-photo"), 10);
-            var p = TUNUYAN_PHOTOS[idx];
-            if (p) {
-              var tunItems = TUNUYAN_PHOTOS.map(function (photo) {
-                return { src: photo.src, title: "Tunuyán · " + photo.label, alt: photo.alt, tag: "Foto real" };
-              });
-              openLightbox(p.src, "Tunuyán · " + p.label, p.alt, "Foto real", tunItems);
-            }
-          });
-        });
-      }
+
 
       // 6. Catálogo estructurado por proyecto + Drawer lateral de ficha + deep-linking (?unidad=...)
       var PROJECTS = {
